@@ -7,16 +7,17 @@
 <meta name="description" content="Анкети молодіжного простору «Повір у себе»: реєстрація учасника та пропозиція активності.">
 <meta name="theme-color" content="#2B3FD6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B3FD6'/%3E%3Ccircle cx='40' cy='40' r='22' fill='%23FFC93C'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem("calm")==="1")document.documentElement.classList.add("calm");}catch(e){}</script>
 <style>
+  @font-face { font-family: "Geologica"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(fonts/geologica-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Geologica"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(fonts/geologica-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   :root {
-    --chalk: #EEF1FA; --ink: #1B2559; --cobalt: #2B3FD6; --deep: #1F2FA8;
-    --sun: #FFC93C; --mint: #8FE0C6; --pink: #FF5C8A;
-    --display: "Unbounded", "Arial Black", sans-serif;
-    --body: "Golos Text", "Segoe UI", Arial, sans-serif;
+    --chalk: #FAFBFE; --ink: #161E5C; --cobalt: #2338C9; --deep: #1A2BA3;
+    --sun: #FFD43B; --mint: #8FE0C6; --pink: #E5484D; --cell: #E4E9F7;
+    --display: "Geologica", "Segoe UI", system-ui, sans-serif;
+    --body: "Geologica", "Segoe UI", system-ui, sans-serif;
     --ease: cubic-bezier(.2, .8, .2, 1);
   }
   @view-transition { navigation: auto; }
@@ -26,10 +27,10 @@
   ::view-transition-new(root) { animation: vt-in .8s var(--ease) both; }
   html.calm::view-transition-old(root), html.calm::view-transition-new(root) { animation: none; }
   *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; background: var(--chalk); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.5; }
+  body { margin: 0; background: var(--chalk); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.55; font-weight: 380; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
-  h1, h2 { font-family: var(--display); line-height: 1.1; margin: 0; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+  h1, h2 { font-family: var(--display); line-height: 1.05; margin: 0; letter-spacing: -.025em; font-weight: 800; }
 
   .layout { display: grid; grid-template-columns: minmax(20rem, 5fr) minmax(0, 7fr); min-height: 100svh; }
 
@@ -59,7 +60,7 @@
   .blob.b3 { width: 4.5rem; height: 4.5rem; left: 46%; top: 38%; background: var(--pink); border-radius: calc(50% - var(--s, 0) * 9%); transform: rotate(calc(var(--s, 0) * 90deg)) translateX(calc(var(--s, 0) * -2rem)); }
 
   /* ---------- Права частина ---------- */
-  .main { padding: clamp(1.5rem, 5vw, 4.5rem); display: flex; flex-direction: column; justify-content: center; }
+  .main { padding: clamp(1.5rem, 5vw, 4.5rem); display: flex; flex-direction: column; justify-content: center; background-image: linear-gradient(var(--cell) 1px, transparent 1px), linear-gradient(90deg, var(--cell) 1px, transparent 1px); background-size: 28px 28px; }
   .bar { height: 8px; border-radius: 8px; background: #D5DBF5; overflow: hidden; max-width: 40rem; }
   .bar div { height: 100%; width: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--cobalt), var(--pink)); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .8s var(--ease); }
   .count { margin: .8rem 0 2rem; font-weight: 600; color: var(--cobalt); }
@@ -153,7 +154,7 @@ html.calm .file.has { background: #FFF8EF; }
     .blob.b2, .blob.b3 { display: none; }
     .main { justify-content: flex-start; }
   }
-  html.calm { --chalk: #FBF4EA; --ink: #4A3A35; --cobalt: #B5654F; --deep: #9C5340; --sun: #F5CD8B; --mint: #CBE0CC; --pink: #E59A8F; }
+  html.calm { --chalk: #FBF8F3; --ink: #2E3150; --cobalt: #3F4F99; --deep: #34428A; --sun: #F2D684; --mint: #CBE0CC; --pink: #C98A86; --cell: #EEE7DC; }
   html.calm .side .lead { color: #FBEDE4; }
   html.calm .dots li { color: #F3D3C6; }
   html.calm .dots li.done { color: #fff; }
@@ -166,6 +167,17 @@ html.calm .file.has { background: #FFF8EF; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .tick path { stroke-dashoffset: 0; }
   }
+  /* Узгодження з головною сторінкою */
+  .blob.b2, .blob.b3 { display: none; }
+  .bar div { background: var(--cobalt); }
+  .pill i { background: #C9CFEA; }
+  .pill[aria-pressed="true"] i { background: var(--sun); }
+  .btn { border-radius: 14px; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .btn::before { display: none; }
+  .btn:hover { color: #fff; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--deep); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  html.calm .btn { box-shadow: none; }
+  .opt span, .chips span { border-width: 1.5px; }
 </style>
 </head>
 <body>
