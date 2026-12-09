@@ -4,301 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вибори. Молодіжний простір «Повір у себе»</title>
-<meta name="description" content="Голосування на зборах молодіжного простору «Повір у себе»: посади, кандидати, присутні, бюлетені, результати й протокол.">
-<meta name="theme-color" content="#213BDA">
+<meta name="claude:search" content="Сторінка виборів команди молодіжного простору: правила голосування, посади й кандидати, бюлетень, де ведучий вписує, хто за кого голосує, і результати, що оновлюються одразу. Яскраве оформлення: синій фон, салатові й коралові акценти, жирний шрифт. Схоже на шкільні вибори або табло підрахунку голосів.">
+<meta name="description" content="Вибори команди молодіжного простору «Повір у себе»: правила, кандидати, голосування й живі результати.">
+<meta property="og:title" content="Вибори команди простору «Повір у себе»">
 <meta property="og:image" content="img/logo.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cg id='c'%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3C/g%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#213BDA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Montserrat:wght@800;900&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("calm")==="1")document.documentElement.classList.add("calm");}catch(e){}</script>
 <style>
+  /* VOICE: весело, сміливо, як молодіжний простір. IDEA: виборча дільниця-табло.
+     PICTURE: знак «Повір у себе» з галочкою. COLOUR: кобальт, салатовий, корал. TYPE: Montserrat 900 + Unbounded + Golos. */
   :root {
-    --chalk: #FEF8E8; --ink: #0E1A66; --cobalt: #213BDA; --deep: #1A2FB8;
-    --sun: #DAF767; --mint: #EEFBB8; --pink: #FF8870; --paper: #FFFFFF; --line: #ECE4CC;
-    --muted: #4D557F; --cream: #FEF8E8;
-    --brand: "Montserrat", "Arial Black", sans-serif;
-    --display: "Unbounded", "Arial Black", sans-serif;
-    --body: "Golos Text", "Segoe UI", Arial, sans-serif;
+    --chalk: #FEF8E8; --ink: #0E1A66; --cobalt: #213BDA; --deep: #1A2FB8; --night: #13208F;
+    --sun: #DAF767; --mint: #EEFBB8; --pink: #FF8870; --paper: #FFFFFF; --line: #ECE4CC; --muted: #4D557F; --cream: #FEF8E8;
+    --brand: "Montserrat", "Arial Black", sans-serif; --display: "Unbounded", "Arial Black", sans-serif; --body: "Golos Text", "Segoe UI", Arial, sans-serif;
     --ease: cubic-bezier(.2, .8, .2, 1);
   }
-  html.calm {
-    --chalk: #FBF4EA; --ink: #4A3A35; --cobalt: #B5654F; --deep: #96503D;
-    --sun: #E8D9A0; --mint: #F1EBCB; --pink: #E59A8F; --paper: #FFFFFF; --line: #EADBCB; --muted: #7D6A62; --cream: #FBF4EA;
-  }
+  html.calm { --chalk: #FBF4EA; --ink: #4A3A35; --cobalt: #B5654F; --deep: #96503D; --night: #7E4333; --sun: #E8D9A0; --mint: #F1EBCB; --pink: #E59A8F; --line: #EADBCB; --muted: #7D6A62; --cream: #FBF4EA; }
   html.calm * { animation: none !important; transition: none !important; }
-  *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; background: var(--chalk); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.5; }
-  a { color: inherit; }
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { margin: 0; background: var(--chalk); color: var(--ink); font: 400 1.0625rem/1.5 var(--body); overflow-x: clip; }
+  h1, h2, h3 { margin: 0; line-height: 1.1; }
+  button, input { font: inherit; color: inherit; }
   :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
-  h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; }
-  button, input, select, textarea { font: inherit; color: inherit; }
-  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-
-  /* ---------- Шапка ---------- */
-  .hero { background: var(--cobalt); color: var(--cream); position: relative; overflow: hidden; padding: 1.1rem 0 0; isolation: isolate; }
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; pointer-events: none;
-    background: radial-gradient(60rem 30rem at 85% 30%, #2E4BF0 0%, transparent 60%), radial-gradient(40rem 22rem at 0% 100%, #1A2FB8 0%, transparent 70%); }
-  .bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--cream); }
-  .brand svg { width: 2.6rem; height: 2.6rem; }
-  .brand b { font-family: var(--brand); font-weight: 900; font-size: 1.02rem; line-height: .95; letter-spacing: .01em; }
-  .brand small { display: block; font-family: var(--body); font-weight: 500; font-size: .78rem; opacity: .75; margin-top: .25rem; letter-spacing: .02em; }
-  .calm-btn { border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: .6rem; background: rgba(254,248,232,.12); color: var(--cream); padding: .4rem .5rem .4rem .9rem; border-radius: 999px; font-weight: 600; font-size: .95rem; }
-  .calm-btn:hover { background: rgba(254,248,232,.2); }
-  .calm-btn i { position: relative; width: 2.6rem; height: 1.55rem; border-radius: 999px; background: linear-gradient(90deg, var(--sun), var(--pink)); }
-  .calm-btn i::after { content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #fff; transition: transform .35s var(--ease); }
-  .calm-btn[aria-pressed="true"] i::after { transform: translateX(1.05rem); }
-  .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.25fr .75fr; gap: 2rem; align-items: center; padding: 3.2rem 0 4.4rem; }
-  .kicker { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--display); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sun); }
-  .kicker::before { content: ""; width: 1.6rem; height: 2px; background: currentColor; }
-  .hero h1 { font-family: var(--brand); font-size: clamp(2.5rem, 7vw, 5.6rem); font-weight: 900; margin: 1rem 0 1.1rem; letter-spacing: -.01em; line-height: .98; text-transform: uppercase; }
-  .hero h1 em { font-style: normal; color: var(--ink); background: var(--sun); padding: 0 .18em; border-radius: .14em; display: inline-block; transform: rotate(-1.5deg); }
-  .hero h1 .c { color: var(--pink); }
-  .hero p { margin: 0; font-size: 1.15rem; opacity: .9; max-width: 34rem; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.8rem; }
-  .hero .btn.line { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 2px rgba(254,248,232,.45); }
-  .hero .btn.line:hover { background: rgba(254,248,232,.1); }
-  .mark { width: 100%; max-width: 21rem; justify-self: center; overflow: visible; }
-  .mark .k { transform-box: view-box; transform-origin: 50px 50px; animation: breathe 5s var(--ease) infinite; }
-  .mark .k2 { animation-name: breathe2; }
-  .mark .k3 { animation-name: breathe3; }
-  .mark .k4 { animation-name: breathe4; }
-  @keyframes breathe  { 0%, 100% { translate: 0 0; } 40%, 60% { translate: -4px -4px; } }
-  @keyframes breathe2 { 0%, 100% { translate: 0 0; } 40%, 60% { translate: 4px -4px; } }
-  @keyframes breathe3 { 0%, 100% { translate: 0 0; } 40%, 60% { translate: 4px 4px; } }
-  @keyframes breathe4 { 0%, 100% { translate: 0 0; } 40%, 60% { translate: -4px 4px; } }
-  .mark .tick { stroke-dasharray: 60; stroke-dashoffset: 60; animation: tick 5s var(--ease) infinite; }
-  @keyframes tick { 0%, 30% { stroke-dashoffset: 60; } 50%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -60; } }
-  .ticker { position: relative; z-index: 2; background: var(--sun); color: var(--ink); overflow: hidden; white-space: nowrap; transform: rotate(-1.2deg); margin: 0 -2rem -1px; padding: .7rem 0; font-family: var(--brand); font-weight: 900; font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase; }
-  .ticker div { display: inline-block; animation: run 28s linear infinite; }
-  .ticker span { padding: 0 1rem; }
-  .ticker i { font-style: normal; color: var(--pink); }
-  @keyframes run { to { transform: translateX(-50%); } }
-  @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; padding: 2rem 0 3.4rem; } .mark { display: none; } .brand small { display: none; } }
-  html.calm .hero .mark .tick { stroke-dashoffset: 0; }
-
-  /* ---------- Вкладки ---------- */
-  .tabs-wrap { position: sticky; top: 0; z-index: 30; padding-top: .6rem; margin-top: -.2rem; }
-  .tabs { display: flex; gap: .35rem; overflow-x: auto; padding: .45rem; background: var(--paper); border-radius: 1.2rem; box-shadow: 0 0 0 1px var(--line), 0 14px 30px -18px rgba(14,26,102,.45); scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { flex: 1 0 auto; border: 0; background: transparent; cursor: pointer; padding: .7rem .95rem; border-radius: .85rem; font-weight: 600; display: flex; align-items: center; gap: .5rem; white-space: nowrap; color: var(--muted); }
-  .tab b { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--chalk); font-size: .8rem; color: var(--ink); }
-  .tab:hover { background: var(--chalk); color: var(--ink); }
-  .tab[aria-selected="true"] { background: var(--cobalt); color: #fff; }
-  .tab[aria-selected="true"] b { background: var(--sun); color: var(--ink); }
-  .tab .cnt { font-size: .78rem; background: var(--mint); color: var(--ink); border-radius: 999px; padding: 0 .45rem; }
-
-  main { padding: 2rem 0 5rem; }
-  .panel { display: none; animation: rise .45s var(--ease); }
-  .panel.on { display: block; }
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
-  .head h2 { font-family: var(--brand); font-weight: 900; text-transform: uppercase; font-size: clamp(1.7rem, 3.8vw, 2.6rem); letter-spacing: .005em; }
-  .head h2::after { content: ""; display: block; width: 2.6rem; height: .35rem; border-radius: 999px; margin-top: .55rem; background: linear-gradient(90deg, var(--sun) 0 70%, var(--pink) 70%); }
-  .head p { margin: .4rem 0 0; color: var(--muted); max-width: 40rem; }
-
-  .card { position: relative; background: var(--paper); border-radius: 1.3rem; padding: 1.4rem; box-shadow: 0 0 0 1px var(--line), 0 14px 30px -24px rgba(14,26,102,.45); }
-  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
-  .stack > * + * { margin-top: 1rem; }
-  label.f { display: block; font-weight: 600; font-size: .92rem; }
-  label.f small { font-weight: 400; color: var(--muted); }
-  .inp { display: block; width: 100%; margin-top: .35rem; padding: .7rem .85rem; border: 2px solid var(--line); border-radius: .8rem; background: #fff; transition: border-color .2s; }
-  html.calm .inp { background: #fff; }
-  .inp:focus { outline: none; border-color: var(--cobalt); }
-  textarea.inp { min-height: 8rem; resize: vertical; }
-  .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
-  .row .inp { flex: 1 1 14rem; margin-top: 0; }
-
-  .btn { border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem 1.2rem; border-radius: 999px; font-weight: 700; background: var(--cobalt); color: #fff; transition: transform .2s var(--ease), background-color .2s; text-decoration: none; }
-  .btn:hover { transform: translateY(-2px); background: var(--deep); }
+  .wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+  .btn { border: 0; cursor: pointer; border-radius: 999px; padding: .85rem 1.4rem; font-weight: 700; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; background: var(--cobalt); color: var(--cream); transition: transform .2s var(--ease), background .2s; text-decoration: none; }
+  .btn:hover { transform: translateY(-2px); }
   .btn.sun { background: var(--sun); color: var(--ink); }
-  .btn.sun:hover { background: #CDEE4A; }
-  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
-  .btn.ghost:hover { background: var(--chalk); }
-  .btn.danger { background: transparent; color: #C2264F; box-shadow: inset 0 0 0 2px #F3B7C7; }
-  .btn.danger.armed { background: #C2264F; color: #fff; }
-  .btn.sm { padding: .45rem .85rem; font-size: .9rem; }
-  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-  .x { border: 0; background: transparent; cursor: pointer; width: 2rem; height: 2rem; border-radius: 50%; color: var(--muted); font-size: 1.2rem; line-height: 1; flex: none; }
-  .x:hover { background: #FFE1EA; color: #C2264F; }
-
-  .seg { display: inline-flex; background: var(--chalk); border-radius: 999px; padding: .25rem; gap: .2rem; flex-wrap: wrap; }
-  .seg button { border: 0; background: transparent; padding: .5rem .95rem; border-radius: 999px; cursor: pointer; font-weight: 600; color: var(--muted); }
-  .seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 2px 8px -3px rgba(27,37,89,.3); }
-  .hint { font-size: .9rem; color: var(--muted); margin: .5rem 0 0; }
-  .note { display: flex; gap: .8rem; align-items: flex-start; background: var(--mint); border-radius: 1rem; padding: .95rem 1.1rem; font-size: .95rem; }
-  html.calm .note { background: #FBEBD3; }
-  .note.blue { background: #E6EAFF; }
-  html.calm .note.blue { background: #F4E6DC; }
-  .note .ic { font-size: 1.3rem; line-height: 1.2; }
-  .empty { text-align: center; color: var(--muted); padding: 2rem 1rem; border: 2px dashed var(--line); border-radius: 1rem; }
-
-  /* ---------- Посади ---------- */
-  .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-bottom: 1.6rem; }
-  .who .card h3 { font-size: 1.05rem; margin: .5rem 0 .4rem; }
-  .who .card p { margin: 0; font-size: .95rem; color: var(--muted); }
-  .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .2rem .55rem; border-radius: .35rem; background: var(--mint); color: var(--ink); }
-  .tag.sun { background: var(--sun); }
-  .tag.pink { background: var(--pink); color: var(--ink); }
-  .pos { display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: start; padding: 1rem; border-radius: 1rem; border: 2px solid var(--line); background: #fff; transition: border-color .2s, opacity .2s; }
-  html.calm .pos { background: #fff; }
-  .pos + .pos { margin-top: .7rem; }
-  .pos.off { opacity: .5; }
-  .pos.off .pos-name { text-decoration: line-through; }
-  .pos-name { font-weight: 700; border: 0; padding: .15rem .3rem; margin: -.15rem -.3rem; border-radius: .4rem; width: 100%; background: transparent; font-size: 1.05rem; }
-  .pos-desc { border: 0; padding: .15rem .3rem; margin: .15rem -.3rem 0; border-radius: .4rem; width: 100%; background: transparent; color: var(--muted); font-size: .93rem; }
-  .pos-name:focus, .pos-desc:focus { outline: 2px solid var(--line); background: var(--chalk); }
-  .sw { position: relative; width: 3rem; height: 1.75rem; flex: none; margin-top: .1rem; }
-  .sw input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; z-index: 1; }
-  .sw span { position: absolute; inset: 0; border-radius: 999px; background: var(--line); transition: background-color .2s; }
-  .sw span::after { content: ""; position: absolute; top: .22rem; left: .22rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #fff; transition: transform .25s var(--ease); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
-  .sw input:checked + span { background: var(--cobalt); }
-  .sw input:checked + span::after { transform: translateX(1.25rem); }
-  .sw input:focus-visible + span { outline: 3px solid var(--pink); outline-offset: 2px; }
-
-  /* ---------- Кандидати ---------- */
-  .cand-block h3 { font-size: 1.05rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0; }
-  .chip { display: inline-flex; align-items: center; gap: .35rem; background: var(--chalk); border-radius: 999px; padding: .3rem .3rem .3rem .9rem; font-weight: 600; animation: pop .35s var(--ease); }
-  .chip .x { width: 1.7rem; height: 1.7rem; font-size: 1rem; }
-  @keyframes pop { from { transform: scale(.6); opacity: 0; } }
-
-  /* ---------- Присутні ---------- */
-  .people { list-style: none; margin: 0; padding: 0; columns: 2 16rem; column-gap: 1rem; }
-  .people li { break-inside: avoid; display: flex; align-items: center; gap: .6rem; padding: .45rem .5rem; border-radius: .7rem; }
-  .people li:hover { background: var(--chalk); }
-  .people .n { width: 1.9rem; height: 1.9rem; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 700; background: var(--chalk); }
-  .people .nm { flex: 1; }
-  .people .ok { font-size: .78rem; font-weight: 700; color: var(--ink); background: var(--sun); border-radius: 999px; padding: .1rem .5rem; }
-  .stat { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .stat div { background: var(--paper); border-radius: 1rem; padding: .8rem 1.1rem; min-width: 9rem; box-shadow: 0 1px 0 var(--line); }
-  .stat b { display: block; font-family: var(--display); font-size: 1.8rem; line-height: 1.1; }
-  .stat span { font-size: .85rem; color: var(--muted); }
-  .quorum-ok { color: #11795A; } .quorum-no { color: #C2264F; }
-
-  /* ---------- Бюлетень ---------- */
-  .vote-layout { display: grid; grid-template-columns: minmax(15rem, 20rem) 1fr; gap: 1.4rem; align-items: start; }
-  @media (max-width: 860px) { .vote-layout { grid-template-columns: 1fr; } }
-  .voters { max-height: 34rem; overflow: auto; margin: .8rem -.3rem 0; padding: 0 .3rem; }
-  .voter { width: 100%; text-align: left; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: .7rem; font-weight: 600; }
-  .voter:hover { background: var(--chalk); }
-  .voter[aria-current="true"] { background: var(--cobalt); color: #fff; }
-  .voter .dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--line); flex: none; }
-  .voter.done .dot { background: var(--sun); box-shadow: 0 0 0 2px var(--ink); }
-  .voter.done { color: var(--muted); }
-  .voter.done[aria-current="true"] { color: #fff; }
-  .paper { position: relative; background: var(--paper); border-radius: 1.2rem; padding: 2.4rem 1.8rem 1.8rem; box-shadow: 0 30px 50px -30px rgba(27,37,89,.55), 0 0 0 1px var(--line); background-image: repeating-linear-gradient(transparent 0 2.2rem, rgba(43,63,214,.04) 2.2rem 2.25rem); }
-  .paper::before, .paper::after { content: ""; position: absolute; width: 2.6rem; height: 2.6rem; border: .55rem solid var(--sun); pointer-events: none; }
-  .paper::before { top: .7rem; left: .7rem; border-right: 0; border-bottom: 0; border-radius: 1rem 0 0 0; }
-  .paper::after { top: .7rem; right: .7rem; border-left: 0; border-bottom: 0; border-radius: 0 1rem 0 0; border-color: var(--pink); }
-  .paper-head { text-align: center; border-bottom: 2px dashed var(--line); padding-bottom: 1rem; margin-bottom: 1.2rem; }
-  .paper-head .t { font-family: var(--brand); font-weight: 900; font-size: 1.8rem; letter-spacing: .12em; }
-  .paper-head .logo { width: 2.4rem; height: 2.4rem; display: block; margin: 0 auto .5rem; }
-  .paper-head .s { color: var(--muted); font-size: .93rem; }
-  .paper-head .v { margin-top: .7rem; display: inline-block; background: var(--chalk); padding: .35rem .9rem; border-radius: 999px; font-weight: 700; }
-  .q { border: 0; margin: 0 0 1.3rem; padding: 0; }
-  .q legend { font-family: var(--display); font-size: 1.02rem; margin-bottom: .2rem; }
-  .q .d { color: var(--muted); font-size: .88rem; margin: 0 0 .6rem; }
-  .opt { display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; border: 2px solid var(--line); border-radius: .8rem; cursor: pointer; background: #fff; transition: border-color .15s, background-color .15s, transform .15s; }
-  html.calm .opt { background: #fff; }
-  .opt + .opt { margin-top: .45rem; }
-  .opt:hover { border-color: var(--cobalt); }
-  .opt input { position: absolute; opacity: 0; pointer-events: none; }
-  .opt .box { width: 1.7rem; height: 1.7rem; flex: none; border: 2.5px solid var(--ink); border-radius: .45rem; display: grid; place-items: center; transition: background-color .2s; }
-  .opt input:checked ~ .box { background: var(--sun); border-color: var(--ink); }
-  .opt .box svg { width: 1.3rem; height: 1.3rem; stroke: var(--ink); stroke-width: 3.4; fill: none; stroke-linecap: round; stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset .3s var(--ease); }
-  .opt input:checked ~ .box svg { stroke-dashoffset: 0; }
-  .opt input:checked ~ .lbl { font-weight: 700; }
-  .opt:has(input:checked) { border-color: var(--cobalt); background: #F1F4FF; box-shadow: 0 0 0 3px rgba(33,59,218,.12); }
-  html.calm .opt:has(input:checked) { background: #FBEDE3; }
-  .opt input:focus-visible ~ .box { outline: 3px solid var(--pink); outline-offset: 2px; }
-  .opt.abst .lbl { color: var(--muted); }
-  .paper-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border-top: 2px dashed var(--line); padding-top: 1.1rem; }
-  .stamp { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-14deg) scale(2.4); opacity: 0; pointer-events: none; font-family: var(--display); font-weight: 900; font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--cobalt); border: .35rem solid var(--cobalt); box-shadow: inset 0 0 0 .2rem var(--sun); border-radius: .8rem; padding: .4rem 1.1rem; letter-spacing: .06em; background: rgba(255,255,255,.75); }
-  .stamp.go { animation: stamp .9s var(--ease) forwards; }
-  @keyframes stamp { 0% { opacity: 0; transform: translate(-50%,-50%) rotate(-14deg) scale(2.4); } 35% { opacity: 1; transform: translate(-50%,-50%) rotate(-14deg) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-50%) rotate(-14deg) scale(1); } }
-  .hands-grid .cand-row { display: grid; grid-template-columns: 1fr 7rem; gap: .8rem; align-items: center; padding: .45rem 0; border-bottom: 1px solid var(--line); }
-  .hands-grid .cand-row:last-child { border-bottom: 0; }
-  .hands-grid input { margin-top: 0; text-align: center; font-weight: 700; font-size: 1.1rem; }
-  .warn { color: #C2264F; font-size: .9rem; font-weight: 600; }
-
-  /* ---------- Результати ---------- */
-  .res + .res { margin-top: 1rem; }
-  .res h3 { font-size: 1.15rem; }
-  .res .ico { position: absolute; top: 1.2rem; right: 1.2rem; width: 1.8rem; height: 1.8rem; opacity: .9; }
-  .res .meta { color: var(--muted); font-size: .9rem; margin: .25rem 0 1rem; }
-  .barrow { display: grid; grid-template-columns: minmax(8rem, 15rem) 1fr 5.5rem; gap: .8rem; align-items: center; padding: .35rem 0; }
-  @media (max-width: 560px) { .barrow { grid-template-columns: 1fr 4.5rem; } .barrow .track { grid-column: 1 / -1; grid-row: 2; } }
-  .barrow .nm { font-weight: 600; }
-  .barrow.win .nm::after { content: " 👑"; }
-  .track { height: 1.6rem; background: #F4EEDB; border-radius: 999px; overflow: hidden; }
-  .fill { height: 100%; width: 0; border-radius: 999px; background: var(--cobalt); transition: width 1s var(--ease); }
-  .win .fill { background: linear-gradient(90deg, var(--cobalt) 0%, var(--cobalt) 60%, var(--pink)); }
-  .barrow.muted .fill { background: #D9D3BF; }
-  .num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .num small { display: block; font-weight: 500; color: var(--muted); font-size: .8rem; }
-  .verdict { margin-top: 1rem; padding: .8rem 1rem; border-radius: .9rem; font-weight: 700; background: var(--sun); color: var(--ink); }
-  .verdict.tie { background: #FFE3DB; color: #8A2E17; }
-  .verdict.none { background: var(--chalk); color: var(--muted); }
-  .tbl-wrap { overflow-x: auto; }
-  table.tbl { border-collapse: collapse; width: 100%; font-size: .93rem; }
-  .tbl th, .tbl td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .tbl th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-
-  /* ---------- Показ на екрані ---------- */
-  .show { position: fixed; inset: 0; z-index: 100; background: var(--cobalt); color: #fff; display: none; flex-direction: column; padding: 2rem clamp(1rem, 5vw, 5rem); overflow: auto; }
-  .show.on { display: flex; }
-  .show-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  .show-top .kicker { transform: none; }
-  .show-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 2rem 0; }
-  .show h2 { font-family: var(--brand); text-transform: uppercase; font-size: clamp(2rem, 5.5vw, 4.6rem); font-weight: 900; margin-bottom: 2rem; color: var(--cream); }
-  .show-top .brand svg { width: 3rem; height: 3rem; }
-  .show .barrow { grid-template-columns: minmax(10rem, 22rem) 1fr 7rem; font-size: clamp(1.1rem, 2.2vw, 1.6rem); padding: .6rem 0; }
-  .show .track { height: 2.6rem; background: rgba(254,248,232,.12); }
-  .show .fill { background: rgba(254,248,232,.55); }
-  .show .win .nm { color: var(--sun); }
-  .show .win .fill { background: var(--sun); }
-  .show .num small { color: rgba(255,255,255,.7); }
-  .show .winner { margin-top: 2rem; font-family: var(--brand); font-weight: 900; text-transform: uppercase; font-size: clamp(1.4rem, 3.6vw, 2.8rem); opacity: 0; transform: translateY(20px); transition: all .7s var(--ease) 1.1s; }
-  .show .winner.in { opacity: 1; transform: none; }
-  .show .winner span { color: var(--sun); }
-  .show-nav { display: flex; gap: .7rem; justify-content: center; align-items: center; }
-  .show .btn.ghost { color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.4); }
-  .show .btn.ghost:hover { background: rgba(255,255,255,.12); }
-  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 110; overflow: hidden; }
-  .confetti i { position: absolute; top: -2rem; width: .7rem; height: 1.1rem; border-radius: .15rem; animation: fall linear forwards; }
-  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
-
-  /* ---------- Протокол ---------- */
-  .doc { background: #fff; border-radius: 1rem; color: #111; font-family: "Times New Roman", Times, serif; font-size: 14pt; line-height: 1.45; padding: 2.2rem 2.4rem; border-radius: .4rem; box-shadow: 0 20px 40px -28px rgba(27,37,89,.5), 0 0 0 1px var(--line); max-width: 52rem; margin: 0 auto; }
-  .doc h3 { font-family: inherit; text-align: center; font-size: 15pt; margin: 0; }
-  .doc .c { text-align: center; }
-  .doc p { margin: .35rem 0; text-align: justify; }
-  .doc .two { display: flex; justify-content: space-between; margin: .6rem 0 1rem; }
-  .doc ol { margin: .3rem 0 .6rem; padding-left: 1.6rem; }
-  .doc .sign { display: flex; justify-content: space-between; margin-top: 1.6rem; }
-  .doc table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: 12pt; }
-  .doc td, .doc th { border: 1px solid #333; padding: .25rem .45rem; }
-  .doc .pb { page-break-before: always; margin-top: 2.5rem; }
-
-  footer { background: var(--ink); color: var(--cream); padding: 2.2rem 0; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-  footer p { margin: 0; opacity: .75; font-size: .92rem; }
-  .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 150%); background: var(--ink); color: #fff; padding: .8rem 1.3rem; border-radius: 999px; font-weight: 600; z-index: 120; transition: transform .35s var(--ease), opacity .35s; opacity: 0; max-width: calc(100% - 2rem); text-align: center; }
-  .toast.on { transform: translate(-50%, 0); opacity: 1; }
-
-  @page { size: A4; margin: 2cm 1.5cm 2cm 2.5cm; }
-  @media print {
-    body { background: #fff; }
-    .hero, .tabs-wrap, footer, .no-print, .toast, .show, .confetti, .panel:not(#p-protocol) { display: none !important; }
-    .panel, .panel * { animation: none !important; opacity: 1 !important; }
-    #p-protocol { display: block !important; }
-    main { padding: 0; }
-    .doc { box-shadow: none; padding: 0; max-width: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+  .btn.sm { padding: .5rem 1rem; font-size: .92rem; }
+  .sec-title { font-family: var(--brand); font-weight: 900; text-transform: uppercase; font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.01em; }
+  .sec-title em { font-style: normal; background: var(--sun); color: var(--ink); padding: 0 .16em; border-radius: .14em; display: inline-block; transform: rotate(-1.5deg); }
+  .lead { color: var(--muted); max-width: 40rem; margin: .8rem 0 0; font-size: 1.1rem; }
+  [hidden] { display: none !important; }
+  section.band { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -312,668 +56,531 @@
   </symbol>
 </svg>
 
+<!-- ============ ШАПКА ============ -->
+<style>
+  .hero { background: var(--cobalt); color: var(--cream); position: relative; overflow: hidden; padding-top: 1.1rem; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60rem 30rem at 85% 30%, #2E4BF0 0%, transparent 60%), radial-gradient(40rem 22rem at 0% 100%, var(--deep) 0%, transparent 70%); opacity: .6; }
+  html.calm .hero::before { display: none; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--cream); }
+  .brand svg { width: 2.6rem; height: 2.6rem; }
+  .brand b { font-family: var(--brand); font-weight: 900; font-size: 1.02rem; line-height: .95; }
+  .brand small { display: block; font-weight: 500; font-size: .78rem; opacity: .75; margin-top: .25rem; }
+  .calm-btn { border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: .6rem; background: rgba(254,248,232,.12); color: var(--cream); padding: .4rem .5rem .4rem .9rem; border-radius: 999px; font-weight: 600; font-size: .95rem; min-height: 44px; }
+  .calm-btn i { position: relative; width: 2.6rem; height: 1.55rem; border-radius: 999px; background: linear-gradient(90deg, var(--sun), var(--pink)); }
+  .calm-btn i::after { content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #fff; transition: transform .35s var(--ease); }
+  .calm-btn[aria-pressed="true"] i::after { transform: translateX(1.05rem); }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 2rem; align-items: center; padding: 3rem 0 4.2rem; }
+  .kicker { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--display); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sun); }
+  .kicker::before { content: ""; width: 1.6rem; height: 2px; background: currentColor; }
+  .hero h1 { font-family: var(--brand); font-weight: 900; text-transform: uppercase; font-size: clamp(2.5rem, 7.2vw, 5.6rem); line-height: .98; margin: 1rem 0 1.1rem; }
+  .hero h1 em { font-style: normal; color: var(--ink); background: var(--sun); padding: 0 .18em; border-radius: .14em; display: inline-block; transform: rotate(-1.5deg); }
+  .hero h1 .c { color: var(--pink); }
+  .hero p { margin: 0; font-size: 1.15rem; opacity: .92; max-width: 34rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.8rem; }
+  .hero .btn.ghost { color: var(--cream); box-shadow: inset 0 0 0 2px rgba(254,248,232,.45); }
+  .mark { width: 100%; max-width: 20rem; justify-self: center; overflow: visible; }
+  .mark .k { transform-box: view-box; transform-origin: 50px 50px; animation: breathe 5s var(--ease) infinite; }
+  @keyframes breathe { 0%, 100% { translate: 0 0; } 40%, 60% { translate: -4px -4px; } }
+  .mark .tick { stroke-dasharray: 60; stroke-dashoffset: 60; animation: tick 5s var(--ease) infinite; }
+  @keyframes tick { 0%, 30% { stroke-dashoffset: 60; } 50%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -60; } }
+  html.calm .mark .tick { stroke-dashoffset: 0; }
+  .ticker { background: var(--sun); color: var(--ink); overflow: hidden; white-space: nowrap; transform: rotate(-1.2deg); margin: 0 -2rem -1px; padding: .7rem 0; font: 900 1.05rem var(--brand); letter-spacing: .04em; text-transform: uppercase; }
+  .ticker div { display: inline-block; animation: run 30s linear infinite; }
+  .ticker span { padding: 0 1rem; } .ticker i { font-style: normal; color: var(--pink); }
+  @keyframes run { to { transform: translateX(-50%); } }
+  @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; padding: 2rem 0 3.4rem; } .mark { display: none; } .brand small { display: none; } }
+</style>
 <header class="hero">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="index.html" aria-label="На головну сторінку молодіжного простору «Повір у себе»">
-        <svg aria-hidden="true"><use href="#mk"/></svg>
-        <span><b>ПОВІР<br>У СЕБЕ</b><small>молодіжний простір</small></span>
-      </a>
+      <a class="brand" href="index.html" aria-label="На головну сторінку молодіжного простору «Повір у себе»"><svg aria-hidden="true"><use href="#mk"/></svg><span><b>ПОВІР<br>У СЕБЕ</b><small>молодіжний простір</small></span></a>
       <button class="calm-btn" id="calm" type="button" aria-pressed="false">Спокійний режим <i></i></button>
     </div>
     <div class="hero-grid">
       <div>
-        <span class="kicker">Вибори в раду простору</span>
-        <h1>Обираємо <em>раду</em> простору<span class="c">.</span></h1>
-        <p>Посади, кандидати, присутні й бюлетені в одному місці. Кожен голосує сам, сайт чесно рахує голоси й одразу готує протокол зборів.</p>
-        <div class="hero-cta">
-          <button class="btn sun" type="button" data-go="meeting">Почати вибори →</button>
-          <button class="btn line" type="button" data-go="vote">До бюлетенів</button>
+        <span class="kicker">Вибори команди простору</span>
+        <h1>Обираємо <em>команду</em> простору<span class="c">.</span></h1>
+        <p>Висуваємо кандидатів, голосуємо відкрито і бачимо результати одразу, щойно голос записано.</p>
+        <div class="cta">
+          <a class="btn sun" href="#vote">До голосування →</a>
+          <a class="btn ghost" href="#rules">Як ми голосуємо</a>
         </div>
       </div>
       <svg class="mark" viewBox="-6 -6 112 112" aria-hidden="true">
-        <path class="k k1" d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/>
-        <g transform="rotate(90 50 50)"><path class="k k2" d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" style="animation-name:breathe"/></g>
-        <g transform="rotate(180 50 50)"><path class="k k3" d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" style="animation-name:breathe"/></g>
-        <g transform="rotate(270 50 50)"><path class="k k4" d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" style="animation-name:breathe"/></g>
+        <path class="k" d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/>
+        <g transform="rotate(90 50 50)"><path class="k" d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870"/></g>
+        <g transform="rotate(180 50 50)"><path class="k" d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/></g>
+        <g transform="rotate(270 50 50)"><path class="k" d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/></g>
         <path class="tick" d="M35 51l10 10 21-22" fill="none" stroke="#FEF8E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
   </div>
-  <div class="ticker" aria-hidden="true"><div><span>Твій голос</span><i>✶</i><span>Твій вибір</span><i>✶</i><span>Повір у себе</span><i>✶</i><span>Рада простору</span><i>✶</i><span>Обираємо разом</span><i>✶</i><span>Твій голос</span><i>✶</i><span>Твій вибір</span><i>✶</i><span>Повір у себе</span><i>✶</i><span>Рада простору</span><i>✶</i><span>Обираємо разом</span><i>✶</i><span>Твій голос</span><i>✶</i><span>Твій вибір</span><i>✶</i><span>Повір у себе</span><i>✶</i><span>Рада простору</span><i>✶</i><span>Обираємо разом</span><i>✶</i><span>Твій голос</span><i>✶</i><span>Твій вибір</span><i>✶</i><span>Повір у себе</span><i>✶</i><span>Рада простору</span><i>✶</i><span>Обираємо разом</span><i>✶</i><span>Твій голос</span><i>✶</i><span>Твій вибір</span><i>✶</i><span>Повір у себе</span><i>✶</i><span>Рада простору</span><i>✶</i><span>Обираємо разом</span><i>✶</i><span>Твій голос</span><i>✶</i><span>Твій вибір</span><i>✶</i><span>Повір у себе</span><i>✶</i><span>Рада простору</span><i>✶</i><span>Обираємо разом</span><i>✶</i></div></div>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 </header>
 
-<div class="tabs-wrap">
+<!-- ============ НАВІГАЦІЯ ============ -->
+<style>
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--chalk) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: .4rem; overflow-x: auto; padding-block: .6rem; scrollbar-width: none; }
+  .nav a { flex: none; text-decoration: none; font-weight: 600; padding: .55rem 1rem; border-radius: 999px; color: var(--muted); }
+  .nav a:hover { background: var(--mint); color: var(--ink); }
+  .nav .count { margin-left: auto; flex: none; font-weight: 700; background: var(--cobalt); color: var(--cream); border-radius: 999px; padding: .5rem 1rem; white-space: nowrap; }
+  .nav .count b { color: var(--sun); font-family: var(--display); }
+</style>
+<nav class="nav" aria-label="Розділи">
   <div class="wrap">
-    <div class="tabs" role="tablist" aria-label="Етапи виборів" id="tabs"></div>
+    <a href="#rules">Правила</a><a href="#team">Посади й кандидати</a><a href="#vote">Голосування</a><a href="#results">Результати</a>
+    <span class="count">Проголосували: <b id="nav-count">0</b></span>
   </div>
+</nav>
+
+<!-- ============ ПРАВИЛА ============ -->
+<style>
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.2rem; }
+  .rule { background: var(--paper); border-radius: 1.4rem; padding: 1.5rem; border: 2px solid var(--line); position: relative; overflow: hidden; }
+  .rule .n { width: 2.6rem; height: 2.6rem; border-radius: .8rem; display: grid; place-items: center; font: 900 1.2rem var(--brand); background: var(--sun); color: var(--ink); margin-bottom: 1rem; }
+  .rule:nth-child(3n+2) .n { background: var(--pink); color: #fff; }
+  .rule:nth-child(3n) .n { background: var(--cobalt); color: var(--cream); }
+  .rule h3 { font-family: var(--display); font-size: 1.12rem; margin-bottom: .45rem; }
+  .rule p { margin: 0; color: var(--muted); }
+  .note { margin-top: 1rem; display: flex; gap: .9rem; align-items: center; background: var(--mint); border-radius: 1.2rem; padding: 1rem 1.3rem; font-weight: 500; }
+  .note svg { width: 2rem; height: 2rem; flex: none; }
+  @media (max-width: 900px) { .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .rules { grid-template-columns: 1fr; } }
+</style>
+<section class="band" id="rules">
+  <div class="wrap">
+    <h2 class="sec-title">Правила <em>голосування</em></h2>
+    <p class="lead">Коротко і чесно: як обираємо команду простору.</p>
+    <div class="rules">
+      <article class="rule"><div class="n">1</div><h3>Хто голосує</h3><p>Кожен учасник простору, присутній на зборах. Один учасник має один голос на кожну посаду.</p></article>
+      <article class="rule"><div class="n">2</div><h3>Як стати кандидатом</h3><p>Висунути себе або друга, якщо він згоден. Кандидат за 30 секунд розповідає, чому саме він і що зробить.</p></article>
+      <article class="rule"><div class="n">3</div><h3>Як голосуємо</h3><p>Відкрито. Кожен по черзі називає, за кого голосує на кожну посаду, а ведучий одразу вписує вибір на екрані.</p></article>
+      <article class="rule"><div class="n">4</div><h3>Хто перемагає</h3><p>Той, хто набрав найбільше голосів на свою посаду. Результати видно відразу після кожного голосу.</p></article>
+      <article class="rule"><div class="n">5</div><h3>Якщо нічия</h3><p>Переголосовуємо лише між лідерами з однаковою кількістю голосів. Якщо знову нічия, можна обрати обох як команду з двох людей.</p></article>
+      <article class="rule"><div class="n">6</div><h3>Одна людина, одна посада</h3><p>Якщо хтось переміг на двох посадах, він обирає одну, а на іншу проходить наступний за кількістю голосів.</p></article>
+    </div>
+    <div class="note"><svg aria-hidden="true"><use href="#mk"/></svg><span>Голосуємо з повагою: не тиснемо, не перебиваємо і приймаємо результат. Координатор простору не голосує й не балотується, він стежить за порядком.</span></div>
+  </div>
+</section>
+
+<!-- ============ ПОСАДИ Й КАНДИДАТИ ============ -->
+<style>
+  #team { background: var(--paper); }
+  .team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.2rem; }
+  .pos { background: var(--chalk); border-radius: 1.4rem; padding: 1.3rem; display: flex; flex-direction: column; gap: .7rem; border: 2px solid transparent; transition: border-color .2s; }
+  .pos:focus-within { border-color: var(--cobalt); }
+  .pos-top { display: flex; align-items: flex-start; gap: .6rem; }
+  .pos .ico { width: 2.6rem; height: 2.6rem; border-radius: .8rem; display: grid; place-items: center; flex: none; background: var(--cobalt); color: var(--sun); font: 900 .78rem var(--brand); letter-spacing: .02em; }
+  .pos input.pn { flex: 1; border: 0; background: transparent; font: 700 1.08rem var(--display); color: var(--ink); padding: .2rem .3rem; border-radius: .5rem; width: 100%; }
+  .pos input.pn:hover, .pos input.pn:focus { background: var(--paper); outline: none; }
+  .pos .x { border: 0; background: transparent; cursor: pointer; color: var(--muted); width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; flex: none; margin: -.5rem -.5rem 0 0; }
+  .pos .x:hover { background: var(--paper); color: var(--pink); }
+  .pos .desc { margin: 0; color: var(--muted); font-size: .95rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 2.2rem; }
+  .chip { display: inline-flex; align-items: center; gap: .2rem; background: var(--paper); border-radius: 999px; padding: .3rem .3rem .3rem .85rem; font-weight: 600; font-size: .95rem; box-shadow: 0 1px 0 var(--line); }
+  .chip button { border: 0; background: transparent; cursor: pointer; width: 28px; height: 28px; border-radius: 50%; color: var(--muted); }
+  .chip button:hover { background: var(--pink); color: #fff; }
+  .chips .empty { color: var(--muted); font-size: .92rem; align-self: center; }
+  .add { display: flex; gap: .4rem; margin-top: auto; }
+  .add input { flex: 1; border: 2px solid var(--line); background: var(--paper); border-radius: 999px; padding: .6rem 1rem; font-size: 1rem; min-height: 44px; }
+  .add input:focus { border-color: var(--cobalt); outline: none; }
+  .add button { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--sun); color: var(--ink); font: 900 1.4rem var(--brand); cursor: pointer; }
+  .pos.new { border: 2px dashed var(--line); background: transparent; justify-content: center; }
+  .pos.new h3 { font-family: var(--display); font-size: 1.05rem; }
+  @media (max-width: 900px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .team { grid-template-columns: 1fr; } }
+</style>
+<section class="band" id="team">
+  <div class="wrap">
+    <h2 class="sec-title">Посади й <em>кандидати</em></h2>
+    <p class="lead">Впишіть кандидатів на кожну посаду і натисніть «+» або Enter. Назву посади можна змінити, просто клацнувши на неї.</p>
+    <div class="team" id="team-list"></div>
+  </div>
+</section>
+
+<!-- ============ ГОЛОСУВАННЯ ============ -->
+<style>
+  .vote-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; margin-top: 2.2rem; align-items: start; }
+  .ballot { background: var(--paper); border-radius: 1.6rem; padding: 1.6rem; box-shadow: 0 18px 40px -24px rgba(14,26,102,.45); position: relative; border-top: 10px solid var(--cobalt); }
+  .ballot-head { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.2rem; }
+  .ballot-head svg { width: 2.4rem; height: 2.4rem; }
+  .ballot-head b { font: 900 1.3rem var(--brand); letter-spacing: .04em; }
+  .ballot-head small { display: block; color: var(--muted); font-size: .85rem; }
+  label.f { display: block; font-weight: 700; margin-bottom: .4rem; }
+  .who { width: 100%; border: 2px solid var(--line); border-radius: 1rem; padding: .8rem 1rem; font-size: 1.1rem; min-height: 50px; background: var(--chalk); }
+  .who:focus { border-color: var(--cobalt); outline: none; }
+  .bq { margin-top: 1.2rem; padding-top: 1.1rem; border-top: 2px dashed var(--line); }
+  .bq h4 { margin: 0 0 .6rem; font: 700 1rem var(--display); }
+  .opts { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .opt { border: 2px solid var(--line); background: var(--paper); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; gap: .45rem; transition: all .18s var(--ease); }
+  .opt:hover { border-color: var(--cobalt); }
+  .opt[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: var(--cream); transform: scale(1.03); }
+  .opt[aria-pressed="true"]::before { content: "✓"; color: var(--sun); font-weight: 900; }
+  .opt.abs { color: var(--muted); }
+  .opt.abs[aria-pressed="true"] { background: var(--muted); border-color: var(--muted); }
+  .ballot-foot { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1.5rem; }
+  .hint { color: var(--muted); font-size: .92rem; margin: 0; }
+  .list { background: var(--paper); border-radius: 1.6rem; padding: 1.4rem; }
+  .list-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .8rem; }
+  .list-head h3 { font-family: var(--display); font-size: 1.2rem; }
+  .list-head span { color: var(--muted); font-weight: 600; }
+  .voter { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: .8rem; align-items: center; padding: .75rem 0; border-top: 1px solid var(--line); animation: pop .5s var(--ease); }
+  .voter .av { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--sun); font: 900 .95rem var(--brand); }
+  .voter:nth-child(3n+1) .av { background: var(--pink); color: #fff; }
+  .voter:nth-child(3n) .av { background: var(--mint); }
+  .voter b { display: block; }
+  .voter small { color: var(--muted); display: block; font-size: .88rem; line-height: 1.4; }
+  .voter .acts { display: flex; gap: .2rem; }
+  .voter .acts button { border: 0; background: transparent; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; color: var(--muted); font-size: 1rem; }
+  .voter .acts button:hover { background: var(--chalk); color: var(--ink); }
+  .voter .acts button.del:hover { background: var(--pink); color: #fff; }
+  .list .empty { color: var(--muted); padding: 1.2rem 0 .4rem; border-top: 1px solid var(--line); }
+  @keyframes pop { from { opacity: 0; transform: translateY(-8px); } }
+  @media (max-width: 860px) { .vote-grid { grid-template-columns: 1fr; } }
+</style>
+<section class="band" id="vote">
+  <div class="wrap">
+    <h2 class="sec-title">Голосу<em>вання</em></h2>
+    <p class="lead">Учасник називає своє ім’я і за кого голосує. Ви натискаєте кандидатів і «Записати голос», і результати внизу одразу оновлюються.</p>
+    <div class="vote-grid">
+      <form class="ballot" id="ballot" autocomplete="off">
+        <div class="ballot-head"><svg aria-hidden="true"><use href="#mk"/></svg><div><b>БЮЛЕТЕНЬ</b><small id="ballot-sub">Вибори команди простору «Повір у себе»</small></div></div>
+        <label class="f" for="who">Хто голосує</label>
+        <input class="who" id="who" placeholder="Прізвище та ім’я учасника" maxlength="60">
+        <div id="questions"></div>
+        <div class="ballot-foot">
+          <button class="btn sun" type="submit" id="save-vote">Записати голос ✓</button>
+          <button class="btn ghost sm" type="button" id="cancel-edit" hidden>Скасувати зміну</button>
+        </div>
+      </form>
+      <div class="list">
+        <div class="list-head"><h3>Хто за кого голосував</h3><span id="list-count"></span></div>
+        <div id="voters"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ РЕЗУЛЬТАТИ ============ -->
+<style>
+  #results { background: var(--cobalt); color: var(--cream); position: relative; overflow: hidden; }
+  #results .sec-title em { color: var(--ink); }
+  #results .lead { color: var(--cream); opacity: .85; }
+  .res-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; flex-wrap: wrap; }
+  .res-btns { display: flex; gap: .6rem; flex-wrap: wrap; }
+  #results .btn.ghost { color: var(--cream); box-shadow: inset 0 0 0 2px rgba(254,248,232,.5); }
+  .res { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin-top: 2.2rem; }
+  .rc { background: rgba(254,248,232,.08); border: 1px solid rgba(254,248,232,.16); border-radius: 1.4rem; padding: 1.3rem; }
+  .rc.bump { animation: bump .7s var(--ease); }
+  @keyframes bump { 30% { background: rgba(218,247,103,.22); } }
+  .rc h3 { font-family: var(--display); font-size: 1.05rem; display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+  .rc h3 span { font: 500 .85rem var(--body); opacity: .75; white-space: nowrap; }
+  .win { margin: .9rem 0 1rem; display: flex; align-items: center; gap: .7rem; min-height: 3rem; }
+  .win .crown { width: 3rem; height: 3rem; border-radius: .9rem; background: var(--sun); color: var(--ink); display: grid; place-items: center; flex: none; }
+  .win .crown svg { width: 1.6rem; height: 1.6rem; }
+  .win.tie .crown { background: var(--pink); color: #fff; }
+  .win.none .crown { background: rgba(254,248,232,.15); color: var(--cream); }
+  .win b { font: 900 1.35rem/1.1 var(--brand); text-transform: uppercase; display: block; }
+  .win small { opacity: .8; }
+  .row { margin-top: .55rem; }
+  .row .lbl { display: flex; justify-content: space-between; gap: .6rem; font-weight: 600; font-size: .95rem; }
+  .row .lbl span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .track { height: .8rem; border-radius: 999px; background: rgba(254,248,232,.14); margin-top: .3rem; overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; background: var(--cream); width: 0; transition: width .8s var(--ease); }
+  .row.top .fill { background: var(--sun); }
+  .row.abs .fill { background: rgba(254,248,232,.4); }
+  .res-empty { margin-top: 2rem; background: rgba(254,248,232,.08); border-radius: 1.4rem; padding: 2rem; text-align: center; font-size: 1.1rem; }
+  .danger-zone { margin-top: 2.6rem; display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; opacity: .9; }
+  .danger-zone .btn { background: rgba(254,248,232,.12); color: var(--cream); }
+  .danger-zone .btn.armed { background: var(--pink); color: #fff; }
+</style>
+<section class="band" id="results">
+  <div class="wrap">
+    <div class="res-top">
+      <div>
+        <h2 class="sec-title">Результати <em>наживо</em></h2>
+        <p class="lead" id="res-sub">Оновлюються одразу після кожного голосу.</p>
+      </div>
+      <div class="res-btns">
+        <button class="btn sun" type="button" id="screen-open">▶ На весь екран</button>
+        <button class="btn ghost" type="button" id="print">Друкувати підсумки</button>
+      </div>
+    </div>
+    <div class="res" id="res-list"></div>
+    <div class="danger-zone">
+      <button class="btn sm" type="button" id="reset-votes">Очистити голоси</button>
+      <button class="btn sm" type="button" id="reset-all">Почати нові вибори</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОКАЗ НА ЕКРАНІ ============ -->
+<style>
+  .screen { position: fixed; inset: 0; z-index: 100; background: var(--night); color: var(--cream); padding: clamp(1.2rem, 3vw, 2.6rem); overflow: auto; display: none; }
+  .screen.on { display: block; animation: pop .4s var(--ease); }
+  .screen-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .screen-top .brand b { font-size: 1.2rem; }
+  .screen h2 { font: 900 clamp(2rem, 4.6vw, 4rem) var(--brand); text-transform: uppercase; margin: 1.4rem 0 .4rem; }
+  .screen h2 em { font-style: normal; background: var(--sun); color: var(--ink); padding: 0 .16em; border-radius: .14em; }
+  .screen .live { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; color: var(--sun); }
+  .screen .live::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--pink); animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .screen .res { margin-top: 1.6rem; }
+  .screen .rc { background: rgba(254,248,232,.07); }
+  .screen .win b { font-size: clamp(1.4rem, 2.4vw, 2.1rem); }
+  .screen .row .lbl { font-size: 1.1rem; }
+  .screen .track { height: 1.1rem; }
+  .screen .close { border: 0; cursor: pointer; background: rgba(254,248,232,.14); color: var(--cream); border-radius: 999px; padding: .7rem 1.2rem; font-weight: 700; min-height: 44px; }
+</style>
+<div class="screen" id="screen" role="dialog" aria-modal="true" aria-label="Результати на весь екран">
+  <div class="screen-top">
+    <span class="brand"><svg aria-hidden="true"><use href="#mk"/></svg><span><b>ПОВІР<br>У СЕБЕ</b></span></span>
+    <button class="close" id="screen-close" type="button">✕ Закрити (Esc)</button>
+  </div>
+  <h2>Наша <em>команда</em></h2>
+  <span class="live" id="screen-live">Наживо</span>
+  <div class="res" id="screen-list"></div>
 </div>
 
-<main>
-  <div class="wrap">
-
-    <!-- 1. Збори -->
-    <section class="panel" id="p-meeting" role="tabpanel">
-      <div class="head">
-        <div>
-          <h2>Збори</h2>
-          <p>Основні дані для протоколу. Усе зберігається лише в цьому браузері: імена учасників нікуди в інтернет не надсилаються.</p>
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="card stack">
-          <label class="f">Назва зборів<input class="inp" data-meta="title"></label>
-          <div class="grid2" style="gap:.8rem">
-            <label class="f">Дата<input class="inp" type="date" data-meta="date"></label>
-            <label class="f">Номер протоколу<input class="inp" type="number" min="1" data-meta="no"></label>
-          </div>
-          <label class="f">Місце проведення<input class="inp" data-meta="place"></label>
-          <label class="f">Усього учасників простору <small>(необов’язково, для кворуму)</small><input class="inp" type="number" min="0" data-meta="total" placeholder="Наприклад, 25"></label>
-        </div>
-        <div class="card stack">
-          <label class="f">Головуючий на зборах<input class="inp" data-meta="chair" placeholder="Хто веде збори"></label>
-          <label class="f">Секретар зборів<input class="inp" data-meta="secretary" placeholder="Хто веде протокол"></label>
-          <label class="f">Лічильна комісія <small>(через кому)</small><input class="inp" data-meta="counters" placeholder="2–3 особи, які рахують голоси"></label>
-          <label class="f">Координатор молодіжного простору<input class="inp" data-meta="coordinator"></label>
-        </div>
-      </div>
-      <div class="card" style="margin-top:1rem">
-        <div class="grid2">
-          <div>
-            <p class="f" style="margin:0 0 .5rem;font-weight:600">Як голосуємо</p>
-            <div class="seg" data-opt="mode">
-              <button type="button" data-v="ballot">Бюлетені</button>
-              <button type="button" data-v="hands">Підняттям рук</button>
-            </div>
-            <p class="hint" id="mode-hint"></p>
-          </div>
-          <div>
-            <p class="f" style="margin:0 0 .5rem;font-weight:600">Хто за кого голосував</p>
-            <div class="seg" data-opt="secret">
-              <button type="button" data-v="open">Відкрито, з іменами</button>
-              <button type="button" data-v="secret">Таємно</button>
-            </div>
-            <p class="hint" id="secret-hint"></p>
-          </div>
-          <div>
-            <p class="f" style="margin:0 0 .5rem;font-weight:600">Хто перемагає</p>
-            <div class="seg" data-opt="majority">
-              <button type="button" data-v="relative">Найбільше голосів</button>
-              <button type="button" data-v="absolute">Понад половину</button>
-            </div>
-            <p class="hint" id="majority-hint"></p>
-          </div>
-        </div>
-      </div>
-      <div class="row no-print" style="margin-top:1.4rem;justify-content:space-between">
-        <div class="row">
-          <button class="btn ghost sm" id="export" type="button">⬇ Зберегти копію (файл)</button>
-          <label class="btn ghost sm" style="cursor:pointer">⬆ Відкрити копію<input type="file" id="import" accept=".json,application/json" class="sr"></label>
-        </div>
-        <button class="btn danger sm" id="reset" type="button">Почати нові вибори</button>
-      </div>
-      <div class="row" style="margin-top:1.4rem"><button class="btn sun" type="button" data-go="positions">Далі: посади →</button></div>
-    </section>
-
-    <!-- 2. Посади -->
-    <section class="panel" id="p-positions" role="tabpanel">
-      <div class="head">
-        <div>
-          <h2>Посади</h2>
-          <p>Хто є хто в молодіжному просторі. Вимкніть посади, на які сьогодні не обираєте, або додайте свої. Назву й опис можна змінити, просто клацнувши на текст.</p>
-        </div>
-      </div>
-      <div class="who">
-        <div class="card"><span class="tag pink">Призначається</span><h3>Координатор простору</h3><p>Дорослий молодіжний працівник, якого призначає ліцей. Відповідає за безпеку, документи, зв’язок із ліцеєм і селищною радою, підтримує раду. На виборах не балотується.</p></div>
-        <div class="card"><span class="tag sun">Обирає молодь</span><h3>Рада простору</h3><p>Голова, заступник, секретар і відповідальні за напрями. Планують події разом із координатором і говорять від імені молоді.</p></div>
-        <div class="card"><span class="tag">Лише на зборах</span><h3>Головуючий, секретар, лічильна комісія</h3><p>Обираються на початку зборів, щоб провести голосування й підписати протокол. Після зборів повноваження закінчуються.</p></div>
-      </div>
-      <div class="card">
-        <div id="pos-list"></div>
-        <form class="row" id="pos-add" style="margin-top:1rem">
-          <input class="inp" id="pos-new" placeholder="Нова посада, наприклад «Відповідальний за волонтерство»" aria-label="Нова посада">
-          <button class="btn" type="submit">+ Додати посаду</button>
-        </form>
-      </div>
-      <div class="row" style="margin-top:1.4rem"><button class="btn sun" type="button" data-go="candidates">Далі: кандидати →</button></div>
-    </section>
-
-    <!-- 3. Кандидати -->
-    <section class="panel" id="p-candidates" role="tabpanel">
-      <div class="head">
-        <div>
-          <h2>Кандидати</h2>
-          <p>Впишіть, хто балотується на кожну посаду. Якщо кандидат один, у бюлетені буде вибір «За / Проти / Утримуюсь».</p>
-        </div>
-      </div>
-      <div id="cand-list" class="stack"></div>
-      <datalist id="dl-people"></datalist>
-      <div class="row" style="margin-top:1.4rem"><button class="btn sun" type="button" data-go="present">Далі: присутні →</button></div>
-    </section>
-
-    <!-- 4. Присутні -->
-    <section class="panel" id="p-present" role="tabpanel">
-      <div class="head">
-        <div>
-          <h2>Присутні</h2>
-          <p>Хто з молоді прийшов і має право голосу. Можна вписувати по одному або вставити цілий список.</p>
-        </div>
-        <div class="stat" id="present-stat"></div>
-      </div>
-      <div class="grid2">
-        <div class="card">
-          <form class="row" id="person-add">
-            <input class="inp" id="person-new" placeholder="Прізвище та ім’я" aria-label="Прізвище та ім’я присутнього" autocomplete="off">
-            <button class="btn" type="submit">+ Додати</button>
-          </form>
-          <details style="margin-top:1rem">
-            <summary style="cursor:pointer;font-weight:600">Вставити список одразу</summary>
-            <textarea class="inp" id="paste" placeholder="Кожне ім’я з нового рядка. Можна вставити рядки з Google Таблиці: дати й позначки часу сайт прибере сам."></textarea>
-            <button class="btn sm" id="paste-go" type="button" style="margin-top:.6rem">Додати всіх зі списку</button>
-          </details>
-        </div>
-        <div class="card"><ul class="people" id="people"></ul></div>
-      </div>
-      <div class="row" style="margin-top:1.4rem"><button class="btn sun" type="button" data-go="vote">Далі: голосування →</button></div>
-    </section>
-
-    <!-- 5. Голосування -->
-    <section class="panel" id="p-vote" role="tabpanel">
-      <div class="head">
-        <div>
-          <h2>Голосування</h2>
-          <p id="vote-sub"></p>
-        </div>
-        <div class="stat" id="vote-stat"></div>
-      </div>
-      <div id="vote-area"></div>
-    </section>
-
-    <!-- 6. Результати -->
-    <section class="panel" id="p-results" role="tabpanel">
-      <div class="head">
-        <div>
-          <h2>Результати</h2>
-          <p id="res-sub"></p>
-        </div>
-        <div class="row">
-          <button class="btn sun" id="show-open" type="button">▶ Показати на екрані</button>
-          <button class="btn ghost" id="csv" type="button">⬇ Таблиця голосів (CSV)</button>
-        </div>
-      </div>
-      <div id="res-list"></div>
-      <div class="card" id="who-voted" style="margin-top:1.4rem"></div>
-    </section>
-
-    <!-- 7. Протокол -->
-    <section class="panel" id="p-protocol" role="tabpanel">
-      <div class="head no-print">
-        <div>
-          <h2>Протокол</h2>
-          <p>Складається автоматично з того, що ви вписали. Роздрукуйте, і головуючий та секретар підпишуть його. На другому аркуші — список присутніх для підписів.</p>
-        </div>
-        <div class="row">
-          <button class="btn sun" id="print" type="button">🖨 Друкувати</button>
-          <button class="btn ghost" id="copy" type="button">Копіювати текст</button>
-        </div>
-      </div>
-      <div class="doc" id="doc"></div>
-    </section>
-
-  </div>
-</main>
-
+<!-- ============ ПІДВАЛ І ДРУК ============ -->
+<style>
+  footer { padding: 2rem 0 2.6rem; color: var(--muted); font-size: .92rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  footer a { color: var(--ink); font-weight: 600; }
+  .toast { position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 150%); background: var(--ink); color: var(--cream); padding: .85rem 1.3rem; border-radius: 999px; font-weight: 600; z-index: 200; transition: transform .35s var(--ease); max-width: calc(100vw - 2rem); text-align: center; }
+  .toast.on { transform: translate(-50%, 0); }
+  @media print {
+    .hero, .nav, #rules, #team, #vote, .res-btns, .danger-zone, footer, .toast, .screen { display: none !important; }
+    #results { background: #fff; color: #000; padding: 0; }
+    #results .lead, .rc h3 span, .win small { color: #000; opacity: 1; }
+    .rc { border: 1px solid #999; break-inside: avoid; background: #fff; }
+    .track { background: #eee; } .fill, .row.top .fill { background: #333 !important; }
+    .win .crown { border: 1px solid #000; }
+  }
+</style>
 <footer>
   <div class="wrap">
-    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mk"/></svg><span><b>ПОВІР<br>У СЕБЕ</b><small>молодіжний простір</small></span></a>
-    <p>Степанівський ліцей · вул. Центральна, 70, селище Степанівка</p>
+    <span>Молодіжний простір «Повір у себе», Степанівський ліцей</span>
+    <span>Дані зберігаються лише в цьому браузері. <a href="index.html">Головна сторінка простору</a></span>
   </div>
 </footer>
-
-<div class="show" id="show" role="dialog" aria-modal="true" aria-label="Результати на екрані">
-  <div class="show-top">
-    <span class="brand"><svg aria-hidden="true"><use href="#mk"/></svg><span><b>ПОВІР<br>У СЕБЕ</b></span></span>
-    <span class="kicker" id="show-count"></span>
-    <button class="btn ghost sm" id="show-close" type="button">✕ Закрити</button>
-  </div>
-  <div class="show-body" id="show-body"></div>
-  <div class="show-nav">
-    <button class="btn ghost" id="show-prev" type="button">← Назад</button>
-    <button class="btn sun" id="show-next" type="button">Далі →</button>
-  </div>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-(() => {
-  "use strict";
-  const KEY = "povir-vybory-v1";
+{
+  const KEY = "povir-vybory-v2";
   const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const uid = () => Math.random().toString(36).slice(2, 9);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-  const fmtDate = iso => { if (!iso) return "«___» ____________ 20__ р."; const m = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"]; const [y, mo, d] = iso.split("-"); return `${d} ${m[+mo - 1]} ${y} року`; };
-  const plural = (n, a, b, c) => { const t = n % 10, h = n % 100; return n + " " + (t === 1 && h !== 11 ? a : t >= 2 && t <= 4 && (h < 12 || h > 14) ? b : c); };
-
-  const DEFAULT_POSITIONS = [
-    ["Голова ради молодіжного простору", "Представляє молодь, веде засідання ради, разом із координатором планує роботу простору."],
-    ["Заступник голови", "Заміняє голову, коли його немає, стежить за роботою напрямів."],
-    ["Секретар", "Веде протоколи засідань, журнал відвідувань і рейтинговий список учасників."],
-    ["Медіаменеджер", "Фото й відео з подій, дописи в соцмережах і на сайті простору."],
-    ["Організатор заходів", "Збирає ідеї молоді й готує події, толоки та свята."],
-    ["Керівник кіноклубу", "Обирає фільми, проводить перегляди й обговорення."],
-    ["Керівник ігротеки", "Настільні ігри, малювання, творчі вечори; стежить за інвентарем."]
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const norm = s => s.trim().replace(/\s+/g, " ");
+  const CROWN = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6z"/></svg>`;
+  const TIE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 9h14M5 15h14"/></svg>`;
+  const WAIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>`;
+  const DEFAULT = [
+    ["Голова простору", "ГОЛ", "Лідер команди: веде засідання й говорить від імені молоді перед ліцеєм і громадою."],
+    ["Заступник голови", "ЗАС", "Права рука голови: підхоплює справи й веде засідання, коли голови немає."],
+    ["SMM-менеджер", "SMM", "Instagram, Telegram і TikTok простору: дописи, сторіс, рілси, фото й відео з подій."],
+    ["Івент-менеджер", "EVT", "Придумує й організовує події: кіновечори, турніри, свята, толоки."],
+    ["Секретар", "СЕК", "Веде протоколи, список учасників і рейтинг балів простору."]
   ];
-  const fresh = () => ({
-    meta: { title: "Установчі збори молодіжного простору «Повір у себе»", date: today(), no: 1, place: "Степанівський ліцей, селище Степанівка", total: "", chair: "", secretary: "", counters: "", coordinator: "Хованський Владислав Юрійович" },
-    mode: "ballot", secret: "open", majority: "relative",
-    positions: DEFAULT_POSITIONS.map(([name, desc]) => ({ id: uid(), name, desc, on: true })),
-    cands: {}, people: [], ballots: [], voted: [], hands: {}, tab: "meeting"
-  });
-
+  const fresh = () => ({ positions: DEFAULT.map(([name, tag, desc]) => ({ id: uid(), name, tag, desc, cands: [] })), votes: [] });
   let S;
   try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { S = fresh(); }
-  S = Object.assign(fresh(), S);
+  if (!Array.isArray(S.positions) || !Array.isArray(S.votes)) S = fresh();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-  const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); };
+  let editing = null, picks = {};
+  const toastEl = $("#toast");
+  const toast = m => { toastEl.textContent = m; toastEl.classList.add("on"); clearTimeout(toastEl.t); toastEl.t = setTimeout(() => toastEl.classList.remove("on"), 2600); };
+  const word = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
 
-  // ---------- Обчислення ----------
-  const activePos = () => S.positions.filter(p => p.on);
-  const votingPos = () => activePos().filter(p => (S.cands[p.id] || []).length);
-  const person = id => S.people.find(p => p.id === id);
-  const hasVoted = id => S.secret === "secret" ? S.voted.includes(id) : S.ballots.some(b => b.voter === id);
-  const votersCount = () => S.mode === "hands" ? S.people.length : S.ballots.length;
+  // бігучий рядок
+  const t = ["Твій голос", "Твій вибір", "Повір у себе", "Команда простору", "Обираємо разом"].map(w => `<span>${w}</span><i>✶</i>`).join("");
+  $("#tick").innerHTML = t.repeat(6);
 
-  function tally(p) {
-    const list = S.cands[p.id] || [];
-    const single = list.length === 1;
-    const rows = list.map(c => ({ id: c.id, name: c.name, n: 0 }));
-    let against = 0, abst = 0, cast = 0;
-    if (S.mode === "hands") {
-      const h = S.hands[p.id] || {};
-      rows.forEach(r => r.n = +h[r.id] || 0);
-      against = +h.against || 0; abst = +h.abst || 0;
-      cast = rows.reduce((a, r) => a + r.n, 0) + against + abst;
-    } else {
-      S.ballots.forEach(b => {
-        const v = b.choices[p.id];
-        if (v === undefined) return;
-        cast++;
-        if (v === "abst") abst++; else if (v === "against") against++;
-        else { const r = rows.find(r => r.id === v); if (r) r.n++; }
-      });
-    }
-    const base = S.mode === "hands" ? Math.max(cast, S.people.length) : cast;
-    const max = Math.max(0, ...rows.map(r => r.n));
-    const top = rows.filter(r => r.n === max && max > 0);
-    let status = "none", winner = null, msg = "Голосів ще немає.";
-    if (cast > 0 && rows.length) {
-      if (single) {
-        const r = rows[0];
-        const ok = S.majority === "absolute" ? r.n > base / 2 : r.n > against;
-        status = ok ? "win" : "lost"; winner = ok ? r : null;
-        msg = ok ? `Обрано: ${r.name}` : `${r.name} не набрав(-ла) потрібної кількості голосів «за». Можна висунути інших кандидатів.`;
-      } else if (top.length > 1) {
-        status = "tie"; msg = `Нічия між ${top.map(t => t.name).join(" і ")}: потрібен повторний тур.`;
-      } else if (top.length === 1) {
-        if (S.majority === "absolute" && top[0].n <= base / 2) {
-          const sorted = [...rows].sort((a, b) => b.n - a.n).slice(0, 2);
-          status = "tie"; msg = `Ніхто не набрав понад половину голосів. Другий тур між ${sorted.map(s => s.name).join(" і ")}.`;
-        } else { status = "win"; winner = top[0]; msg = `Обрано: ${top[0].name}`; }
-      }
-    }
-    return { rows, single, against, abst, cast, base, status, winner, msg };
-  }
-
-  // ---------- Вкладки ----------
-  const TABS = [["meeting", "Збори"], ["positions", "Посади"], ["candidates", "Кандидати"], ["present", "Присутні"], ["vote", "Голосування"], ["results", "Результати"], ["protocol", "Протокол"]];
-  function renderTabs() {
-    const counts = { positions: activePos().length, candidates: Object.values(S.cands).reduce((a, l) => a + l.length, 0), present: S.people.length, vote: S.mode === "ballot" ? S.ballots.length : 0 };
-    $("#tabs").innerHTML = TABS.map(([id, t], i) => `<button class="tab" role="tab" type="button" data-tab="${id}" aria-selected="${S.tab === id}" aria-controls="p-${id}"><b>${i + 1}</b>${t}${counts[id] ? `<span class="cnt">${counts[id]}</span>` : ""}</button>`).join("");
-  }
-  function go(id) {
-    S.tab = id; save();
-    $$(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + id));
-    renderAll();
-    const b = $(`.tab[data-tab="${id}"]`); if (b) b.scrollIntoView({ block: "nearest", inline: "center" });
-  }
-  $("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) go(b.dataset.tab); });
-  document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { go(b.dataset.go); window.scrollTo({ top: $(".tabs-wrap").offsetTop - 4, behavior: "smooth" }); } });
-
-  // ---------- 1. Збори ----------
-  $$("[data-meta]").forEach(i => i.addEventListener("input", () => { S.meta[i.dataset.meta] = i.value; save(); }));
-  $$(".seg[data-opt]").forEach(seg => seg.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    const k = seg.dataset.opt;
-    if (k === "secret" && b.dataset.v !== S.secret && S.ballots.length) { toast("Режим не можна змінити, коли бюлетені вже подано. Спершу почніть нові вибори."); return; }
-    if (k === "mode" && b.dataset.v !== S.mode && (S.ballots.length || Object.keys(S.hands).length)) toast("Голоси, подані іншим способом, збережено, але в результатах їх не враховано.");
-    S[k] = b.dataset.v; save(); renderMeeting(); renderTabs();
-  }));
-  function renderMeeting() {
-    $$("[data-meta]").forEach(i => { if (document.activeElement !== i) i.value = S.meta[i.dataset.meta] ?? ""; });
-    $$(".seg[data-opt]").forEach(seg => $$("button", seg).forEach(b => b.setAttribute("aria-pressed", S[seg.dataset.opt] === b.dataset.v)));
-    $("#mode-hint").textContent = S.mode === "ballot" ? "Кожен присутній по черзі заповнює свій бюлетень на цьому пристрої." : "Лічильна комісія рахує підняті руки, а ви вписуєте числа.";
-    $("#secret-hint").textContent = S.secret === "open" ? "У результатах видно, хто за кого голосував." : "Сайт позначає лише, що людина проголосувала, а її вибір не зберігає.";
-    $("#majority-hint").textContent = S.majority === "relative" ? "Перемагає той, у кого більше голосів, ніж в інших." : "Щоб перемогти, треба більше половини голосів. Інакше буде другий тур.";
-  }
-  $("#export").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(S, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-    a.download = `vybory-${S.meta.date || today()}.json`; a.click(); URL.revokeObjectURL(a.href);
-  });
-  $("#import").addEventListener("change", e => {
-    const f = e.target.files[0]; if (!f) return;
-    f.text().then(t => { const d = JSON.parse(t); if (!d.positions) throw 0; S = Object.assign(fresh(), d); save(); go(S.tab); toast("Копію відкрито"); })
-      .catch(() => toast("Не вдалося прочитати файл")); e.target.value = "";
-  });
-  const reset = $("#reset");
-  reset.addEventListener("click", () => {
-    if (!reset.classList.contains("armed")) { reset.classList.add("armed"); reset.textContent = "Точно? Усе буде видалено. Натисніть ще раз"; clearTimeout(reset.t); reset.t = setTimeout(() => { reset.classList.remove("armed"); reset.textContent = "Почати нові вибори"; }, 4000); return; }
-    S = fresh(); save(); reset.classList.remove("armed"); reset.textContent = "Почати нові вибори"; go("meeting"); toast("Почато нові вибори");
-  });
-
-  // ---------- 2. Посади ----------
-  function renderPositions() {
-    $("#pos-list").innerHTML = S.positions.map(p => `
-      <div class="pos ${p.on ? "" : "off"}" data-id="${p.id}">
-        <label class="sw" title="Обираємо на цих зборах"><input type="checkbox" data-k="on" ${p.on ? "checked" : ""} aria-label="Обирати на посаду ${esc(p.name)}"><span></span></label>
-        <div><input class="pos-name" data-k="name" value="${esc(p.name)}" aria-label="Назва посади"><input class="pos-desc" data-k="desc" value="${esc(p.desc)}" placeholder="Короткий опис обов’язків" aria-label="Опис посади"></div>
-        <button class="x" type="button" data-del title="Видалити посаду" aria-label="Видалити посаду ${esc(p.name)}">×</button>
-      </div>`).join("") || `<p class="empty">Посад немає. Додайте першу нижче.</p>`;
-  }
-  $("#pos-list").addEventListener("input", e => {
-    const row = e.target.closest(".pos"); const p = S.positions.find(x => x.id === row.dataset.id); const k = e.target.dataset.k;
-    if (k === "on") { p.on = e.target.checked; row.classList.toggle("off", !p.on); renderTabs(); } else p[k] = e.target.value;
-    save();
-  });
-  $("#pos-list").addEventListener("click", e => {
-    if (!e.target.closest("[data-del]")) return;
-    const id = e.target.closest(".pos").dataset.id;
-    S.positions = S.positions.filter(p => p.id !== id); delete S.cands[id]; delete S.hands[id];
-    S.ballots.forEach(b => delete b.choices[id]); save(); renderPositions(); renderTabs();
-  });
-  $("#pos-add").addEventListener("submit", e => {
-    e.preventDefault(); const v = $("#pos-new").value.trim(); if (!v) return;
-    S.positions.push({ id: uid(), name: v, desc: "", on: true }); $("#pos-new").value = ""; save(); renderPositions(); renderTabs();
-  });
-
-  // ---------- 3. Кандидати ----------
-  function renderCandidates() {
-    $("#dl-people").innerHTML = S.people.map(p => `<option value="${esc(p.name)}">`).join("");
-    const list = activePos();
-    $("#cand-list").innerHTML = list.length ? list.map(p => {
-      const cs = S.cands[p.id] || [];
-      return `<div class="card cand-block" data-id="${p.id}">
-        <h3>${esc(p.name)} <span class="tag ${cs.length ? "" : "sun"}">${cs.length ? plural(cs.length, "кандидат", "кандидати", "кандидатів") : "немає кандидатів"}</span></h3>
-        ${p.desc ? `<p class="hint" style="margin-top:.3rem">${esc(p.desc)}</p>` : ""}
-        <div class="chips">${cs.map(c => `<span class="chip">${esc(c.name)}<button class="x" type="button" data-del="${c.id}" aria-label="Прибрати ${esc(c.name)}">×</button></span>`).join("")}</div>
-        <form class="row" data-add><input class="inp" list="dl-people" placeholder="Ім’я кандидата" aria-label="Кандидат на посаду ${esc(p.name)}" autocomplete="off"><button class="btn sm" type="submit">+ Висунути</button></form>
-      </div>`;
-    }).join("") : `<p class="empty">Спершу увімкніть хоча б одну посаду на вкладці «Посади».</p>`;
-  }
-  $("#cand-list").addEventListener("submit", e => {
-    e.preventDefault(); const f = e.target; const id = f.closest(".cand-block").dataset.id; const inp = $("input", f); const v = inp.value.trim(); if (!v) return;
-    S.cands[id] = S.cands[id] || [];
-    if (S.cands[id].some(c => c.name.toLowerCase() === v.toLowerCase())) { toast("Цей кандидат уже є"); return; }
-    S.cands[id].push({ id: uid(), name: v }); save(); renderCandidates(); renderTabs();
-    $(`.cand-block[data-id="${id}"] input`).focus();
-  });
-  $("#cand-list").addEventListener("click", e => {
-    const b = e.target.closest("[data-del]"); if (!b) return;
-    const pid = b.closest(".cand-block").dataset.id;
-    S.cands[pid] = S.cands[pid].filter(c => c.id !== b.dataset.del);
-    S.ballots.forEach(bl => { if (bl.choices[pid] === b.dataset.del) delete bl.choices[pid]; });
-    save(); renderCandidates(); renderTabs();
-  });
-
-  // ---------- 4. Присутні ----------
-  const DATE_RE = /^\s*\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}(\s+\d{1,2}:\d{2}(:\d{2})?)?\s*$/;
-  function cleanName(line) {
-    if (HEADER_RE.test(line)) return "";
-    const cells = line.split("\t").map(c => c.trim()).filter(Boolean);
-    const pick = cells.find(c => !DATE_RE.test(c) && /[A-Za-zА-Яа-яІіЇїЄєҐґ'’]{2,}/.test(c)) || "";
-    return pick.replace(/^\d+[.)]\s*/, "").replace(/\s+/g, " ").trim();
-  }
-  const HEADER_RE = /позначка часу|прізвище|ім[’']я та по батькові|дата народження/i;
-  function addPerson(name) {
-    if (!name || /прізвище|ім[’']я та по батькові/i.test(name)) return false;
-    if (S.people.some(p => p.name.toLowerCase() === name.toLowerCase())) return false;
-    S.people.push({ id: uid(), name }); return true;
-  }
-  function renderPresent() {
-    const n = S.people.length, total = +S.meta.total || 0;
-    const q = total ? (n > total / 2 ? `<b class="quorum-ok">є</b><span>кворум (потрібно ${Math.floor(total / 2) + 1})</span>` : `<b class="quorum-no">немає</b><span>кворуму (потрібно ${Math.floor(total / 2) + 1})</span>`) : "";
-    $("#present-stat").innerHTML = `<div><b>${n}</b><span>${plural(n, "присутній", "присутні", "присутніх").replace(/^\d+ /, "")}</span></div>${q ? `<div>${q}</div>` : ""}`;
-    $("#people").innerHTML = S.people.length ? S.people.map((p, i) => `<li data-id="${p.id}"><span class="n">${i + 1}</span><span class="nm">${esc(p.name)}</span>${hasVoted(p.id) ? `<span class="ok">голосував(-ла)</span>` : ""}<button class="x" type="button" aria-label="Прибрати ${esc(p.name)}">×</button></li>`).join("") : `<li class="empty" style="display:block">Поки нікого немає</li>`;
-  }
-  $("#person-add").addEventListener("submit", e => {
-    e.preventDefault(); const v = cleanName($("#person-new").value);
-    if (!addPerson(v)) { if (v) toast("Ця людина вже в списку"); return; }
-    $("#person-new").value = ""; save(); renderPresent(); renderTabs();
-  });
-  $("#paste-go").addEventListener("click", () => {
-    let added = 0; $("#paste").value.split(/\r?\n/).forEach(l => { if (addPerson(cleanName(l))) added++; });
-    $("#paste").value = ""; save(); renderPresent(); renderTabs(); toast(added ? `Додано: ${added}` : "Нових імен не знайдено");
-  });
-  $("#people").addEventListener("click", e => {
-    if (!e.target.closest(".x")) return; const id = e.target.closest("li").dataset.id;
-    if (hasVoted(id)) { toast("Ця людина вже проголосувала. Спершу скасуйте її бюлетень на вкладці «Голосування»."); return; }
-    S.people = S.people.filter(p => p.id !== id); save(); renderPresent(); renderTabs();
-  });
-
-  // ---------- 5. Голосування ----------
-  let currentVoter = null;
-  const CHECK = `<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg>`;
-  function renderVote() {
-    const vp = votingPos();
-    const done = S.people.filter(p => hasVoted(p.id)).length;
-    if (S.mode === "hands") {
-      $("#vote-sub").textContent = "Голосування підняттям рук: лічильна комісія рахує руки, а ви вписуєте, скільки голосів отримав кожен кандидат.";
-      $("#vote-stat").innerHTML = `<div><b>${S.people.length}</b><span>присутні</span></div>`;
-      $("#vote-area").innerHTML = vp.length ? `<div class="grid2 hands-grid">${vp.map(p => {
-        const cs = S.cands[p.id], h = S.hands[p.id] || {}, t = tally(p);
-        const rows = cs.map(c => [c.id, cs.length === 1 ? `За: ${c.name}` : c.name]).concat(cs.length === 1 ? [["against", "Проти"]] : []).concat([["abst", "Утрималися"]]);
-        return `<div class="card" data-id="${p.id}"><h3 style="font-size:1.05rem;margin-bottom:.6rem">${esc(p.name)}</h3>
-          ${rows.map(([k, l]) => `<div class="cand-row"><span>${esc(l)}</span><input class="inp" type="number" min="0" inputmode="numeric" data-k="${k}" value="${h[k] ?? ""}" placeholder="0" aria-label="${esc(p.name)}: ${esc(l)}"></div>`).join("")}
-          <p class="warn" data-warn>${t.cast > S.people.length && S.people.length ? `Голосів (${t.cast}) більше, ніж присутніх (${S.people.length}). Перевірте підрахунок.` : ""}</p></div>`;
-      }).join("")}</div>` : noVoteMsg();
-      return;
-    }
-    $("#vote-sub").textContent = S.secret === "secret" ? "Таємне голосування: оберіть виборця, передайте йому пристрій, і він сам заповнить бюлетень. Його вибір ніде не зберігається з іменем." : "Оберіть присутнього зі списку, і він заповнює свій бюлетень. У результатах буде видно, хто за кого проголосував.";
-    $("#vote-stat").innerHTML = `<div><b>${done}<span style="font-size:1rem;color:var(--muted)">/${S.people.length}</span></b><span>проголосували</span></div>`;
-    if (!vp.length || !S.people.length) { $("#vote-area").innerHTML = noVoteMsg(); return; }
-    if (currentVoter && !person(currentVoter)) currentVoter = null;
-    const v = currentVoter && person(currentVoter);
-    const prev = v && S.secret === "open" ? S.ballots.find(b => b.voter === v.id) : null;
-    const locked = v && S.secret === "secret" && hasVoted(v.id);
-    $("#vote-area").innerHTML = `<div class="vote-layout">
-      <div class="card">
-        <label class="f">Пошук<input class="inp" id="vsearch" placeholder="Почніть вводити ім’я" autocomplete="off"></label>
-        <div class="voters" id="voters">${S.people.map(p => `<button class="voter ${hasVoted(p.id) ? "done" : ""}" type="button" data-id="${p.id}" aria-current="${p.id === currentVoter}"><span class="dot"></span>${esc(p.name)}</button>`).join("")}</div>
-      </div>
-      <div>${v ? (locked ? `<div class="card empty">✓ ${esc(v.name)} уже проголосував(-ла). При таємному голосуванні бюлетень не можна відкрити чи змінити.<br><br><button class="btn ghost sm" type="button" data-unvote>Скасувати позначку «проголосував(-ла)»</button></div>` : ballotHTML(v, vp, prev)) : `<div class="card empty" style="padding:3rem 1rem">👈 Оберіть зі списку, хто зараз голосує.<br>Зелена крапка означає, що людина вже проголосувала.</div>`}</div>
-    </div>`;
-  }
-  const noVoteMsg = () => `<p class="empty">Щоб почати голосування, потрібні присутні (вкладка «Присутні») і хоча б одна посада з кандидатами (вкладка «Кандидати»).</p>`;
-  function ballotHTML(v, vp, prev) {
-    return `<form class="paper" id="ballot">
-      <div class="paper-head"><svg class="logo" aria-hidden="true"><use href="#mk"/></svg><div class="t">БЮЛЕТЕНЬ</div><div class="s">${esc(S.meta.title)} · ${esc(fmtDate(S.meta.date))}</div><div class="v">${S.secret === "secret" ? "Таємне голосування" : "Голосує: " + esc(v.name)}</div></div>
-      ${vp.map(p => {
-        const cs = S.cands[p.id]; const ch = prev ? prev.choices[p.id] : undefined;
-        const opts = cs.map(c => [c.id, cs.length === 1 ? `За: ${c.name}` : c.name, ""]).concat(cs.length === 1 ? [["against", "Проти", "abst"]] : []).concat([["abst", "Утримуюсь", "abst"]]);
-        return `<fieldset class="q"><legend>${esc(p.name)}</legend>${p.desc ? `<p class="d">${esc(p.desc)}</p>` : ""}
-          ${opts.map(([val, l, cls]) => `<label class="opt ${cls}"><input type="radio" name="${p.id}" value="${val}" ${ch === val ? "checked" : ""}><span class="box">${CHECK}</span><span class="lbl">${esc(l)}</span></label>`).join("")}</fieldset>`;
-      }).join("")}
-      <div class="paper-foot"><span class="hint" style="margin:0" id="ballot-left"></span><div class="row">${prev ? `<button class="btn ghost sm" type="button" data-unvote>Скасувати бюлетень</button>` : ""}<button class="btn" type="submit">${prev ? "Зберегти зміни" : "Віддати голос ✓"}</button></div></div>
-      <div class="stamp" id="stamp">ПРОГОЛОСОВАНО</div>
-    </form>`;
-  }
-  function updateLeft() {
-    const f = $("#ballot"); if (!f) return;
-    const left = votingPos().filter(p => !f.querySelector(`input[name="${p.id}"]:checked`)).length;
-    $("#ballot-left").textContent = left ? `Залишилось обрати: ${plural(left, "посада", "посади", "посад")}` : "Усе заповнено";
-  }
-  $("#vote-area").addEventListener("click", e => {
-    const vb = e.target.closest(".voter");
-    if (vb) { currentVoter = vb.dataset.id; renderVote(); updateLeft(); const s = $("#vsearch"); if (s) s.value = ""; return; }
-    if (e.target.closest("[data-unvote]")) {
-      S.ballots = S.ballots.filter(b => b.voter !== currentVoter); S.voted = S.voted.filter(x => x !== currentVoter);
-      if (S.secret === "secret") toast("Позначку знято. Увага: анонімний бюлетень цієї людини залишився в підрахунку.");
-      else toast("Бюлетень скасовано");
-      save(); renderVote(); updateLeft(); renderTabs();
-    }
-  });
-  $("#vote-area").addEventListener("input", e => {
-    if (e.target.id === "vsearch") { const q = e.target.value.toLowerCase(); $$(".voter").forEach(b => b.hidden = !b.textContent.toLowerCase().includes(q)); return; }
-    if (e.target.name) { updateLeft(); return; }
-    const card = e.target.closest(".hands-grid .card");
-    if (card) {
-      const pid = card.dataset.id; S.hands[pid] = S.hands[pid] || {};
-      const val = e.target.value === "" ? "" : Math.max(0, parseInt(e.target.value, 10) || 0);
-      S.hands[pid][e.target.dataset.k] = val; save();
-      const t = tally(S.positions.find(p => p.id === pid));
-      $("[data-warn]", card).textContent = t.cast > S.people.length && S.people.length ? `Голосів (${t.cast}) більше, ніж присутніх (${S.people.length}). Перевірте підрахунок.` : "";
-    }
-  });
-  $("#vote-area").addEventListener("submit", e => {
-    e.preventDefault(); const f = e.target; const vp = votingPos();
-    const missing = vp.find(p => !f.querySelector(`input[name="${p.id}"]:checked`));
-    if (missing) { toast(`Оберіть варіант для посади «${missing.name}» (можна «Утримуюсь»)`); f.querySelector(`input[name="${missing.id}"]`).focus(); return; }
-    const choices = {}; vp.forEach(p => choices[p.id] = f.querySelector(`input[name="${p.id}"]:checked`).value);
-    const v = currentVoter;
-    if (S.secret === "secret") { S.ballots.push({ id: uid(), voter: null, choices }); S.voted.push(v); }
-    else { const prev = S.ballots.find(b => b.voter === v); if (prev) prev.choices = choices; else S.ballots.push({ id: uid(), voter: v, choices }); }
-    save();
-    const st = $("#stamp"); st.classList.add("go"); $$("button", f).forEach(b => b.disabled = true);
-    const name = person(v).name;
-    setTimeout(() => {
-      const next = S.people.find(p => !hasVoted(p.id));
-      currentVoter = next ? next.id : null; renderVote(); updateLeft(); renderTabs();
-      toast(next ? `Голос ${name} зараховано. Далі: ${next.name}` : `Голос ${name} зараховано. Усі присутні проголосували!`);
-      if (!next) setTimeout(() => go("results"), 900);
-    }, document.documentElement.classList.contains("calm") ? 200 : 950);
-  });
-
-  // ---------- 6. Результати ----------
-  function barsHTML(t) {
-    const max = Math.max(1, t.base);
-    const rows = t.rows.map(r => ({ nm: t.single ? `За: ${r.name}` : r.name, n: r.n, win: t.winner && t.winner.id === r.id }))
-      .concat(t.single ? [{ nm: "Проти", n: t.against, muted: true }] : []).concat([{ nm: "Утрималися", n: t.abst, muted: true }]);
-    return rows.map(r => `<div class="barrow ${r.win ? "win" : ""} ${r.muted ? "muted" : ""}"><span class="nm">${esc(r.nm)}</span><div class="track"><div class="fill" data-w="${(r.n / max * 100).toFixed(1)}"></div></div><span class="num">${r.n}<small>${t.cast ? Math.round(r.n / t.cast * 100) : 0}%</small></span></div>`).join("");
-  }
-  const animateBars = root => requestAnimationFrame(() => requestAnimationFrame(() => $$(".fill", root).forEach(f => f.style.width = f.dataset.w + "%")));
-  function renderResults() {
-    const vp = votingPos();
-    $("#res-sub").textContent = S.mode === "hands" ? `Голосування підняттям рук. Присутні: ${S.people.length}.` : `Подано бюлетенів: ${S.ballots.length} з ${S.people.length} присутніх.`;
-    $("#res-list").innerHTML = vp.length ? vp.map(p => {
-      const t = tally(p);
-      return `<div class="card res"><h3>${esc(p.name)}</h3><p class="meta">${plural(t.cast, "голос", "голоси", "голосів")}${S.majority === "absolute" ? ` · для перемоги потрібно понад ${Math.floor(t.base / 2)}` : ""}</p>${barsHTML(t)}<div class="verdict ${t.status === "win" ? "" : t.status === "none" ? "none" : "tie"}">${esc(t.msg)}</div></div>`;
-    }).join("") : `<p class="empty">Тут з’являться результати, щойно будуть кандидати й голоси.</p>`;
-    animateBars($("#res-list"));
-    const wv = $("#who-voted");
-    if (S.mode === "ballot" && S.secret === "open" && S.ballots.length) {
-      const cname = (pid, v) => v === "abst" ? "утримався(-лась)" : v === "against" ? "проти" : v === undefined ? "—" : ((S.cands[pid] || []).find(c => c.id === v) || {}).name || "—";
-      wv.hidden = false;
-      wv.innerHTML = `<h3 style="font-size:1.1rem;margin-bottom:.8rem">Хто за кого голосував</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>№</th><th>Виборець</th>${vp.map(p => `<th>${esc(p.name)}</th>`).join("")}</tr></thead><tbody>${S.ballots.map((b, i) => `<tr><td>${i + 1}</td><td><b>${esc((person(b.voter) || {}).name || "—")}</b></td>${vp.map(p => `<td>${esc(cname(p.id, b.choices[p.id]))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    } else if (S.mode === "ballot" && S.secret === "secret" && S.ballots.length) {
-      wv.hidden = false;
-      wv.innerHTML = `<div class="note blue"><span class="ic">🔒</span><span>Голосування таємне: сайт знає лише, хто проголосував (${S.voted.length}), але не знає, за кого.</span></div>`;
-    } else wv.hidden = true;
-  }
-  $("#csv").addEventListener("click", () => {
-    const vp = votingPos(); const q = s => `"${String(s).replace(/"/g, '""')}"`;
-    let lines = [];
-    vp.forEach(p => { const t = tally(p); lines.push([q(p.name), q("Голосів")].join(";")); t.rows.forEach(r => lines.push([q(r.name), r.n].join(";"))); if (t.single) lines.push([q("Проти"), t.against].join(";")); lines.push([q("Утрималися"), t.abst].join(";")); lines.push([q("Підсумок"), q(t.msg)].join(";")); lines.push(""); });
-    if (S.mode === "ballot" && S.secret === "open" && S.ballots.length) {
-      lines.push([q("Виборець"), ...vp.map(p => q(p.name))].join(";"));
-      S.ballots.forEach(b => lines.push([q((person(b.voter) || {}).name || ""), ...vp.map(p => { const v = b.choices[p.id]; return q(v === "abst" ? "утримався" : v === "against" ? "проти" : ((S.cands[p.id] || []).find(c => c.id === v) || {}).name || ""); })].join(";")));
-    }
-    const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `rezultaty-${S.meta.date || today()}.csv`; a.click(); URL.revokeObjectURL(a.href);
-  });
-
-  // ---------- Показ на екрані ----------
-  let si = 0;
-  function renderShow() {
-    const vp = votingPos(); if (!vp.length) return;
-    const p = vp[si], t = tally(p);
-    $("#show-count").textContent = `Посада ${si + 1} з ${vp.length}`;
-    $("#show-body").innerHTML = `<h2>${esc(p.name)}</h2>${barsHTML(t)}<div class="winner" id="winner">${t.status === "win" ? `🎉 Обрано: <span>${esc(t.winner.name)}</span>` : esc(t.msg)}</div>`;
-    animateBars($("#show-body"));
-    requestAnimationFrame(() => requestAnimationFrame(() => $("#winner").classList.add("in")));
-    if (t.status === "win") { clearTimeout(renderShow.c); renderShow.c = setTimeout(() => { if ($("#show").classList.contains("on")) confetti(); }, 1300); }
-    $("#show-prev").disabled = si === 0; $("#show-next").textContent = si === vp.length - 1 ? "Завершити ✓" : "Далі →";
-  }
-  function confetti() {
-    if (document.documentElement.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const box = document.createElement("div"); box.className = "confetti";
-    const cols = ["#DAF767", "#FF8870", "#FEF8E8", "#DAF767", "#0E1A66"];
-    for (let i = 0; i < 90; i++) { const c = document.createElement("i"); c.style.left = Math.random() * 100 + "%"; c.style.background = cols[i % cols.length]; c.style.animationDuration = 2 + Math.random() * 2.5 + "s"; c.style.animationDelay = Math.random() * .6 + "s"; box.appendChild(c); }
-    document.body.appendChild(box); setTimeout(() => box.remove(), 5500);
-  }
-  $("#show-open").addEventListener("click", () => { if (!votingPos().length) { toast("Ще немає що показувати"); return; } si = 0; $("#show").classList.add("on"); document.body.style.overflow = "hidden"; renderShow(); try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); } catch (e) {} });
-  const closeShow = () => { clearTimeout(renderShow.c); $$(".confetti").forEach(c => c.remove()); $("#show").classList.remove("on"); document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
-  $("#show-close").addEventListener("click", closeShow);
-  $("#show-prev").addEventListener("click", () => { if (si > 0) { si--; renderShow(); } });
-  $("#show-next").addEventListener("click", () => { if (si < votingPos().length - 1) { si++; renderShow(); } else closeShow(); });
-  document.addEventListener("keydown", e => { if (!$("#show").classList.contains("on")) return; if (e.key === "Escape") closeShow(); if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); $("#show-next").click(); } if (e.key === "ArrowLeft") $("#show-prev").click(); });
-
-  // ---------- 7. Протокол ----------
-  const line = (s, n = 28) => esc(s) || "_".repeat(n);
-  function renderProtocol() {
-    const m = S.meta, vp = votingPos(), n = S.people.length, total = +m.total || 0;
-    const how = S.mode === "hands" ? "відкрите, підняттям рук" : S.secret === "secret" ? "таємне, бюлетенями" : "відкрите поіменне, бюлетенями";
-    const items = vp.map(p => `Про обрання на посаду «${esc(p.name)}».`);
-    const decisions = vp.map((p, i) => {
-      const t = tally(p);
-      const res = t.rows.map(r => `${t.single ? "«за» " + esc(r.name) : esc(r.name)} — ${r.n}`).concat(t.single ? [`«проти» — ${t.against}`] : []).concat([`утрималися — ${t.abst}`]).join("; ");
-      const dec = t.status === "win" ? `Обрати на посаду «${esc(p.name)}» молодіжного простору «Повір у себе» <b>${esc(t.winner.name)}</b>.` : t.status === "tie" ? `Рішення не ухвалено. ${esc(t.msg)}` : t.status === "lost" ? `Рішення не ухвалено: кандидатура не набрала потрібної кількості голосів.` : `Рішення не ухвалено: голосування не проводилось.`;
-      return `<p><b>${i + 1}. СЛУХАЛИ:</b> про обрання на посаду «${esc(p.name)}». Висунуто ${(S.cands[p.id] || []).length > 1 ? "кандидатури" : "кандидатуру"}: ${(S.cands[p.id] || []).map(c => esc(c.name)).join(", ")}.</p>
-        <p><b>ГОЛОСУВАЛИ:</b> ${res}.</p><p><b>УХВАЛИЛИ:</b> ${dec}</p>`;
-    }).join("");
-    $("#doc").innerHTML = `
-      <h3>ПРОТОКОЛ № ${esc(m.no || 1)}</h3>
-      <p class="c"><b>${esc(m.title)}</b></p>
-      <div class="two"><span>${esc(m.place) || "______________________"}</span><span>${esc(fmtDate(m.date))}</span></div>
-      <p>Присутні: ${plural(n, "особа", "особи", "осіб")}${total ? ` з ${total} учасників молодіжного простору. Кворум ${n > total / 2 ? "є" : "відсутній"}` : ""} (список додається).</p>
-      ${m.coordinator ? `<p>Координатор молодіжного простору: ${esc(m.coordinator)}.</p>` : ""}
-      <p style="text-align:left">Головуючий на зборах: ${line(m.chair)}.</p>
-      <p style="text-align:left">Секретар зборів: ${line(m.secretary)}.</p>
-      <p style="text-align:left">Лічильна комісія: ${line(m.counters, 40)}.</p>
-      <p>Спосіб голосування: ${how}. ${S.majority === "absolute" ? "Обраним вважається кандидат, який набрав понад половину голосів." : "Обраним вважається кандидат, який набрав найбільшу кількість голосів."}</p>
-      <p class="c" style="margin-top:.8rem"><b>ПОРЯДОК ДЕННИЙ:</b></p>
-      ${items.length ? `<ol>${items.map(i => `<li>${i}</li>`).join("")}</ol>` : "<p>— </p>"}
-      ${decisions}
-      <div class="sign"><span>Головуючий на зборах</span><span>__________ &nbsp; ${line(m.chair, 20)}</span></div>
-      <div class="sign" style="margin-top:.8rem"><span>Секретар зборів</span><span>__________ &nbsp; ${line(m.secretary, 20)}</span></div>
-      <div class="pb">
-        <p style="text-align:right">Додаток до протоколу № ${esc(m.no || 1)}<br>від ${esc(fmtDate(m.date))}</p>
-        <h3 style="margin-top:1rem">СПИСОК ПРИСУТНІХ</h3>
-        <table><thead><tr><th style="width:3rem">№</th><th>Прізвище, ім’я</th><th style="width:9rem">Підпис</th></tr></thead>
-        <tbody>${(S.people.length ? S.people : Array.from({ length: 10 }, () => ({ name: "" }))).map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}</td><td></td></tr>`).join("")}</tbody></table>
-      </div>`;
-  }
-  $("#print").addEventListener("click", () => window.print());
-  $("#copy").addEventListener("click", () => {
-    const txt = $("#doc").innerText;
-    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Текст протоколу скопійовано"), () => toast("Не вдалося скопіювати. Виділіть текст вручну."));
-  });
-
-  // ---------- Спокійний режим ----------
+  // спокійний режим
   const calm = $("#calm");
   const setCalm = on => { document.documentElement.classList.toggle("calm", on); calm.setAttribute("aria-pressed", on); try { localStorage.setItem("calm", on ? "1" : "0"); } catch (e) {} };
   calm.setAttribute("aria-pressed", document.documentElement.classList.contains("calm"));
   calm.addEventListener("click", () => setCalm(calm.getAttribute("aria-pressed") !== "true"));
 
-  function renderAll() {
-    renderTabs();
-    ({ meeting: renderMeeting, positions: renderPositions, candidates: renderCandidates, present: renderPresent, vote: () => { renderVote(); updateLeft(); }, results: renderResults, protocol: renderProtocol })[S.tab]();
+  // ---------- посади й кандидати ----------
+  function renderTeam() {
+    $("#team-list").innerHTML = S.positions.map(p => `
+      <article class="pos" data-id="${p.id}">
+        <div class="pos-top">
+          <span class="ico" aria-hidden="true">${esc(p.tag || p.name.slice(0, 3).toUpperCase())}</span>
+          <input class="pn" value="${esc(p.name)}" aria-label="Назва посади" maxlength="40">
+          <button class="x" type="button" data-act="del-pos" aria-label="Прибрати посаду ${esc(p.name)}" title="Прибрати посаду">✕</button>
+        </div>
+        ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
+        <div class="chips">${p.cands.length ? p.cands.map(c => `<span class="chip">${esc(c.name)}<button type="button" data-act="del-cand" data-c="${c.id}" aria-label="Прибрати кандидата ${esc(c.name)}">✕</button></span>`).join("") : `<span class="empty">Кандидатів ще немає</span>`}</div>
+        <form class="add" data-act="add-cand"><input placeholder="Ім’я кандидата" aria-label="Новий кандидат на посаду ${esc(p.name)}" maxlength="50"><button type="submit" aria-label="Додати кандидата">+</button></form>
+      </article>`).join("") + `
+      <article class="pos new">
+        <h3>Ще одна посада?</h3>
+        <form class="add" data-act="add-pos"><input placeholder="Наприклад, «Фото- і відеокреатор»" aria-label="Нова посада" maxlength="40"><button type="submit" aria-label="Додати посаду">+</button></form>
+      </article>`;
   }
-  window.addEventListener("beforeprint", renderProtocol);
-  go(TABS.some(t => t[0] === S.tab) ? S.tab : "meeting");
-})();
+  const posOf = el => S.positions.find(p => p.id === el.closest(".pos")?.dataset.id);
+  $("#team-list").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target, inp = f.querySelector("input"), v = norm(inp.value);
+    if (!v) return;
+    if (f.dataset.act === "add-pos") {
+      S.positions.push({ id: uid(), name: v, tag: "", desc: "", cands: [] });
+      save(); renderAll(); $("#team-list .pos:nth-last-child(2) .add input")?.focus(); return;
+    }
+    const p = posOf(f);
+    if (p.cands.some(c => c.name.toLowerCase() === v.toLowerCase())) { toast("Такий кандидат уже є"); return; }
+    p.cands.push({ id: uid(), name: v });
+    save(); renderAll();
+    $(`.pos[data-id="${p.id}"] .add input`)?.focus();
+  });
+  $("#team-list").addEventListener("click", e => {
+    const b = e.target.closest("button[data-act]"); if (!b) return;
+    const p = posOf(b);
+    if (b.dataset.act === "del-cand") {
+      const used = S.votes.filter(v => v.picks[p.id] === b.dataset.c).length;
+      if (used && !b.classList.contains("armed")) { b.classList.add("armed"); toast(`За цього кандидата вже ${used} ${word(used, "голос", "голоси", "голосів")}. Натисніть ✕ ще раз, щоб прибрати`); setTimeout(() => b.classList.remove("armed"), 4000); return; }
+      p.cands = p.cands.filter(c => c.id !== b.dataset.c);
+      S.votes.forEach(v => { if (v.picks[p.id] === b.dataset.c) delete v.picks[p.id]; });
+    }
+    if (b.dataset.act === "del-pos") {
+      if ((p.cands.length || S.votes.some(v => v.picks[p.id])) && !b.classList.contains("armed")) { b.classList.add("armed"); toast("Натисніть ✕ ще раз, щоб прибрати посаду разом із кандидатами й голосами"); setTimeout(() => b.classList.remove("armed"), 4000); return; }
+      S.positions = S.positions.filter(x => x !== p);
+      S.votes.forEach(v => delete v.picks[p.id]);
+    }
+    save(); renderAll();
+  });
+  $("#team-list").addEventListener("change", e => {
+    if (!e.target.matches("input.pn")) return;
+    const p = posOf(e.target), v = norm(e.target.value);
+    if (v) p.name = v; else e.target.value = p.name;
+    save(); renderBallot(); renderVoters(); renderResults();
+  });
+
+  // ---------- бюлетень ----------
+  function renderBallot() {
+    const ready = S.positions.filter(p => p.cands.length);
+    $("#questions").innerHTML = ready.length ? ready.map(p => `
+      <div class="bq"><h4>${esc(p.name)}</h4><div class="opts" role="group" aria-label="${esc(p.name)}">
+        ${p.cands.map(c => `<button type="button" class="opt" data-p="${p.id}" data-c="${c.id}" aria-pressed="${picks[p.id] === c.id}">${esc(c.name)}</button>`).join("")}
+        <button type="button" class="opt abs" data-p="${p.id}" data-c="abs" aria-pressed="${picks[p.id] === "abs"}">Утримуюсь</button>
+      </div></div>`).join("") : `<div class="bq"><p class="hint">Спершу впишіть кандидатів у розділі «Посади й кандидати», і тут з’являться варіанти для вибору.</p></div>`;
+    $("#save-vote").textContent = editing ? "Зберегти зміни ✓" : "Записати голос ✓";
+    $("#cancel-edit").hidden = !editing;
+  }
+  $("#questions").addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if (!b) return;
+    picks[b.dataset.p] = picks[b.dataset.p] === b.dataset.c ? undefined : b.dataset.c;
+    if (!picks[b.dataset.p]) delete picks[b.dataset.p];
+    b.parentElement.querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", picks[o.dataset.p] === o.dataset.c));
+  });
+  const clearBallot = () => { editing = null; picks = {}; $("#who").value = ""; renderBallot(); };
+  $("#cancel-edit").addEventListener("click", clearBallot);
+  $("#ballot").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = norm($("#who").value);
+    if (!name) { toast("Впишіть, хто голосує"); $("#who").focus(); return; }
+    if (!Object.keys(picks).length) { toast("Оберіть хоча б одного кандидата або «Утримуюсь»"); return; }
+    const twin = S.votes.find(v => v.voter.toLowerCase() === name.toLowerCase() && v.id !== editing);
+    if (twin) { toast(`${twin.voter} уже голосував(-ла). Щоб змінити голос, натисніть ✎ у списку`); return; }
+    const changed = Object.keys(picks);
+    if (editing) { const v = S.votes.find(x => x.id === editing); v.voter = name; v.picks = { ...picks }; toast(`Голос учасника ${name} змінено`); }
+    else { S.votes.push({ id: uid(), voter: name, picks: { ...picks } }); toast(`Голос записано: ${name} ✓`); }
+    save(); clearBallot(); renderVoters(); renderResults(changed);
+    $("#who").focus();
+  });
+
+  // ---------- список проголосованих ----------
+  const candName = (p, id) => id === "abs" ? "утримується" : (p.cands.find(c => c.id === id)?.name || "—");
+  function renderVoters() {
+    const n = S.votes.length;
+    $("#nav-count").textContent = n;
+    $("#list-count").textContent = n ? `${n} ${word(n, "учасник", "учасники", "учасників")}` : "";
+    $("#voters").innerHTML = n ? S.votes.slice().reverse().map(v => {
+      const line = S.positions.filter(p => v.picks[p.id]).map(p => `${esc(p.name)}: <b style="display:inline">${esc(candName(p, v.picks[p.id]))}</b>`).join(" · ");
+      const ini = v.voter.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+      return `<div class="voter"><span class="av" aria-hidden="true">${esc(ini)}</span><div><b>${esc(v.voter)}</b><small>${line || "без вибору"}</small></div>
+        <div class="acts"><button type="button" data-act="edit" data-id="${v.id}" aria-label="Змінити голос ${esc(v.voter)}" title="Змінити">✎</button><button type="button" class="del" data-act="del" data-id="${v.id}" aria-label="Видалити голос ${esc(v.voter)}" title="Видалити">✕</button></div></div>`;
+    }).join("") : `<p class="empty">Тут з’явиться кожен, хто проголосував, і його вибір.</p>`;
+  }
+  $("#voters").addEventListener("click", e => {
+    const b = e.target.closest("button[data-act]"); if (!b) return;
+    const v = S.votes.find(x => x.id === b.dataset.id); if (!v) return;
+    if (b.dataset.act === "edit") {
+      editing = v.id; picks = { ...v.picks }; $("#who").value = v.voter; renderBallot();
+      $("#ballot").scrollIntoView({ block: "start" }); toast(`Змінюємо голос: ${v.voter}`); return;
+    }
+    if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "?"; toast("Натисніть ще раз, щоб видалити голос"); setTimeout(() => { b.classList.remove("armed"); b.textContent = "✕"; }, 3500); return; }
+    S.votes = S.votes.filter(x => x !== v); if (editing === v.id) clearBallot();
+    save(); renderVoters(); renderResults(Object.keys(v.picks)); toast(`Голос учасника ${v.voter} видалено`);
+  });
+
+  // ---------- результати ----------
+  function tally(p) {
+    const rows = p.cands.map(c => ({ id: c.id, name: c.name, n: S.votes.filter(v => v.picks[p.id] === c.id).length }));
+    const abs = S.votes.filter(v => v.picks[p.id] === "abs").length;
+    const total = rows.reduce((a, r) => a + r.n, 0) + abs;
+    const max = Math.max(0, ...rows.map(r => r.n));
+    const leaders = max ? rows.filter(r => r.n === max) : [];
+    return { rows: rows.sort((a, b) => b.n - a.n), abs, total, max, leaders };
+  }
+  function card(p, big) {
+    const t = tally(p);
+    const state = !t.leaders.length ? "none" : t.leaders.length > 1 ? "tie" : "one";
+    const winTxt = state === "none" ? `<b>${p.cands.length ? "Чекаємо голосів" : "Немає кандидатів"}</b>` : state === "tie" ? `<b>Нічия</b><small>${t.leaders.map(l => esc(l.name)).join(" і ")}: переголосування</small>` : `<b>${esc(t.leaders[0].name)}</b><small>${t.max} ${word(t.max, "голос", "голоси", "голосів")}${big ? "" : " · лідирує"}</small>`;
+    const pct = n => t.total ? Math.round(n / t.total * 100) : 0;
+    const bars = t.rows.map(r => `<div class="row${state !== "none" && r.n === t.max ? " top" : ""}"><div class="lbl"><span>${esc(r.name)}</span><span>${r.n} · ${pct(r.n)}%</span></div><div class="track"><div class="fill" data-w="${pct(r.n)}"></div></div></div>`).join("")
+      + (t.abs ? `<div class="row abs"><div class="lbl"><span>Утрималися</span><span>${t.abs} · ${pct(t.abs)}%</span></div><div class="track"><div class="fill" data-w="${pct(t.abs)}"></div></div></div>` : "");
+    return `<article class="rc" data-p="${p.id}"><h3>${esc(p.name)}<span>${t.total} ${word(t.total, "голос", "голоси", "голосів")}</span></h3>
+      <div class="win ${state === "tie" ? "tie" : state === "none" ? "none" : ""}"><span class="crown" aria-hidden="true">${state === "tie" ? TIE : state === "none" ? WAIT : CROWN}</span><div>${winTxt}</div></div>${bars}</article>`;
+  }
+  const prevW = {};
+  function paint(root, changed) {
+    root.querySelectorAll(".rc").forEach(rc => {
+      rc.querySelectorAll(".fill").forEach((f, i) => { const k = root.id + rc.dataset.p + i; f.style.width = (prevW[k] ?? 0) + "%"; requestAnimationFrame(() => requestAnimationFrame(() => { f.style.width = f.dataset.w + "%"; prevW[k] = f.dataset.w; })); });
+      if (changed && changed.includes(rc.dataset.p)) rc.classList.add("bump");
+    });
+  }
+  function renderResults(changed) {
+    const n = S.votes.length;
+    $("#res-sub").textContent = n ? `Проголосували ${n} ${word(n, "учасник", "учасники", "учасників")}. Оновлюється одразу після кожного голосу.` : "Оновлюються одразу після кожного голосу.";
+    const html = S.positions.length ? S.positions.map(p => card(p, false)).join("") : "";
+    const list = $("#res-list");
+    list.innerHTML = html || `<div class="res-empty">Додайте посади й кандидатів, і тут з’являться результати.</div>`;
+    paint(list, changed);
+    const sl = $("#screen-list");
+    sl.innerHTML = S.positions.map(p => card(p, true)).join("");
+    $("#screen-live").textContent = n ? `Наживо · проголосували ${n}` : "Наживо";
+    if ($("#screen").classList.contains("on")) paint(sl, changed);
+  }
+
+  // показ на екрані
+  const screen = $("#screen");
+  const openScreen = () => { screen.classList.add("on"); document.body.style.overflow = "hidden"; paint($("#screen-list")); $("#screen-close").focus(); try { screen.requestFullscreen?.().catch(() => {}); } catch (e) {} };
+  const closeScreen = () => { screen.classList.remove("on"); document.body.style.overflow = ""; try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} $("#screen-open").focus(); };
+  $("#screen-open").addEventListener("click", openScreen);
+  $("#screen-close").addEventListener("click", closeScreen);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && screen.classList.contains("on")) closeScreen(); });
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && screen.classList.contains("on")) closeScreen(); });
+
+  $("#print").addEventListener("click", () => { try { window.print(); } catch (e) { toast("Друк тут недоступний, відкрийте сторінку на сайті"); } });
+
+  // скидання
+  const arm = (btn, label, msg, fn) => btn.addEventListener("click", () => {
+    if (!btn.classList.contains("armed")) { btn.classList.add("armed"); btn.textContent = msg; clearTimeout(btn.t); btn.t = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = label; }, 4000); return; }
+    btn.classList.remove("armed"); btn.textContent = label; fn();
+  });
+  arm($("#reset-votes"), "Очистити голоси", "Точно? Усі голоси буде видалено", () => { S.votes = []; save(); clearBallot(); renderAll(); toast("Голоси очищено, кандидати залишилися"); });
+  arm($("#reset-all"), "Почати нові вибори", "Точно? Видалимо кандидатів і голоси", () => { S = fresh(); save(); clearBallot(); renderAll(); toast("Почато нові вибори"); });
+
+  function renderAll() { renderTeam(); renderBallot(); renderVoters(); renderResults(); }
+  renderAll();
+}
 </script>
 </body>
 </html>
