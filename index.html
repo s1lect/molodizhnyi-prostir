@@ -526,8 +526,14 @@
   .join-card h3 { font-size: clamp(1.25rem, 2.4vw, 1.9rem); font-weight: 900; max-width: 14ch; }
   .join-card p { margin: .7rem 0 0; max-width: 38ch; font-size: 1rem; opacity: .9; }
   .join-card .btn { align-self: flex-start; }
-  .team > li .snowcap { left: 4px; right: 34px; }
+  .capl { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .team > li .capl { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease); }
+  .card-wrap .capl { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0)); transition: transform .35s var(--ease); }
+  .card:hover + .capl { --lift: -8px; }
+  .team > li .snowcap { left: 4px; right: 34px; transition: transform .7s var(--ease), opacity .4s ease, left .6s var(--ease), right .6s var(--ease); }
   .team > li.lead .snowcap { right: 80px; }
+  .mc:hover + .capl .snowcap, .mc:focus-visible + .capl .snowcap { left: 34px; right: 4px; }
+  .lead .mc:hover + .capl .snowcap, .lead .mc:focus-visible + .capl .snowcap { left: 80px; right: 4px; }
   .card-wrap { position: relative; }
   .card-wrap .snowcap { right: 30px; }
   .team-hint { margin: 1.6rem 0 0; font-size: .95rem; opacity: .75; }
@@ -1020,6 +1026,8 @@
   var page = document.getElementById("page");
   var rm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var calm = function () { return rm.matches || root.classList.contains("calm"); };
+  // нахил картки: змінні йдуть і на батька, щоб снігова шапка нахилялась разом із карткою
+  function tiltVar(n, k, v) { n.style.setProperty(k, v); if (n.parentNode) n.parentNode.style.setProperty(k, v); }
   var el = function (tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -1127,11 +1135,11 @@
         card.addEventListener("pointermove", function (e) {
           if (calm()) return;
           var r = card.getBoundingClientRect();
-          card.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 12 + "deg");
-          card.style.setProperty("--rx", ((e.clientY - r.top) / r.height - 0.5) * -10 + "deg");
+          tiltVar(card, "--ry", ((e.clientX - r.left) / r.width - 0.5) * 12 + "deg");
+          tiltVar(card, "--rx", ((e.clientY - r.top) / r.height - 0.5) * -10 + "deg");
         });
         card.addEventListener("pointerleave", function () {
-          card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+          tiltVar(card, "--rx", "0deg"); tiltVar(card, "--ry", "0deg");
         });
       }
       wrap.appendChild(card);
@@ -1156,7 +1164,7 @@
     var people = (D.komanda || []).filter(function (x) { return x && x.imia; });
     var accents = ["var(--sun)", "var(--mint)", "var(--pink)"];
     var EASE = "cubic-bezier(.2,.8,.2,1)";
-    var CAP = '<span class="snowcap" aria-hidden="true"><svg viewBox="0 0 200 22" preserveAspectRatio="none"><path fill="#fff" d="M0 14C0 7 7 4 13 6c5-6 17-6 22-1 7-5 20-4 24 2 7-5 19-5 23 0 7-6 20-6 25-1 7-5 20-4 24 1 7-5 20-5 24 0 7-6 21-5 25 0 8-4 20-1 20 7 0 3-4 3-6 2-3-1-4 5-8 5s-4-5-8-5h-38c-4 0-4 6-9 6s-4-6-9-6H70c-4 0-4 4-8 4s-4-4-8-4H20c-4 0-5 5-9 5s-4-5-7-5c-3 0-4-1-4-2z"/></svg></span>';
+    var CAP = '<span class="capl" aria-hidden="true"><span class="snowcap"><svg viewBox="0 0 200 22" preserveAspectRatio="none"><path fill="#fff" d="M0 14C0 7 7 4 13 6c5-6 17-6 22-1 7-5 20-4 24 2 7-5 19-5 23 0 7-6 20-6 25-1 7-5 20-4 24 1 7-5 20-5 24 0 7-6 21-5 25 0 8-4 20-1 20 7 0 3-4 3-6 2-3-1-4 5-8 5s-4-5-8-5h-38c-4 0-4 6-9 6s-4-6-9-6H70c-4 0-4 4-8 4s-4-4-8-4H20c-4 0-5 5-9 5s-4-5-7-5c-3 0-4-1-4-2z"/></svg></span></span>';
     var chars = function (node, text, base) {
       node.textContent = "";
       text.split(" ").forEach(function (word, wi) {
@@ -1200,12 +1208,12 @@
       b.addEventListener("pointermove", function (e) {
         if (calm() || e.pointerType !== "mouse") return;
         var r = b.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        b.style.setProperty("--ry", ((px - 0.5) * (i === 0 ? 6 : 10)).toFixed(2) + "deg");
-        b.style.setProperty("--rx", ((py - 0.5) * (i === 0 ? -5 : -8)).toFixed(2) + "deg");
+        tiltVar(b, "--ry", ((px - 0.5) * (i === 0 ? 6 : 10)).toFixed(2) + "deg");
+        tiltVar(b, "--rx", ((py - 0.5) * (i === 0 ? -5 : -8)).toFixed(2) + "deg");
         b.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
         b.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
       });
-      b.addEventListener("pointerleave", function () { b.style.setProperty("--rx", "0deg"); b.style.setProperty("--ry", "0deg"); });
+      b.addEventListener("pointerleave", function () { tiltVar(b, "--rx", "0deg"); tiltVar(b, "--ry", "0deg"); });
       b.addEventListener("click", function () { openPf(i); });
       li.appendChild(b);
       li.insertAdjacentHTML("beforeend", CAP);
