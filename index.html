@@ -475,19 +475,41 @@
   .team { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; }
   .team > li { position: relative; grid-column: span 3; }
   .team > li.lead { grid-column: span 6; grid-row: span 2; }
-  .team > li.wide { grid-column: span 6; }
-  .team > li.wide .mc { aspect-ratio: 16 / 10; }
-  .team > li.sm { grid-column: span 2; }
   .team > li.join { grid-column: span var(--js, 12); }
-  .sm .mc { border-radius: 10px 30px 10px 10px; }
-  .sm .mc:hover, .sm .mc:focus-visible { border-radius: 30px 10px 10px 10px; }
-  .sm .mc-txt { padding: .9rem .95rem 1rem; }
-  .sm .mc-role { font-size: .74rem; padding: .25rem .6rem; margin-bottom: .45rem; }
-  .sm .mc-name { font-size: clamp(1rem, 1.45vw, 1.25rem); }
-  .sm .mc-more { display: none; }
-  .sm .mc-plus { top: .7rem; right: .7rem; width: 2.2rem; height: 2.2rem; }
-  .team > li.sm .snowcap { right: 26px; }
-  .sm .mc:hover + .capl .snowcap, .sm .mc:focus-visible + .capl .snowcap { left: 26px; right: 4px; }
+  .team > li.koord { grid-column: 1 / -1; }
+
+  .kc { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); width: 100%; padding: 0; margin: 0; border: 0; border-radius: 14px 90px 14px 14px; background: var(--ink); color: #fff; font: inherit; text-align: left; cursor: pointer; transition: border-radius .6s var(--ease), box-shadow .6s ease; }
+  .kc:hover, .kc:focus-visible { border-radius: 90px 14px 14px 14px; box-shadow: 0 34px 60px -30px rgba(27, 37, 89, .7); }
+  .kc:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+  .kc-ph { position: relative; min-height: 24rem; overflow: hidden; background: #7E86C0; }
+  .kc-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; transform: scale(1.02); transition: transform 1.2s var(--ease); }
+  .kc:hover .kc-ph img { transform: scale(1.07); }
+  .kc-txt { position: relative; z-index: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; padding: clamp(1.6rem, 4.5vw, 3.6rem); }
+  .kc-txt::before { content: ""; position: absolute; z-index: -1; right: -5.5rem; bottom: -6.5rem; width: 17rem; height: 17rem; border-radius: 50%; background: var(--sun); transition: transform .9s var(--ease); }
+  .kc-txt::after { content: ""; position: absolute; z-index: -1; right: 10.5rem; bottom: 1.6rem; width: 4rem; height: 2rem; border-radius: 999px 999px 0 0; background: var(--mint); transition: transform .9s var(--ease); }
+  .kc:hover .kc-txt::before { transform: scale(1.18); }
+  .kc:hover .kc-txt::after { transform: rotate(-160deg) translate(1rem, -1rem); }
+  .kc-role { align-self: flex-start; padding: .4rem 1rem; border-radius: 999px; background: var(--sun); color: var(--ink); font-weight: 600; font-size: .95rem; }
+  .kc-name { font-family: var(--display); font-weight: 900; font-size: clamp(2.2rem, 5vw, 4.4rem); line-height: 1; letter-spacing: -.03em; }
+  .kc-name .w, .mc-name .w { display: inline-block; margin-right: .26em; }
+  .kc-name .w:last-child, .mc-name .w:last-child { margin-right: 0; }
+  .kc-name .ch { display: inline-block; transition: transform .5s var(--ease); transition-delay: calc(var(--i) * 28ms); }
+  .kc:hover .kc-name .ch { transform: translateY(-.12em); }
+  .kc-lead { margin: 0; max-width: 46ch; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.5; opacity: .92; }
+  .kc-list { display: grid; gap: .55rem; max-width: 44ch; }
+  .kc-list > span { display: grid; grid-template-columns: .7rem 1fr; gap: .8rem; align-items: start; font-size: .98rem; line-height: 1.4; }
+  .kc-list > span::before { content: ""; width: .7rem; height: .7rem; margin-top: .38rem; border-radius: 50%; background: var(--mint); }
+  .kc-more { align-self: flex-start; display: inline-flex; align-items: center; gap: .7rem; margin-top: .3rem; font-weight: 600; color: var(--sun); }
+  .kc-more i { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--sun); color: var(--ink); transition: transform .6s var(--ease); }
+  .kc-more svg { width: 42%; height: 42%; }
+  .kc:hover .kc-more i { transform: rotate(90deg) scale(1.1); }
+  .team > li.koord .snowcap { left: 6px; right: 100px; }
+  .kc:hover + .capl .snowcap, .kc:focus-visible + .capl .snowcap { left: 100px; right: 6px; }
+
+  .slot-card { aspect-ratio: 4 / 5; border-radius: 10px 44px 10px 10px; border: 2px dashed rgba(27, 37, 89, .22); background: rgba(255, 255, 255, .5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; padding: 1rem; text-align: center; color: var(--ink); }
+  .slot-card svg { width: 38%; height: auto; margin-bottom: .4rem; color: rgba(27, 37, 89, .14); }
+  .slot-card b { font-family: var(--display); font-weight: 700; font-size: clamp(.9rem, 1.25vw, 1.05rem); opacity: .6; }
+  .slot-card span { font-size: .85rem; opacity: .55; }
   .mc {
     --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 30%;
     position: relative; isolation: isolate; overflow: hidden; display: block;
@@ -655,8 +677,6 @@
   html.calm .intro, html.calm #replay, html.calm .cursor { display: none !important; }
 
   @media (max-width: 1100px) {
-    .team > li.sm { grid-column: span 3; }
-    .team > li.join { grid-column: span var(--js2, 12); }
     .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -697,8 +717,17 @@
     .idea-cta .btn { justify-self: start; }
     .team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
     .team > li.lead { grid-row: auto; }
-    .team > li, .team > li.sm { grid-column: auto; }
-    .team > li.lead, .team > li.join, .team > li.wide { grid-column: 1 / -1; }
+    .team > li { grid-column: auto; }
+    .team > li.lead, .team > li.join, .team > li.koord { grid-column: 1 / -1; }
+    .team > li.join.half { grid-column: auto; }
+    .join.half .join-card { min-height: 0; height: 100%; padding: 1rem; gap: .8rem; border-radius: 10px 10px 30px 10px; }
+    .join.half .join-card p { display: none; }
+    .join.half .join-card h3 { font-size: 1.1rem; }
+    .join.half .join-card .btn { padding: .65rem 1rem; font-size: .88rem; }
+    .join.half .join-card::before { width: 9rem; height: 9rem; right: -3rem; bottom: -3.5rem; }
+    .join.half .join-card::after { display: none; }
+    .slot-card { border-radius: 10px 30px 10px 10px; }
+    .slot-card span { display: none; }
     .lead .mc { aspect-ratio: 4 / 4.6; min-height: 0; border-radius: 12px 56px 12px 12px; }
     .mc { border-radius: 10px 30px 10px 10px; }
     .mc-txt { padding: .9rem .9rem .95rem; }
@@ -722,6 +751,17 @@
     .pf-dot { width: 2rem; height: 2rem; flex: none; }
     .pf-dot[aria-current="true"] { width: 2.9rem; }
     .xmas-btn { font-size: .8rem; }
+  }
+  @media (max-width: 640px) {
+    .kc { grid-template-columns: minmax(0, 1fr); border-radius: 12px 56px 12px 12px; }
+    .kc-ph { min-height: 0; aspect-ratio: 1 / 1; }
+    .kc-ph img { object-position: 50% 30%; }
+    .kc-txt { gap: .8rem; padding: 1.4rem 1.3rem 1.6rem; }
+    .kc-list { display: none; }
+    .kc-lead { font-size: .98rem; }
+    .kc-txt::before { width: 11rem; height: 11rem; right: -4rem; bottom: -4.5rem; }
+    .kc-txt::after { display: none; }
+    .team > li.koord .snowcap { right: 60px; }
   }
   @media (max-width: 420px) {
     .pf-dots { gap: .25rem; }
@@ -1038,7 +1078,7 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261210f"></script>
+<script src="dani.js?v=20261210g"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -1196,8 +1236,9 @@
         crew: true
       };
     });
-    var people = posts.concat(crewPeople);
-    var extraPosts = Math.max(0, posts.length - 5);
+    var koord = D.koordynator && (D.koordynator.imia || D.koordynator.foto) ? D.koordynator : null;
+    var people = (koord ? [koord] : []).concat(posts, crewPeople);
+    var leadIdx = koord ? 1 : 0;
     var accents = ["var(--sun)", "var(--mint)", "var(--pink)"];
     var EASE = "cubic-bezier(.2,.8,.2,1)";
     var CAP = '<span class="capl" aria-hidden="true"><span class="snowcap"><svg viewBox="0 0 200 22" preserveAspectRatio="none"><path fill="#fff" d="M0 14C0 7 7 4 13 6c5-6 17-6 22-1 7-5 20-4 24 2 7-5 19-5 23 0 7-6 20-6 25-1 7-5 20-4 24 1 7-5 20-5 24 0 7-6 21-5 25 0 8-4 20-1 20 7 0 3-4 3-6 2-3-1-4 5-8 5s-4-5-8-5h-38c-4 0-4 6-9 6s-4-6-9-6H70c-4 0-4 4-8 4s-4-4-8-4H20c-4 0-5 5-9 5s-4-5-7-5c-3 0-4-1-4-2z"/></svg></span></span>';
@@ -1212,20 +1253,54 @@
       });
     };
     var cardsBtn = [];
+    var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>';
+    function koordCard(x, i) {
+      var li = el("li", "koord");
+      li.setAttribute("data-r", "up");
+      li.style.setProperty("--c", "var(--sun)");
+      var b = el("button", "kc");
+      b.type = "button";
+      b.setAttribute("aria-haspopup", "dialog");
+      b.setAttribute("aria-label", x.imia + ", " + x.rol + ". Докладніше");
+      var ph = el("span", "kc-ph");
+      if (x.foto) { var im = el("img"); im.src = x.foto; im.alt = ""; im.decoding = "async"; ph.appendChild(im); }
+      b.appendChild(ph);
+      var t = el("span", "kc-txt");
+      t.setAttribute("aria-hidden", "true");
+      t.appendChild(el("span", "kc-role", x.rol || "Координатор простору"));
+      var nm = el("span", "kc-name"); chars(nm, x.imia || ""); t.appendChild(nm);
+      if (x.opys || x.korotko) t.appendChild(el("span", "kc-lead", x.opys || x.korotko));
+      if ((x.robyt || []).length) {
+        var ul = el("span", "kc-list");
+        x.robyt.slice(0, 4).forEach(function (r) { ul.appendChild(el("span", "", r)); });
+        t.appendChild(ul);
+      }
+      var more = el("span", "kc-more");
+      more.appendChild(el("span", "", "Докладніше"));
+      var ic = el("i"); ic.innerHTML = ARROW; more.appendChild(ic);
+      t.appendChild(more);
+      b.appendChild(t);
+      b.addEventListener("click", function () { openPf(i); });
+      li.appendChild(b);
+      li.insertAdjacentHTML("beforeend", CAP);
+      team.appendChild(li);
+      cardsBtn.push(b);
+    }
     people.forEach(function (x, i) {
-      var cls = i === 0 ? "lead" : x.crew ? "sm" : (i >= 5 && extraPosts % 2 === 1 && i === posts.length - 1) ? "wide" : "";
-      var li = el("li", cls);
+      if (x === koord) { koordCard(x, i); return; }
+      var j = i - leadIdx;
+      var li = el("li", j === 0 ? "lead" : "");
       li.setAttribute("data-r", "pop");
-      li.style.setProperty("--d", (x.crew ? (i - posts.length) % 6 * 0.06 : (i % 4) * 0.09) + "s");
+      li.style.setProperty("--d", (j < 5 ? (j % 4) * 0.09 : ((j - 5) % 4) * 0.07) + "s");
       li.style.setProperty("--c", accents[i % 3]);
       var b = el("button", "mc");
       b.type = "button";
       b.setAttribute("aria-haspopup", "dialog");
       b.setAttribute("aria-label", x.imia + ", " + (x.rol || "команда простору") + ". Докладніше");
       var ph = el("span", "mc-ph");
-      if (x.foto) { var im = el("img"); im.src = x.foto; im.alt = ""; im.loading = i < 3 ? "eager" : "lazy"; im.decoding = "async"; ph.appendChild(im); }
+      if (x.foto) { var im = el("img"); im.src = x.foto; im.alt = ""; im.loading = j < 3 ? "eager" : "lazy"; im.decoding = "async"; ph.appendChild(im); }
       b.appendChild(ph);
-      if (i === 0 && x.rol) {
+      if (j === 0 && x.rol) {
         var ring = el("span", "mc-ring");
         ring.setAttribute("aria-hidden", "true");
         ring.innerHTML = '<svg viewBox="0 0 120 120"><defs><path id="ring-lead" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#ring-lead"></textPath></text></svg><b>✶</b>';
@@ -1245,8 +1320,8 @@
       b.addEventListener("pointermove", function (e) {
         if (calm() || e.pointerType !== "mouse") return;
         var r = b.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        tiltVar(b, "--ry", ((px - 0.5) * (i === 0 ? 6 : 10)).toFixed(2) + "deg");
-        tiltVar(b, "--rx", ((py - 0.5) * (i === 0 ? -5 : -8)).toFixed(2) + "deg");
+        tiltVar(b, "--ry", ((px - 0.5) * (j === 0 ? 6 : 10)).toFixed(2) + "deg");
+        tiltVar(b, "--rx", ((py - 0.5) * (j === 0 ? -5 : -8)).toFixed(2) + "deg");
         b.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
         b.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
       });
@@ -1257,6 +1332,21 @@
       team.appendChild(li);
       cardsBtn.push(b);
     });
+    /* порожні місця, поки команда не зібрана повністю */
+    var SILH = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="currentColor"/><path d="M8 60c0-14 11-22 24-22s24 8 24 22z" fill="currentColor"/></svg>';
+    var freeSlots = Math.max(0, (+D.mistsia || 0) - people.length);
+    for (var k = 0; k < freeSlots; k++) {
+      var sl = el("li", "slot");
+      sl.setAttribute("data-r", "pop");
+      sl.setAttribute("aria-hidden", "true");
+      sl.style.setProperty("--d", ((people.length - leadIdx - 5 + k) % 4) * 0.07 + "s");
+      var sc = el("div", "slot-card");
+      sc.innerHTML = SILH;
+      sc.appendChild(el("b", "", "Місце в команді"));
+      sc.appendChild(el("span", "", "Фото незабаром"));
+      sl.appendChild(sc);
+      team.appendChild(sl);
+    }
     var joinLi = el("li", "join");
     joinLi.setAttribute("data-r", "pop");
     joinLi.style.setProperty("--d", ".2s");
@@ -1269,10 +1359,9 @@
     ja.className = "btn";
     jc.appendChild(ja);
     joinLi.appendChild(jc);
-    var usedCols = (extraPosts % 2 ? extraPosts + 1 : extraPosts) * 3 + crewPeople.length * 2;
-    joinLi.style.setProperty("--js", usedCols % 12 ? 12 - usedCols % 12 : 12);
-    var usedCols2 = (extraPosts % 2 ? extraPosts + 1 : extraPosts) * 3 + crewPeople.length * 3;
-    joinLi.style.setProperty("--js2", usedCols2 % 12 ? 12 - usedCols2 % 12 : 12);
+    var afterLead = Math.max(0, people.length - leadIdx - 5) + freeSlots;
+    joinLi.style.setProperty("--js", afterLead % 4 ? 12 - (afterLead % 4) * 3 : 12);
+    if (afterLead % 2) joinLi.classList.add("half");
     team.appendChild(joinLi);
 
     /* ----- Профіль людини ----- */
