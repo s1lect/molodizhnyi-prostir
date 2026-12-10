@@ -1431,13 +1431,20 @@
       ], { duration: 800, easing: "cubic-bezier(.75,0,.2,1)" }).onfinish = function () { old.forEach(function (o) { o.remove(); }); };
       old.forEach(function (o) { o.animate([{ transform: "scale(1)" }, { transform: "translateX(" + (dir * -12) + "%) scale(1.05)" }], { duration: 800, easing: "cubic-bezier(.75,0,.2,1)", fill: "forwards" }); });
     }
-    function rectOf(b) { return (b.querySelector(".mc-ph") || b).getBoundingClientRect(); }
+    function rectOf(b) { return (b.querySelector(".mc-ph, .kc-ph") || b).getBoundingClientRect(); }
     function radiusTo(r) {
       var x = r.left + r.width / 2, y = r.top + r.height / 2;
       return { x: x, y: y, R: Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40 };
     }
     function flip(from, to, reverse, dur) {
-      var tf = "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px) scale(" + (from.width / to.width) + "," + (from.height / to.height) + ")";
+      var sx = from.width / to.width, sy = from.height / to.height, tf;
+      if (Math.abs(sx / sy - 1) < 0.04) {
+        tf = "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px) scale(" + sx + "," + sy + ")";
+      } else {
+        /* інші пропорції (панель координатора): масштаб однаковий по обох осях, фото не розтягується */
+        var k = Math.min(sx, sy);
+        tf = "translate(" + (from.left + from.width / 2 - to.left - to.width * k / 2) + "px," + (from.top + from.height / 2 - to.top - to.height * k / 2) + "px) scale(" + k + ")";
+      }
       var a = { transform: tf, borderRadius: "14px 50px 14px 14px" }, z = { transform: "none", borderRadius: "999px 999px 18px 18px" };
       return pfPh.animate(reverse ? [z, a] : [a, z], { duration: dur, easing: "cubic-bezier(.7,0,.2,1)", fill: "both" });
     }
