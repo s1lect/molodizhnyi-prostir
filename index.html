@@ -1078,7 +1078,7 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261210h"></script>
+<script src="dani.js?v=20261210j"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -1223,6 +1223,7 @@
     var team = document.getElementById("team");
     var CREW_ROBYT = ["Допомагає посадам на заходах і в підготовці", "Пропонує ідеї для простору", "Підхоплює справи, на які не вистачає рук"];
     var posts = (D.komanda || []).filter(function (x) { return x && x.imia; });
+    var NOFOTO = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9097C9"/><stop offset="1" stop-color="#4A5291"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><circle cx="200" cy="205" r="72" fill="#fff" fill-opacity=".3"/><path d="M52 500c0-120 66-196 148-196s148 76 148 196z" fill="#fff" fill-opacity=".3"/></svg>');
     var crewPeople = (D.uchasnyky || []).filter(function (x) { return x && (x.imia || x.foto); }).map(function (x) {
       return {
         imia: x.imia || "Команда простору",
@@ -1232,7 +1233,7 @@
         opys: x.opys || ((x.imia ? x.imia + " у команді" : "У команді") + " без закріпленої посади, тому допомагає будь-кому: з підготовкою заходів, зйомкою, ідеями чи зустріччю гостей."),
         robyt: x.robyt || CREW_ROBYT,
         pyshit: x.pyshit || "",
-        foto: x.foto || "",
+        foto: x.foto || NOFOTO,
         crew: true
       };
     });
