@@ -475,7 +475,7 @@
   .team { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
   .team > li { position: relative; }
   .team > li.lead { grid-column: span 2; grid-row: span 2; }
-  .team > li.join { grid-column: span 2; }
+  .team > li.join { grid-column: span var(--js, 2); }
   .mc {
     --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 30%;
     position: relative; isolation: isolate; overflow: hidden; display: block;
@@ -537,6 +537,23 @@
   .card-wrap { position: relative; }
   .card-wrap .snowcap { right: 30px; }
   .team-hint { margin: 1.6rem 0 0; font-size: .95rem; opacity: .75; }
+
+  /* ---------- Учасники команди ---------- */
+  .crew-head { margin: clamp(3.5rem, 7vw, 5.5rem) 0 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .8rem 3rem; }
+  .crew-head[hidden] { display: none; }
+  .crew-head h3 { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: -.02em; }
+  .crew-head p { margin: 0; max-width: 44ch; }
+  .crew { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+  .crew > li { position: relative; }
+  .cm { position: relative; isolation: isolate; overflow: hidden; margin: 0; aspect-ratio: 4 / 5; border-radius: 10px 30px 10px 10px; background: #7E86C0; color: #fff; transition: border-radius .6s var(--ease), box-shadow .6s ease, transform .6s var(--ease); }
+  .cm::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20, 28, 80, 0) 55%, rgba(20, 28, 80, .85) 100%); }
+  .cm img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; transform: scale(1.02); transition: transform 1.2s var(--ease); }
+  .cm figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: .8rem .9rem .85rem; font-family: var(--display); font-weight: 700; font-size: clamp(.95rem, 1.3vw, 1.1rem); line-height: 1.1; }
+  .cm figcaption::before { content: ""; display: block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--c, var(--sun)); margin-bottom: .45rem; }
+  .crew > li:hover .cm { border-radius: 30px 10px 10px 10px; box-shadow: 0 26px 44px -26px rgba(27, 37, 89, .7); transform: translateY(-4px); }
+  .crew > li:hover .cm img { transform: scale(1.08); }
+  .crew > li .snowcap { left: 4px; right: 26px; transition: left .6s var(--ease), right .6s var(--ease), opacity .4s ease; }
+  .crew > li:hover .snowcap { left: 26px; right: 4px; }
 
   /* ---------- Профіль людини ---------- */
   .pf { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: hidden; }
@@ -640,6 +657,7 @@
   html.calm .intro, html.calm #replay, html.calm .cursor { display: none !important; }
 
   @media (max-width: 1100px) {
+    .crew { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -680,6 +698,11 @@
     .idea-cta .btn { justify-self: start; }
     .team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
     .team > li.lead { grid-row: auto; }
+    .team > li.join, .team > li.solo { grid-column: 1 / -1; }
+    .team > li.solo .mc { aspect-ratio: 16 / 10; }
+    .crew { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+    .cm { border-radius: 8px 22px 8px 8px; }
+    .cm figcaption { padding: .6rem .65rem .65rem; font-size: .9rem; }
     .lead .mc { aspect-ratio: 4 / 4.6; min-height: 0; border-radius: 12px 56px 12px 12px; }
     .mc { border-radius: 10px 30px 10px 10px; }
     .mc-txt { padding: .9rem .9rem .95rem; }
@@ -705,6 +728,7 @@
     .xmas-btn { font-size: .8rem; }
   }
   @media (max-width: 420px) {
+    .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pf-dots { gap: .25rem; }
     .pf-dot { width: 1.75rem; height: 1.75rem; }
     .pf-dot[aria-current="true"] { width: 2.5rem; }
@@ -879,6 +903,11 @@
         <p data-r="up">Люди, які вигадують, організовують і тримають простір живим. Натисніть на людину, щоб дізнатися, чим вона займається і з чим до неї звертатися.</p>
       </div>
       <ul class="team" id="team"></ul>
+      <div class="crew-head" id="crew-head" hidden>
+        <h3 data-r="up">Команда простору</h3>
+        <p data-r="up" style="--d:.1s">Підхоплюють будь-яку справу: підготовку заходів, зйомку, ідеї й зустріч гостей.</p>
+      </div>
+      <ul class="crew" id="crew"></ul>
     </div>
   </section>
 
@@ -1019,7 +1048,7 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261210d"></script>
+<script src="dani.js?v=20261210e"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -1233,7 +1262,27 @@
     ja.className = "btn";
     jc.appendChild(ja);
     joinLi.appendChild(jc);
+    if (people.length > 1 && (people.length - 1) % 2 === 1) team.lastElementChild.classList.add("solo");
+    var restCells = Math.max(0, people.length - 5) % 4;
+    joinLi.style.setProperty("--js", restCells ? 4 - restCells : 4);
     team.appendChild(joinLi);
+
+    /* ----- Учасники команди ----- */
+    var crewList = (D.uchasnyky || []).filter(function (x) { return x && (x.imia || x.foto); });
+    var crew = document.getElementById("crew");
+    if (crewList.length) document.getElementById("crew-head").hidden = false;
+    crewList.forEach(function (x, i) {
+      var li = el("li");
+      li.setAttribute("data-r", "pop");
+      li.style.setProperty("--d", (i % 6) * 0.06 + "s");
+      li.style.setProperty("--c", accents[i % 3]);
+      var f = el("figure", "cm");
+      if (x.foto) { var im = el("img"); im.src = x.foto; im.alt = x.imia || "Учасник команди простору"; im.loading = "lazy"; im.decoding = "async"; f.appendChild(im); }
+      if (x.imia) f.appendChild(el("figcaption", "", x.imia));
+      li.appendChild(f);
+      li.insertAdjacentHTML("beforeend", CAP);
+      crew.appendChild(li);
+    });
 
     /* ----- Профіль людини ----- */
     var pf = document.getElementById("pf");
