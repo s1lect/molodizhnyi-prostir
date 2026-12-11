@@ -595,7 +595,7 @@
   .pf-body { max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: .4rem .4rem 1.2rem 0; scrollbar-width: thin; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 1.6rem), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 1.6rem), transparent); }
   .pf-role { display: inline-block; margin: 0; padding: .4rem 1rem; border-radius: 999px; background: var(--ink); color: var(--pc, var(--sun)); font-weight: 600; font-size: .95rem; }
   .pf-name { font-weight: 900; font-size: clamp(2.6rem, min(7.4vw, 10vh), 6.4rem); line-height: 1; letter-spacing: -.035em; margin: .9rem 0 0; }
-  .pf-name .w { display: block; overflow: hidden; padding: .1em 0 .12em; margin: -.1em 0 -.12em; }
+  .pf-name .w { display: block; overflow: hidden; white-space: nowrap; padding: .1em 0 .12em; margin: -.1em 0 -.12em; }
   .pf-name .ch { display: inline-block; }
   .pf-lead { margin: 1.1rem 0 0; max-width: 46ch; font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
   .pf-h { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 .3rem; }
@@ -1077,7 +1077,7 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261211a"></script>
+<script src="dani.js?v=20261211b"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -1388,12 +1388,22 @@
       return d;
     });
     var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>';
+    // Довге ім'я (напр. «Владислав») не переносимо по літерах, а зменшуємо шрифт, щоб слово влізло
+    function fitPfName() {
+      pfName.style.fontSize = "";
+      var w = pfName.clientWidth; if (!w) return;
+      var max = 0;
+      pfName.querySelectorAll(".w").forEach(function (el) { max = Math.max(max, el.scrollWidth); });
+      if (max > w) pfName.style.fontSize = (parseFloat(getComputedStyle(pfName).fontSize) * w / max * 0.97) + "px";
+    }
+    window.addEventListener("resize", fitPfName);
     function fillPf(i) {
       var x = people[i];
       pf.style.setProperty("--pc", accents[i % 3]);
       pfRole.textContent = x.rol || "Команда простору";
       chars(pfName, x.imia);
       pfName.setAttribute("aria-label", x.imia);
+      fitPfName(); requestAnimationFrame(fitPfName);
       pfLead.textContent = x.opys || x.korotko || "";
       pfList.textContent = "";
       var list = x.robyt || [];
