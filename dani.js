@@ -163,7 +163,7 @@ window.DANI = {
   // Без них сайт покаже загальний опис ролі «Команда простору».
   uchasnyky: [
     { imia: "Поліна", foto: "img/komanda/polina.webp" },
-    { imia: "Діана", foto: "img/komanda/diana.webp" },
+    { imia: "Діана", foto: "img/komanda/diana-2.webp" },
     { imia: "Вікторія", foto: "img/komanda/viktoriia.webp" },
     { imia: "Олександр", foto: "" },
     { imia: "Віолетта", foto: "" },
