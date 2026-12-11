@@ -1077,7 +1077,7 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261211d"></script>
+<script src="dani.js?v=20261211e"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -1236,6 +1236,8 @@
         crew: true
       };
     });
+    // Спершу учасники з фото, потім силуети; порядок усередині кожної групи як у dani.js
+    crewPeople = crewPeople.filter(function (x) { return x.foto !== NOFOTO; }).concat(crewPeople.filter(function (x) { return x.foto === NOFOTO; }));
     var koord = D.koordynator && (D.koordynator.imia || D.koordynator.foto) ? D.koordynator : null;
     var people = (koord ? [koord] : []).concat(posts, crewPeople);
     var leadIdx = koord ? 1 : 0;
