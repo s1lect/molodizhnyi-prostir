@@ -1398,6 +1398,7 @@
       if (max > w) pfName.style.fontSize = (parseFloat(getComputedStyle(pfName).fontSize) * w / max * 0.97) + "px";
     }
     window.addEventListener("resize", fitPfName);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPfName);
     function fillPf(i) {
       var x = people[i];
       pf.style.setProperty("--pc", accents[i % 3]);
