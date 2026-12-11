@@ -166,7 +166,7 @@ window.DANI = {
     { imia: "Діана", foto: "img/komanda/diana-2.webp" },
     { imia: "Вікторія", foto: "img/komanda/viktoriia.webp" },
     { imia: "Олександр", foto: "" },
-    { imia: "Віолетта", foto: "" },
+    { imia: "Віолетта", foto: "img/komanda/violetta.webp" },
     { imia: "Єлизавета", foto: "" },
     { imia: "Кирил", foto: "" },
     { imia: "Кароліна", foto: "" },
