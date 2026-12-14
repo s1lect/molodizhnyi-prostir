@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Список бажань простору · Молодіжний простір «Повір у себе»</title>
+<meta name="description" content="Чим можна допомогти молодіжному простору «Повір у себе»: список потрібних речей і як долучитися.">
+<meta property="og:title" content="Список бажань простору · Молодіжний простір «Повір у себе»">
+<meta property="og:description" content="Чим можна допомогти молодіжному простору «Повір у себе»: список потрібних речей і як долучитися.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF8E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storinka.css?v=20261215t10">
+<style>
+  body { --bg: #FFF8E8; }
+
+  body { background: #FFF8E8; }
+  .shapka { background: rgba(255, 248, 232, .8); }
+  .hero .glow { --gc: #FFC93C; }
+  .hero h1 { font-size: clamp(2.5rem, 8.4vw, 6.4rem); line-height: .95; letter-spacing: -.03em; }
+  .hero h1 em { font-style: normal; color: #E08A00; }
+  .bz-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
+  /* 3D-подарунок */
+  .box3d { position: relative; width: 12rem; height: 12rem; margin: 2rem auto 0; perspective: 900px; }
+  .box3d .cube { position: absolute; inset: 0; transform-style: preserve-3d; animation: turn 12s linear infinite; }
+  .box3d .f { position: absolute; inset: 0; background: linear-gradient(135deg, #FF8FB0, #FF5C8A); border-radius: 10px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .2); }
+  .box3d .f::before, .box3d .f::after { content: ""; position: absolute; background: #FFC93C; }
+  .box3d .f::before { left: 42%; width: 16%; top: 0; bottom: 0; } .box3d .f::after { top: 42%; height: 16%; left: 0; right: 0; }
+  .box3d .f1 { transform: translateZ(6rem); } .box3d .f2 { transform: rotateY(90deg) translateZ(6rem); } .box3d .f3 { transform: rotateY(180deg) translateZ(6rem); } .box3d .f4 { transform: rotateY(-90deg) translateZ(6rem); }
+  .box3d .f5 { transform: rotateX(90deg) translateZ(6rem); animation: lid 3.4s cubic-bezier(.3, 1.6, .5, 1) infinite; }
+  .box3d .f6 { transform: rotateX(-90deg) translateZ(6rem); filter: brightness(.7); }
+  @keyframes turn { from { transform: rotateX(-22deg) rotateY(0); } to { transform: rotateX(-22deg) rotateY(360deg); } }
+  @keyframes lid { 0%, 55%, 100% { transform: rotateX(90deg) translateZ(6rem); } 70% { transform: rotateX(90deg) translateZ(8.5rem) rotateY(14deg); } 82% { transform: rotateX(90deg) translateZ(6.4rem); } }
+  .box3d .sp { position: absolute; left: 50%; top: 0; font-size: 1.6rem; opacity: 0; animation: spk 3.4s ease-out infinite; }
+  .box3d .sp:nth-child(2) { animation-delay: .15s; --x: -60px; } .box3d .sp:nth-child(3) { animation-delay: .3s; --x: 50px; } .box3d .sp:nth-child(4) { animation-delay: .45s; --x: 10px; }
+  @keyframes spk { 0%, 58% { opacity: 0; transform: translate(-50%, 40px) scale(.4); } 72% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x, -20px)), -90px) scale(1.2); } }
+  .bz-sum { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; margin-top: 2rem; }
+  .ring { position: relative; width: 9rem; height: 9rem; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 12; }
+  .ring .bg { stroke: rgba(27, 37, 89, .08); }
+  .ring .fg { stroke: url(#rg); stroke-linecap: round; stroke-dasharray: 339.3; stroke-dashoffset: 339.3; transition: stroke-dashoffset 2s cubic-bezier(.2, .8, .2, 1) .3s; }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; }
+  .bz-sum p { margin: 0; max-width: 40ch; font-size: 1.05rem; }
+  .bz-sum p b { font-family: var(--display); }
+  .bz { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+  .gift { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .5rem; height: 100%; padding: 1.6rem; border-radius: 30px; background: #fff; box-shadow: 0 30px 60px -40px rgba(27, 37, 89, .6); }
+  .gift::before { content: ""; position: absolute; right: -3rem; top: -3rem; width: 9rem; height: 9rem; border-radius: 50%; background: var(--c); opacity: .4; transition: transform .7s var(--ease); }
+  .gift:hover::before { transform: scale(1.6); }
+  .gift .em { position: relative; z-index: 1; display: inline-block; font-size: 3rem; line-height: 1; transition: transform .5s cubic-bezier(.3, 1.8, .5, 1); }
+  .gift:hover .em { transform: scale(1.2) rotate(-10deg); }
+  .gift h3 { position: relative; font-size: 1.18rem; margin-top: .4rem; }
+  .gift p { position: relative; margin: 0; font-size: .95rem; opacity: .8; flex: 1; }
+  .gift .bar { height: 12px; border-radius: 999px; background: rgba(27, 37, 89, .08); overflow: hidden; margin-top: .7rem; }
+  .gift .bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--c), #E08A00); transition: width 1.4s cubic-bezier(.2, .8, .2, 1) .35s; position: relative; overflow: hidden; }
+  .gift .bar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .6), transparent 70%) -100% 0 / 60% 100% no-repeat; animation: gl 2.4s ease-in-out infinite 1.6s; }
+  @keyframes gl { to { background-position: 250% 0; } }
+  .gift.in .bar i { width: calc(var(--p) * 100%); }
+  .gift .ln { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 700; }
+  .gift .btn { margin-top: .7rem; background: var(--ink); }
+  .gift.done { background: linear-gradient(160deg, #F4FFE9, #fff); }
+  .stamp { position: absolute; right: 1.1rem; top: 1.1rem; z-index: 2; padding: .35rem .8rem; border: 3px solid #3A8A10; border-radius: 10px; color: #3A8A10; font-family: var(--display); font-weight: 900; font-size: .85rem; transform: rotate(-12deg); opacity: 0; }
+  .gift.in .stamp { animation: stp .6s cubic-bezier(.3, 1.6, .5, 1) .9s forwards; }
+  @keyframes stp { from { opacity: 0; transform: rotate(-12deg) scale(2.6); } to { opacity: .9; transform: rotate(-12deg) scale(1); } }
+  .other { position: relative; margin-top: 3rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 2rem; border-radius: 30px; background: var(--ink); color: #fff; overflow: hidden; isolation: isolate; }
+  .other::before { content: ""; position: absolute; inset: -50%; z-index: -1; background: conic-gradient(from 0deg, #FFC93C, #FF5C8A, #8FE0C6, #DAF767, #FFC93C); animation: spin2 8s linear infinite; opacity: .9; }
+  .other::after { content: ""; position: absolute; inset: 3px; z-index: -1; border-radius: 27px; background: var(--ink); }
+  @keyframes spin2 { to { transform: rotate(360deg); } }
+  .other b { font-family: var(--display); font-size: 1.3rem; display: block; margin-bottom: .3rem; }
+  .other p { margin: 0; opacity: .8; max-width: 52ch; }
+  .sent { padding: 1rem 1.2rem; border-radius: 16px; background: #E8FFF4; font-weight: 600; }
+  @media (max-width: 900px) { .bz { grid-template-columns: 1fr 1fr; } .bz-hero { grid-template-columns: 1fr; } .box3d { width: 8rem; height: 8rem; } .box3d .f1 { transform: translateZ(4rem); } .box3d .f2 { transform: rotateY(90deg) translateZ(4rem); } .box3d .f3 { transform: rotateY(180deg) translateZ(4rem); } .box3d .f4 { transform: rotateY(-90deg) translateZ(4rem); } .box3d .f5 { animation: none; transform: rotateX(90deg) translateZ(4rem); } .box3d .f6 { transform: rotateX(-90deg) translateZ(4rem); } }
+  @media (max-width: 560px) { .bz { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+<div class="ruh-bg" aria-hidden="true"><i style="--c:#FFE27A;--t:22s"></i><i style="--c:#FFC6D6;--t:29s"></i><i style="--c:#DAF767;--t:36s"></i></div>
+<header class="shapka">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
+    <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
+  </div>
+</header>
+<main>
+
+<section class="hero"><span class="glow" aria-hidden="true"></span><div class="wrap bz-hero">
+  <div>
+    <p class="kicker rv"><i style="--k:var(--sun)"></i>Список бажань</p>
+    <h1 data-split>Чим можна <em>допомогти</em></h1>
+    <p class="lead rv" style="--d:.5s">Простір росте завдяки громаді. Тут те, чого нам зараз бракує. Маєте зайвий пуфик, колонку чи можете допомогти руками? Натисніть «Я можу допомогти».</p>
+    <div class="bz-sum" data-ruh="up">
+      <div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF5C8A"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="ringfg" cx="60" cy="60" r="54"/></svg><b class="big-num" id="pct">0%</b></div>
+      <p id="sum"></p>
+    </div>
+  </div>
+  <div class="box3d" aria-hidden="true"><span class="sp">✨</span><span class="sp">💛</span><span class="sp">⭐</span><div class="cube"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="f f5"></i><i class="f f6"></i></div></div>
+</div></section>
+<section><div class="wrap">
+  <ul class="bz" id="list"><li class="loading">Завантажуємо список…</li></ul>
+  <div class="other" data-ruh="zoom"><div><b>Хочете допомогти по-іншому?</b><p>Провести майстер-клас, підвезти, відремонтувати, стати партнером. Напишіть нам, і ми щось придумаємо разом.</p></div><button class="btn sun" type="button" id="other">Запропонувати допомогу</button></div>
+</div></section>
+
+</main>
+<footer class="pidval">
+  <div class="wrap">
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Простір, де ідеї молоді стають справами</small></span>
+    <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
+  </div>
+</footer>
+<script src="dani.js?v=20261215t10"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
+<script src="pashalky.js?v=20261215t10"></script>
+<script src="akaunt.js?v=20261215t10"></script>
+<script src="menu.js?v=20261215t10"></script>
+<script src="ruh.js?v=20261215t10"></script>
+<script src="spilne.js?v=20261215t10"></script>
+<script>
+(function () {
+
+  var el = S.el, pl = S.pl;
+  var COLS = ["#FFC93C", "#8FE0C6", "#FF8FB0", "#DAF767", "#FFB08F", "#B6C2FF"];
+  function help(item) {
+    S.modal(item ? "Допомогти: " + item.nazva : "Запропонувати допомогу", function (c, close) {
+      c.appendChild(el("p", "", "Залиште контакт, і команда простору зв'яжеться з вами. Ваші дані бачить лише команда."));
+      var f = el("form"); f.noValidate = true;
+      var u = window.AKAUNT && window.AKAUNT.ya && window.AKAUNT.ya();
+      var im = S.field(f, "Ваше ім'я", "imia", "text", { max: 80 }); if (u) im.value = u.imia;
+      var kt = S.field(f, "Як з вами зв'язатися", "kontakt", "text", { max: 120, ph: "Телефон, Telegram, Instagram чи пошта" });
+      var ms = S.field(f, "Повідомлення (необов'язково)", "povidomlennia", "textarea", { max: 1000, ph: item ? "Наприклад: можу передати 2 штуки в суботу" : "Чим хочете допомогти?" });
+      var hp = S.honey(f);
+      var b = el("button", "btn sun", "Надіслати"); b.type = "submit"; f.appendChild(b);
+      var st = el("p", "status"); f.appendChild(st);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!im.value.trim() || !kt.value.trim()) { st.textContent = "Вкажіть ім'я і контакт"; return; }
+        b.disabled = true; st.textContent = "Надсилаємо…";
+        S.post({ a: "dopomoha", id: item ? item.id : "", imia: im.value.trim(), kontakt: kt.value.trim(), povidomlennia: ms.value.trim(), _honey: hp.value }).then(function (j) {
+          b.disabled = false;
+          if (!j || !j.ok) { st.textContent = (j && j.message) || "Не вдалося надіслати"; return; }
+          f.innerHTML = ""; f.appendChild(el("p", "sent", "Дякуємо від усього простору! 💛 Ми скоро з вами зв'яжемося."));
+          RUH.confetti(); setTimeout(close, 2800);
+        });
+      });
+      c.appendChild(f);
+    });
+  }
+  document.getElementById("other").addEventListener("click", function () { help(null); });
+  function render(list) {
+    var ul = document.getElementById("list"); ul.innerHTML = "";
+    var treba = 0, ye = 0;
+    list.forEach(function (x) { treba += x.treba; ye += Math.min(x.ye, x.treba); });
+    var p = treba ? ye / treba : 0;
+    setTimeout(function () { document.getElementById("ringfg").style.strokeDashoffset = (339.3 * (1 - p)).toFixed(1); }, 60);
+    var pc = document.getElementById("pct"), t0 = performance.now(), to = Math.round(p * 100);
+    (function s(t) { var k = Math.min(1, (t - t0) / 2200); pc.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))) + "%"; if (k < 1) requestAnimationFrame(s); })(t0);
+    var sum = document.getElementById("sum"); sum.innerHTML = "";
+    if (list.length) { sum.appendChild(document.createTextNode("Уже зібрали ")); sum.appendChild(el("b", "", ye + " з " + treba)); sum.appendChild(document.createTextNode(" " + pl(treba, "речі", "речей", "речей") + " зі списку. Кожна дрібниця робить простір затишнішим!")); }
+    else sum.textContent = "Скоро тут з'явиться список того, що потрібно простору.";
+    if (!list.length) { ul.appendChild(el("li", "empty", "Список ще порожній, але допомога завжди доречна. Напишіть нам нижче!")); return; }
+    list = list.slice().sort(function (a, b) { return (a.ye >= a.treba) - (b.ye >= b.treba); });
+    list.forEach(function (x, i) {
+      var done = x.ye >= x.treba;
+      var li = el("li"), c = el("article", "gift" + (done ? " done" : ""));
+      c.setAttribute("data-ruh", "tilt"); c.setAttribute("data-tilt", ""); c.style.setProperty("--r0", (i % 2 ? 5 : -5) + "deg");
+      c.style.setProperty("--c", COLS[i % COLS.length]);
+      c.style.setProperty("--p", Math.min(1, x.ye / x.treba).toFixed(3));
+      if (done) c.appendChild(el("span", "stamp", "Є! ✓"));
+      c.appendChild(el("span", "em", x.znak || "🎁"));
+      c.appendChild(el("h3", "", x.nazva));
+      c.appendChild(el("p", "", x.opys || ""));
+      var bar = el("div", "bar"); bar.appendChild(el("i")); c.appendChild(bar);
+      var ln = el("div", "ln"); ln.appendChild(el("span", "", "Є " + Math.min(x.ye, x.treba) + " з " + x.treba)); ln.appendChild(el("span", "", Math.round(Math.min(1, x.ye / x.treba) * 100) + "%")); c.appendChild(ln);
+      if (!done) { var b = el("button", "btn", "Я можу допомогти"); b.type = "button"; b.addEventListener("click", function () { help(x); }); c.appendChild(b); }
+      else c.appendChild(el("p", "", "Дякуємо всім, хто допоміг 💛"));
+      li.appendChild(c); ul.appendChild(li);
+    });
+  }
+  S.get("bazhannia").then(function (j) { render(j && j.ok ? j.bazhannia : []); });
+
+})();
+</script>
+</body>
+</html>

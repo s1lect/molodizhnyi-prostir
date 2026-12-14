@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дошка оголошень Степанівки · Молодіжний простір «Повір у себе»</title>
+<meta name="description" content="Дошка оголошень для всієї Степанівки від молодіжного простору «Повір у себе»: шукаю, пропоную, віддам, загубив.">
+<meta property="og:title" content="Дошка оголошень Степанівки · Молодіжний простір «Повір у себе»">
+<meta property="og:description" content="Дошка оголошень для всієї Степанівки від молодіжного простору «Повір у себе»: шукаю, пропоную, віддам, загубив.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF4EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storinka.css?v=20261215t10">
+<style>
+  body { --bg: #EEF4EC; }
+
+  body { background: #EEF4EC; }
+  .shapka { background: rgba(238, 244, 236, .8); }
+  .hero .glow { --gc: #8FE0C6; }
+  .hero h1 { font-size: clamp(2.5rem, 8.4vw, 6.4rem); line-height: .95; letter-spacing: -.03em; }
+  .hero h1 em { font-style: normal; color: #1E9C72; }
+  .ds-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
+  .mega { position: relative; width: min(20rem, 100%); aspect-ratio: 1; margin: 0 auto; }
+  .mega .m { position: absolute; inset: 22%; display: grid; place-items: center; border-radius: 34% 66% 60% 40% / 45% 40% 60% 55%; background: linear-gradient(135deg, #8FE0C6, #DAF767); font-size: clamp(4rem, 10vw, 6.5rem); animation: blob 9s ease-in-out infinite, fl2 4s ease-in-out infinite; box-shadow: 0 30px 50px -26px rgba(30, 156, 114, .8); }
+  .mega i { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #1E9C72; opacity: 0; animation: wave 3s ease-out infinite; }
+  .mega i:nth-child(2) { animation-delay: 1s; } .mega i:nth-child(3) { animation-delay: 2s; }
+  @keyframes wave { from { opacity: .7; transform: scale(.45); } to { opacity: 0; transform: scale(1.05); } }
+  @keyframes blob { 50% { border-radius: 60% 40% 35% 65% / 55% 60% 40% 45%; } }
+  @keyframes fl2 { 50% { translate: 0 -12px; rotate: -6deg; } }
+  .ds-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.6rem 0 0; }
+  .search { position: relative; flex: 1 1 16rem; max-width: 24rem; }
+  .search input { width: 100%; font: inherit; padding: .85rem 1rem .85rem 2.8rem; border-radius: 999px; border: 2px solid var(--ink); background: #fff; transition: box-shadow .25s; }
+  .search input:focus { outline: none; box-shadow: 5px 5px 0 var(--ink); }
+  .search svg { position: absolute; left: 1rem; top: 50%; width: 1.1rem; height: 1.1rem; translate: 0 -50%; }
+  .cats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .6rem; margin: 1.6rem 0 0; }
+  .cat { position: relative; overflow: hidden; display: grid; gap: .25rem; justify-items: start; padding: .9rem .95rem; border-radius: 20px; border: 0; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 16px 30px -24px rgba(27, 37, 89, .6); transition: transform .4s cubic-bezier(.3, 1.5, .5, 1), background .3s, color .3s; }
+  .cat:hover { transform: translateY(-4px) rotate(-1deg); }
+  .cat b { font-size: .88rem; line-height: 1.15; }
+  .cat span { font-family: var(--display); font-weight: 900; font-size: 1.5rem; line-height: 1; color: var(--pc); transition: color .3s; }
+  .cat::after { content: ""; position: absolute; right: -1.2rem; top: -1.2rem; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--pc); opacity: .18; transition: transform .5s var(--ease); }
+  .cat[aria-pressed="true"] { background: var(--pc); color: #fff; }
+  .cat[aria-pressed="true"] span { color: #fff; }
+  .cat[aria-pressed="true"]::after { transform: scale(6); opacity: .25; background: #fff; }
+  .board { position: relative; margin-top: 1.6rem; padding: clamp(1.4rem, 3.5vw, 2.6rem); border-radius: 30px; border: 14px solid #B9824F;
+    background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .12) 0 2px, transparent 3px) 0 0 / 23px 19px, radial-gradient(circle at 70% 60%, rgba(0, 0, 0, .1) 0 2px, transparent 3px) 0 0 / 29px 31px, linear-gradient(135deg, #D4A373, #C08B5C);
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, .3), inset 0 0 0 2px rgba(255, 255, 255, .15), 0 40px 70px -36px rgba(27, 37, 89, .7); }
+  .board::before { content: ""; position: absolute; inset: -14px; border-radius: 30px; pointer-events: none; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(0, 0, 0, .2); }
+  .pins { columns: 3 16rem; column-gap: 1.6rem; }
+  .ad { --r: 1deg; position: relative; break-inside: avoid; margin: 0 0 1.8rem; padding: 1.6rem 1.25rem 0; background: #FFFDF6; border-radius: 4px; rotate: var(--r); transform-origin: 50% 0; box-shadow: 0 18px 24px -16px rgba(0, 0, 0, .55); transition: rotate .5s var(--ease), scale .4s var(--ease), box-shadow .4s; }
+  .ad.in { animation: swing 1.6s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(var(--ri, 0) * 80ms); }
+  @keyframes swing { 0% { transform: translateY(-120px) rotate(-14deg); opacity: 0; } 35% { opacity: 1; transform: rotate(8deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(2deg); } 100% { transform: none; } }
+  .ad:hover { rotate: 0deg; scale: 1.03; z-index: 2; box-shadow: 0 34px 40px -20px rgba(0, 0, 0, .6); }
+  .ad::before { content: ""; position: absolute; z-index: 2; top: -10px; left: 50%; width: 1.5rem; height: 1.5rem; margin-left: -.75rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .85), transparent 38%), var(--pin); box-shadow: 0 5px 6px rgba(0, 0, 0, .4), inset -3px -4px 6px rgba(0, 0, 0, .25); transition: transform .4s cubic-bezier(.3, 1.8, .5, 1); }
+  .ad:hover::before { transform: scale(1.15) translateY(-2px); }
+  .ad .tag { display: inline-flex; align-items: center; gap: .35rem; padding: .22rem .65rem; border-radius: 999px; background: var(--pin); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .ad p { margin: .75rem 0 .7rem; white-space: pre-line; overflow-wrap: anywhere; font-size: 1.02rem; }
+  .ad .mt { display: flex; justify-content: space-between; gap: .5rem; font-size: .78rem; opacity: .65; padding-bottom: .9rem; }
+  .tabs { display: flex; margin: 0 -1.25rem; border-top: 2px dashed rgba(27, 37, 89, .25); }
+  .tabs button { flex: 1; min-width: 0; padding: .7rem .25rem .8rem; border: 0; border-right: 2px dashed rgba(27, 37, 89, .2); background: none; font: inherit; font-size: .68rem; font-weight: 700; color: var(--ink); writing-mode: vertical-rl; transform: rotate(180deg); max-height: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), opacity .4s; }
+  .tabs button:last-child { border-right: 0; }
+  .tabs button:hover { background: rgba(43, 63, 214, .06); }
+  .tabs button.torn { transform: rotate(180deg) translateY(-40px) rotate(18deg); opacity: 0; pointer-events: none; }
+  .tabs-h { font-size: .72rem; text-align: center; opacity: .55; padding: .3rem 0 .2rem; }
+  .board .empty { color: #fff; opacity: 1; text-align: center; padding: 2.5rem 1rem; }
+  .board .empty b { display: block; font-family: var(--display); font-size: 1.4rem; }
+  .rules { margin: 1.4rem 0 0; font-size: .9rem; opacity: .7; max-width: 70ch; }
+  .chk { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; }
+  .chk input { width: 1.2rem; height: 1.2rem; margin-top: .15rem; accent-color: var(--ink); }
+  .sent { padding: 1rem 1.2rem; border-radius: 16px; background: #E8FFF4; font-weight: 600; }
+  .tk2 { --tk: #1E9C72; --tka: #DAF767; --tr: -1deg; margin-top: 2.4rem; }
+  @media (max-width: 980px) { .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .ds-hero { grid-template-columns: 1fr; } .mega { width: 11rem; } .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+</style>
+</head>
+<body>
+<div class="ruh-bg" aria-hidden="true"><i style="--c:#B9F0DD;--t:22s"></i><i style="--c:#DAF767;--t:29s"></i><i style="--c:#8FE0C6;--t:36s"></i></div>
+<header class="shapka">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
+    <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
+  </div>
+</header>
+<main>
+
+<section class="hero"><span class="glow" aria-hidden="true"></span><div class="wrap">
+  <div class="ds-hero">
+    <div>
+      <p class="kicker rv"><i style="--k:var(--mint)"></i>Дошка оголошень</p>
+      <h1 data-split>Степанівка, <em>на зв'язку!</em></h1>
+      <p class="lead rv" style="--d:.5s">Шукаєте репетитора, віддаєте книжки, загубили ключі чи кличете на толоку? Повісьте оголошення для всієї громади. Перед публікацією його перегляне адмін.</p>
+    </div>
+    <div class="mega" aria-hidden="true"><i></i><i></i><i></i><div class="m">📣</div></div>
+  </div>
+  <div class="ds-bar rv" style="--d:.65s"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Пошук оголошень" aria-label="Пошук оголошень"></label><button class="btn" type="button" id="add"></button></div>
+  <div class="cats" id="f"></div>
+</div></section>
+<section><div class="wrap">
+  <div class="board"><div class="pins" id="pins"><p class="loading" style="color:#fff">Завантажуємо оголошення…</p></div></div>
+  <p class="rules">Правила: без реклами ставок і чужих особистих даних, лише доброзичливо. Контакт, який ви вкажете, побачать усі відвідувачі сайту. Оголошення знімається автоматично, коли мине обраний строк.</p>
+</div></section>
+<div class="ticker tk2" aria-hidden="true"><div><span>шукаю</span><span>пропоную</span><span>віддам</span><span>подія</span><span>загубив</span><span>знайшов</span><span>толока</span><span>разом</span><span>шукаю</span><span>пропоную</span><span>віддам</span><span>подія</span><span>загубив</span><span>знайшов</span><span>толока</span><span>разом</span></div></div>
+
+</main>
+<footer class="pidval">
+  <div class="wrap">
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Простір, де ідеї молоді стають справами</small></span>
+    <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
+  </div>
+</footer>
+<script src="dani.js?v=20261215t10"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
+<script src="pashalky.js?v=20261215t10"></script>
+<script src="akaunt.js?v=20261215t10"></script>
+<script src="menu.js?v=20261215t10"></script>
+<script src="ruh.js?v=20261215t10"></script>
+<script src="spilne.js?v=20261215t10"></script>
+<script>
+(function () {
+
+  var el = S.el;
+  var KAT = [["Шукаю", "#2B3FD6"], ["Пропоную", "#1E9C72"], ["Подія", "#FF5C8A"], ["Загубив / знайшов", "#E08A00"], ["Віддам", "#7A4BD6"], ["Інше", "#5A6290"]];
+  var COL = {}; KAT.forEach(function (k) { COL[k[0]] = k[1]; });
+  var EM = { "Шукаю": "🔎", "Пропоную": "🙌", "Подія": "🎉", "Загубив / знайшов": "🗝️", "Віддам": "🎁", "Інше": "📌" };
+  var all = [], cur = "", q = "", firstR = true;
+  document.getElementById("add").innerHTML = S.ic("plus") + "<span>Додати оголошення</span>";
+  var f = document.getElementById("f");
+  function cats() {
+    f.innerHTML = "";
+    [["", "Усі", "#1B2559"]].concat(KAT).forEach(function (k) {
+      var b = el("button", "cat"); b.type = "button"; b.setAttribute("aria-pressed", String(k[0] === cur)); b.style.setProperty("--pc", k[2] || k[1]);
+      var n = all.filter(function (x) { return !k[0] || x.kat === k[0]; }).length;
+      b.appendChild(el("span", "", String(n))); b.appendChild(el("b", "", (k[0] ? (EM[k[0]] || "") + " " : "✦ ") + (k[0] ? k[0] : "Усі")));
+      b.addEventListener("click", function () { cur = k[0]; f.querySelectorAll(".cat").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); render(); });
+      f.appendChild(b);
+    });
+  }
+  document.getElementById("q").addEventListener("input", function () { q = this.value.trim().toLowerCase(); render(); });
+  function card(x) {
+    var a = el("article", "ad"); a.dataset.key = x.id;
+    a.style.setProperty("--pin", COL[x.kat] || "#5A6290");
+    a.style.setProperty("--r", ((x.id.charCodeAt(1) % 5) - 2) * .8 + "deg");
+    if (firstR) a.setAttribute("data-ruh", "swing");
+    a.setAttribute("data-tilt", "");
+    a.appendChild(el("span", "tag", (EM[x.kat] || "📌") + " " + (x.kat || "Інше")));
+    a.appendChild(el("p", "", x.tekst));
+    var mt = el("div", "mt"); mt.appendChild(el("span", "", (x.vid || "Мешканець громади") + " · " + S.tomu(x.koly)));
+    if (x.do) mt.appendChild(el("span", "", "до " + S.koly(x.do)));
+    a.appendChild(mt);
+    if (x.kontakt) {
+      a.appendChild(el("div", "tabs-h", "✂ відірвіть контакт"));
+      var tb = el("div", "tabs");
+      for (var i = 0; i < 6; i++) {
+        var b = el("button", "", x.kontakt); b.type = "button"; b.title = "Скопіювати контакт";
+        b.addEventListener("click", function (e) {
+          var me = e.currentTarget; me.classList.add("torn");
+          if (navigator.clipboard) navigator.clipboard.writeText(x.kontakt).catch(function () {});
+          if (window.PASHALKY && PASHALKY.toastText) PASHALKY.toastText("Контакт скопійовано: " + x.kontakt, "✂ Відірвано!");
+        });
+        tb.appendChild(b);
+      }
+      a.appendChild(tb);
+    }
+    S.adminTools(a, x, "ogoloshennia", function (kind) {
+      if (kind === "edit") { var na = card(x); na.classList.add("in"); a.replaceWith(na); return; }
+      all = all.filter(function (q) { return q.id !== x.id; }); render();
+    });
+    return a;
+  }
+  function render() {
+    var p = document.getElementById("pins");
+    cats();
+    var list = all.filter(function (x) { return (!cur || x.kat === cur) && (!q || (x.tekst + " " + (x.vid || "") + " " + (x.kat || "")).toLowerCase().indexOf(q) >= 0); });
+    if (!list.length) { p.style.columns = "auto"; p.innerHTML = ""; var e = el("div", "empty"); e.appendChild(el("b", "", all.length ? "Нічого не знайшлося" : "Дошка чекає на перше оголошення 📌")); e.appendChild(el("p", "", all.length ? "Спробуйте іншу категорію чи слово." : "Додайте своє, щоб громада дізналася.")); p.appendChild(e); firstR = false; return; }
+    p.style.columns = "";
+    RUH.flip(p, function () {
+      var keep = {}; Array.prototype.forEach.call(p.children, function (c) { if (c.dataset.key) keep[c.dataset.key] = c; });
+      p.innerHTML = "";
+      list.forEach(function (x) { p.appendChild(keep[x.id] || card(x)); });
+    });
+    firstR = false;
+  }
+  function load() { S.get("dopysy", "&typ=ogoloshennia").then(function (j) { if (j && j.ok) { all = j.dopysy || []; render(); } else if (!S.apiOk) { all = []; render(); } }); }
+  load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
+  document.getElementById("add").addEventListener("click", function () {
+    S.modal("Нове оголошення", function (c, close) {
+      var fm = el("form"); fm.noValidate = true;
+      var fs = el("fieldset", "chips"); fs.appendChild(el("legend", "", "Що це за оголошення?"));
+      KAT.forEach(function (k, i) { var l = el("label"), r = el("input"); r.type = "radio"; r.name = "kat"; r.value = k[0]; if (!i) r.checked = true; l.appendChild(r); l.appendChild(el("span", "", k[0])); fs.appendChild(l); });
+      fm.appendChild(fs);
+      var t = S.field(fm, "Текст оголошення", "tekst", "textarea", { max: 1000, ph: "Коротко й зрозуміло: що, де, коли" });
+      var u = window.AKAUNT && window.AKAUNT.ya && window.AKAUNT.ya();
+      var vid = S.field(fm, "Ваше ім'я", "imia", "text", { max: 60 }); if (u) vid.value = u.imia;
+      var kt = S.field(fm, "Як з вами зв'язатися", "kontakt", "text", { max: 120, ph: "Телефон, Telegram чи Instagram", hint: "Цей контакт побачать усі відвідувачі сайту" });
+      var dni = S.field(fm, "Скільки висітиме", "dni", "select", { options: [["7", "Тиждень"], ["14", "Два тижні"], ["30", "Місяць"]] }); dni.value = "14";
+      var ch = el("label", "chk"), cb = el("input"); cb.type = "checkbox"; ch.appendChild(cb); ch.appendChild(el("span", "", "Я погоджуюся, що текст і контакт будуть видні всім на сайті")); fm.appendChild(ch);
+      var hp = S.honey(fm);
+      var b = el("button", "btn", "Надіслати на перевірку"); b.type = "submit"; fm.appendChild(b);
+      var st = el("p", "status"); fm.appendChild(st);
+      fm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (t.value.trim().length < 10) { st.textContent = "Опишіть трохи детальніше"; t.focus(); return; }
+        if (!kt.value.trim()) { st.textContent = "Вкажіть, як з вами зв'язатися"; kt.focus(); return; }
+        if (!cb.checked) { st.textContent = "Поставте позначку згоди"; return; }
+        b.disabled = true; st.textContent = "Надсилаємо…";
+        S.post({ a: "dopys", typ: "ogoloshennia", tekst: t.value.trim(), imia: vid.value.trim(), kontakt: kt.value.trim(), kat: fm.kat.value, dni: +dni.value, _honey: hp.value }).then(function (j) {
+          b.disabled = false;
+          if (!j || !j.ok) { st.textContent = (j && j.message) || "Не вдалося надіслати"; return; }
+          fm.innerHTML = ""; fm.appendChild(el("p", "sent", "Готово! 📌 Оголошення з'явиться на дошці після перевірки адміном."));
+          RUH.confetti(); setTimeout(close, 2600);
+        });
+      });
+      c.appendChild(fm);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

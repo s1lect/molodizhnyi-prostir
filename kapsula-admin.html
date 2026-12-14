@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Капсула часу: перевірка листів</title>
+<title>Адмінка простору: капсула й досягнення</title>
 <meta name="theme-color" content="#0D1446">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +34,16 @@
   .login p { opacity: .8; margin: 0 0 1.4rem; }
   .login input { width: 100%; font: inherit; padding: .9rem 1.1rem; border-radius: 14px; border: 2px solid transparent; background: #fff; color: var(--ink); outline: none; }
   .login input:focus { border-color: var(--lime); }
+  .g-admin { display: flex; justify-content: center; min-height: 44px; margin-bottom: .4rem; }
+  .login .or { display: flex; align-items: center; gap: .8rem; margin: .8rem 0 1rem; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+  .login .or::before, .login .or::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, .25); }
+  .xi .ed { display: grid; gap: .5rem; margin-top: .6rem; }
+  .xi .ed textarea, .xi .ed input { width: 100%; font: inherit; font-size: .95rem; padding: .6rem .8rem; border-radius: 12px; border: 2px solid transparent; background: #fff; color: var(--ink); }
+  .xi .ed textarea:focus, .xi .ed input:focus { outline: none; border-color: var(--lime); }
+  .xi .ed .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .xi .ed .acts2 { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .xi.gone { animation: gone .5s var(--ease) forwards; }
+  @keyframes gone { to { opacity: 0; transform: translateX(60px) scale(.9); } }
   .login .err { color: #FFB3A2; min-height: 1.5em; margin: .7rem 0 0; font-size: .92rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; border: 0; border-radius: 999px; padding: .6rem 1rem; font-size: .95rem; font-weight: 600; transition: transform .2s var(--ease), filter .2s; }
   .btn:active { transform: scale(.96); }
@@ -88,10 +98,103 @@
   .toast { visibility: hidden; }
   .toast.on { transform: translate(-50%, 0); visibility: visible; }
   .toast button { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: .4rem .9rem; font-weight: 600; }
+  .switch { display: inline-flex; gap: .3rem; padding: .3rem; margin: 0 0 1.6rem; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); }
+  .switch button { border: 0; border-radius: 999px; padding: .55rem 1.2rem; background: none; color: #fff; font-weight: 600; }
+  .switch button[aria-selected="true"] { background: var(--lime); color: var(--ink); }
+  .dos-intro { max-width: 70ch; opacity: .8; margin: 0 0 1.2rem; font-size: .95rem; }
+  .dos-intro a { color: var(--lime); }
+  .dcat { font-family: var(--display); font-size: 1rem; margin: 2rem 0 .8rem; }
+  .switch { flex-wrap: wrap; }
+  .switch .nb { display: inline-grid; place-items: center; min-width: 1.3rem; height: 1.3rem; margin-left: .35rem; padding: 0 .3rem; border-radius: 999px; background: var(--coral); color: var(--ink); font-style: normal; font-size: .72rem; font-weight: 800; }
+  .xform { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; margin: 0 0 1.6rem; padding: 1.4rem; border-radius: 22px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); }
+  .xform h3 { grid-column: 1 / -1; font-size: 1.1rem; }
+  .xform label { display: grid; gap: .35rem; font-size: .85rem; font-weight: 600; }
+  .xform .w2 { grid-column: 1 / -1; }
+  .xform input, .xform textarea { font: inherit; font-weight: 400; padding: .65rem .85rem; border-radius: 12px; border: 2px solid transparent; background: #fff; color: var(--ink); outline: none; }
+  .xform input:focus, .xform textarea:focus { border-color: var(--lime); }
+  .xform .chk { display: flex; align-items: center; gap: .5rem; }
+  .xform .chk input { width: 1.2rem; height: 1.2rem; accent-color: var(--lime); }
+  .xform fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .xform legend { font-size: .85rem; font-weight: 600; margin-bottom: .35rem; padding: 0; }
+  .clr button { width: 2rem; height: 2rem; border-radius: 50%; border: 3px solid transparent; background: var(--c); }
+  .clr button[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--lime); }
+  .xacts { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .xlist { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+  .xi { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: 1rem 1.1rem; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); }
+  .xi.off { opacity: .55; }
+  .xi .ic { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: var(--c, var(--lime)); font-size: 1.5rem; }
+  .xi b { display: block; font-weight: 600; }
+  .xi small { display: block; opacity: .72; font-size: .85rem; }
+  .xi p { margin: .35rem 0 0; font-size: .95rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .xi .acts { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }
+  .xi .acts button { border: 1px solid rgba(255, 255, 255, .25); background: none; color: #fff; border-radius: 999px; padding: .35rem .8rem; font-size: .85rem; font-weight: 600; }
+  .xi .acts button.ok { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+  .xi .acts button.no { color: #FFB3A2; border-color: rgba(255, 136, 112, .5); }
+  .xi .cnt { display: inline-flex; align-items: center; gap: .3rem; margin-top: .3rem; padding: .1rem .55rem; border-radius: 999px; background: rgba(218, 247, 103, .16); color: var(--lime); font-size: .8rem; font-weight: 700; }
+  .xi .tag { display: inline-block; margin-right: .35rem; padding: .05rem .5rem; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: .75rem; font-weight: 700; }
+  .ruch { border: 1px dashed rgba(255, 255, 255, .35); background: none; color: #fff; border-radius: 999px; padding: .3rem .7rem; font-size: .78rem; font-weight: 600; }
+  .ruch[aria-pressed="true"] { border-style: solid; border-color: var(--sun); background: rgba(255, 201, 60, .16); color: var(--sun); }
+  .drow.auto .dctl.lock > :not(.ruch):not(.st) { opacity: .35; pointer-events: none; }
+  @media (max-width: 640px) { .xform { grid-template-columns: 1fr; } .xi { grid-template-columns: auto 1fr; } .xi .acts { grid-column: 1 / -1; justify-content: flex-start; } .switch { display: flex; border-radius: 22px; } .switch button { flex: 1 1 30%; padding: .5rem .6rem; font-size: .9rem; border-radius: 16px; } .ak-bar .tabs { width: 100%; } }
+  .dmed.img { width: 3.2rem; height: 3.2rem; padding: 3px; border-radius: 28%; }
+  .dmed.img::before { display: none; }
+  .dmed.img img { position: relative; width: 100%; height: 100%; border-radius: 25%; object-fit: cover; display: block; }
+  .med-ed { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .med-ed textarea { width: 100%; font: inherit; font-size: .95rem; line-height: 1.55; padding: .8rem; border-radius: 12px; border: 2px solid transparent; background: #fff; color: var(--ink); resize: vertical; }
+  .med-tb { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .4rem; }
+  .med-tb button { border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); color: #fff; border-radius: 8px; padding: .3rem .55rem; font: inherit; font-size: .8rem; cursor: pointer; }
+  .med-pv { max-height: 30rem; overflow: auto; padding: 1rem 1.2rem; border-radius: 14px; background: #FFFCF3; color: var(--ink); font-size: .95rem; line-height: 1.6; }
+  .med-pv h2 { font-size: 1.2rem; margin: 1rem 0 .5rem; } .med-pv blockquote { margin: 1rem 0; padding: .6rem 1rem; border-left: 5px solid var(--sun); background: #fff; }
+  .med-pv img { max-width: 100%; border-radius: 12px; } .med-pv figure { margin: 1rem 0; }
+  @media (max-width: 760px) { .med-ed { grid-template-columns: 1fr; } }
+  .drows { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .drow { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: .85rem 1rem; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); }
+  .drow.got { border-color: rgba(218, 247, 103, .5); background: rgba(218, 247, 103, .08); }
+  .dmed { width: 2.8rem; height: 2.8rem; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(from 210deg, var(--a), var(--b), var(--a)); position: relative; }
+  .dmed::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #141C5C; }
+  .dmed svg { position: relative; width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--a); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .drow b { display: block; font-weight: 600; }
+  .drow small { display: block; opacity: .7; font-size: .85rem; }
+  .drow em { font-style: normal; font-size: .75rem; font-weight: 700; color: var(--a); }
+  .dctl { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
+  .dctl input { width: 5.5rem; font: inherit; text-align: center; padding: .45rem .4rem; border-radius: 12px; border: 2px solid transparent; background: #fff; color: var(--ink); }
+  .dctl input:focus { outline: none; border-color: var(--lime); }
+  .dctl .st { min-width: 5.5rem; font-size: .8rem; opacity: .75; text-align: right; }
+  .step { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .08); color: #fff; font-size: 1.1rem; line-height: 1; }
+  .tog { border: 2px solid rgba(255, 255, 255, .35); background: none; color: #fff; border-radius: 999px; padding: .45rem 1rem; font-weight: 600; }
+  .tog[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+  @media (max-width: 640px) { .drow { grid-template-columns: auto 1fr; } .dctl { grid-column: 1 / -1; justify-content: flex-start; } }
+  .ak-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+  .ak-bar .tabs { margin: 0; }
+  .ak-bar input { flex: 1; font: inherit; padding: .65rem 1rem; border-radius: 999px; border: 2px solid transparent; background: #fff; color: var(--ink); }
+  .ak-bar input:focus { outline: none; border-color: var(--lime); }
+  .aks { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .ak { padding: 1rem 1.1rem; border-radius: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); }
+  .ak.on { border-color: rgba(46, 224, 122, .6); }
+  .ak.bl { opacity: .55; }
+  .ak-top { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; }
+  .ak-av { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; color: #0D1446; position: relative; }
+  .ak-av .dot { position: absolute; right: 0; bottom: 0; width: .8rem; height: .8rem; border-radius: 50%; background: #2EE07A; box-shadow: 0 0 0 3px #0D1446; }
+  .ak-top b { display: block; }
+  .ak-top small { display: block; opacity: .7; font-size: .82rem; }
+  .ak-top select { font: inherit; font-size: .9rem; padding: .5rem .8rem; border-radius: 12px; border: 0; background: #fff; color: var(--ink); max-width: 15rem; }
+  .ak-more { margin-top: .7rem; }
+  .ak-more summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--lime); }
+  .ak-more .drows { margin-top: .8rem; }
+  .ak-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed rgba(255, 255, 255, .15); font-size: .88rem; }
+  .ak-tools input { font: inherit; padding: .45rem .8rem; border-radius: 10px; border: 0; width: 11rem; }
+  @media (max-width: 640px) { .ak-top { grid-template-columns: auto 1fr; } .ak-top select { grid-column: 1 / -1; max-width: none; } }
   .foot { margin: 3rem 0 2rem; font-size: .85rem; opacity: .6; }
   .foot a { color: inherit; }
   @media (max-width: 560px) { .stats { gap: .5rem; } .stat { padding: .9rem; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out .35s cubic-bezier(.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: vt-in .55s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes vt-out { to { opacity: 0; transform: scale(.98); filter: blur(6px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 </style>
 </head>
 <body>
@@ -99,7 +202,7 @@
   <header>
     <a class="brand" href="index.html#kapsula">
       <svg viewBox="-14 -14 128 128" aria-hidden="true"><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg>
-      <span><b>Капсула часу</b><small>перевірка листів</small></span>
+      <span><b>Повір у себе</b><small>адмінка простору</small></span>
     </a>
     <button class="ghost" id="logout" type="button" hidden>Вийти</button>
   </header>
@@ -109,11 +212,104 @@
   <form class="login" id="login" hidden>
     <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#DAF767" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
     <h1>Вхід для адміна</h1>
-    <p>Тут видно всі листи до капсули: схвалюйте ті, що мають з'явитися на сайті.</p>
-    <input type="password" id="pass" placeholder="Пароль адміна" autocomplete="current-password" required>
+    <p>Керування простором: капсула, подяки, оголошення, афіша, статті й учасники.</p>
+    <div id="g-admin" class="g-admin"></div>
+    <div class="or" id="g-or" hidden>або паролем</div>
+    <input type="password" id="pass" placeholder="Пароль адміна" autocomplete="current-password">
     <button class="btn btn-ok" type="submit" id="go">Увійти</button>
     <p class="err" id="err" role="alert"></p>
   </form>
+
+  <div class="switch" id="switch" role="tablist" hidden>
+    <button type="button" role="tab" data-v="lysty" aria-selected="true">Листи капсули</button>
+    <button type="button" role="tab" data-v="dos" aria-selected="false">Досягнення</button>
+    <button type="button" role="tab" data-v="ak" aria-selected="false">Учасники</button>
+    <button type="button" role="tab" data-v="pod" aria-selected="false">Афіша</button>
+    <button type="button" role="tab" data-v="dop" aria-selected="false">Дописи<i class="nb" id="dop-n" hidden></i></button>
+    <button type="button" role="tab" data-v="bzh" aria-selected="false">Бажання</button>
+    <button type="button" role="tab" data-v="med" aria-selected="false">Медіакуток</button>
+  </div>
+
+  <section id="med-app" hidden>
+    <p class="dos-intro">Статті для <a href="media.html">Медіакутка</a>. Пишіть простим текстом; кнопки над полем додають підзаголовок, жирний текст, список, цитату, посилання чи фото (посилання на картинку з https://). Праворуч одразу видно, як стаття виглядатиме.</p>
+    <div class="ak-bar"><button class="btn btn-ok" type="button" id="med-new">+ Нова стаття</button><button class="ghost" type="button" id="med-ref">Оновити</button></div>
+    <form class="xform med-f" id="med-form" hidden>
+      <h3 id="med-ft">Нова стаття</h3>
+      <label class="w2">Заголовок<input name="nazva" required maxlength="160" placeholder="Як ми провели перший кіновечір"></label>
+      <label class="w2">Анонс (1–2 речення)<textarea name="anons" rows="2" maxlength="400" placeholder="Коротко, про що стаття"></textarea></label>
+      <label>Рубрика<input name="rubryka" maxlength="40" list="med-rub" placeholder="Репортаж"><datalist id="med-rub"><option>Репортаж</option><option>Інтерв'ю</option><option>Анонс</option><option>Історія</option><option>Поради</option></datalist></label>
+      <label>Автор<input name="avtor" maxlength="60" placeholder="Софія, 10 клас"></label>
+      <label class="w2">Обкладинка: посилання на фото (необов'язково)<input name="obkl" type="url" placeholder="https://…"></label>
+      <label>Значок обкладинки (якщо без фото)<input name="znak" maxlength="8" placeholder="🎬"></label>
+      <fieldset class="clr"><legend>Колір обкладинки</legend></fieldset>
+      <div class="w2 med-ed">
+        <div>
+          <div class="med-tb" id="med-tb"><button type="button" data-m="h">Підзаголовок</button><button type="button" data-m="b"><b>Ж</b></button><button type="button" data-m="i"><i>К</i></button><button type="button" data-m="l">• Список</button><button type="button" data-m="q">❝ Цитата</button><button type="button" data-m="a">🔗 Посилання</button><button type="button" data-m="p">🖼 Фото</button></div>
+          <textarea name="tekst" rows="16" placeholder="Текст статті. Порожній рядок починає новий абзац."></textarea>
+        </div>
+        <div class="med-pv" id="med-pv"></div>
+      </div>
+      <label class="chk w2"><input type="checkbox" name="publ" checked> Опублікувати на сайті</label>
+      <div class="w2 xacts"><button class="btn btn-ok" type="submit">Зберегти статтю</button><button class="ghost" type="button" id="med-cancel">Скасувати</button></div>
+    </form>
+    <ul class="xlist" id="med-list"></ul>
+  </section>
+
+  <section id="pod-app" hidden>
+    <p class="dos-intro">Події для <a href="afisha.html">афіші</a>. Найближча опублікована подія показується на головній з таймером і кнопкою «Я прийду». Тут видно, скільки людей записалося.</p>
+    <div class="ak-bar"><button class="btn btn-ok" type="button" id="pod-new">+ Нова подія</button><button class="ghost" type="button" id="pod-ref">Оновити</button></div>
+    <form class="xform" id="pod-form" hidden>
+      <h3 id="pod-ft">Нова подія</h3>
+      <label class="w2">Назва<input name="nazva" required maxlength="120" placeholder="Кіновечір: «Тіні забутих предків»"></label>
+      <label>Початок<input name="pochatok" type="datetime-local" required></label>
+      <label>Кінець (необов'язково)<input name="kinets" type="datetime-local"></label>
+      <label>Місце<input name="mistse" maxlength="120" placeholder="Молодіжний простір, Степанівський ліцей"></label>
+      <label>Скільки місць (0 = без обмежень)<input name="mists" type="number" min="0" value="0"></label>
+      <label class="w2">Опис<textarea name="opys" rows="3" maxlength="2000" placeholder="Що буде, що взяти з собою"></textarea></label>
+      <label>Значок (емодзі)<input name="znak" maxlength="8" placeholder="🎬"></label>
+      <fieldset class="clr"><legend>Колір квитка</legend></fieldset>
+      <label class="chk w2"><input type="checkbox" name="publ" checked> Показувати на сайті</label>
+      <div class="w2 xacts"><button class="btn btn-ok" type="submit">Зберегти подію</button><button class="ghost" type="button" id="pod-cancel">Скасувати</button></div>
+    </form>
+    <ul class="xlist" id="pod-list"></ul>
+  </section>
+
+  <section id="dop-app" hidden>
+    <p class="dos-intro">Подяки для <a href="stina.html">стіни подяк</a> і оголошення для <a href="doshka.html">дошки Степанівки</a>. На сайті з'являються тільки схвалені. Кожен допис можна змінити (виправити помилку, прибрати зайве) або видалити назавжди. Коли ви увійшли сюди, ті самі кнопки з'являються й прямо на сторінках стіни та дошки.</p>
+    <div class="ak-bar"><div class="tabs" id="dop-tabs"><button type="button" data-t="очікує" aria-pressed="true">На перевірці</button><button type="button" data-t="схвалено" aria-pressed="false">Схвалені</button><button type="button" data-t="відхилено" aria-pressed="false">Відхилені</button></div><button class="ghost" type="button" id="dop-ref">Оновити</button></div>
+    <ul class="xlist" id="dop-list"></ul>
+  </section>
+
+  <section id="bzh-app" hidden>
+    <p class="dos-intro">Що потрібно простору. Список показується на сторінці <a href="bazhannia.html">«Список бажань»</a>, а внизу видно, хто запропонував допомогу.</p>
+    <div class="ak-bar"><button class="btn btn-ok" type="button" id="bzh-new">+ Нове бажання</button><button class="ghost" type="button" id="bzh-ref">Оновити</button></div>
+    <form class="xform" id="bzh-form" hidden>
+      <h3 id="bzh-ft">Нове бажання</h3>
+      <label class="w2">Назва<input name="nazva" required maxlength="100" placeholder="Пуфики-мішки"></label>
+      <label class="w2">Опис<textarea name="opys" rows="2" maxlength="400" placeholder="Навіщо це простору"></textarea></label>
+      <label>Скільки потрібно<input name="treba" type="number" min="1" value="1"></label>
+      <label>Скільки вже є<input name="ye" type="number" min="0" value="0"></label>
+      <label>Значок (емодзі)<input name="znak" maxlength="8" placeholder="🛋️"></label>
+      <label>Порядок (менше = вище)<input name="poriadok" type="number" value="0"></label>
+      <label class="chk w2"><input type="checkbox" name="publ" checked> Показувати на сайті</label>
+      <div class="w2 xacts"><button class="btn btn-ok" type="submit">Зберегти</button><button class="ghost" type="button" id="bzh-cancel">Скасувати</button></div>
+    </form>
+    <ul class="xlist" id="bzh-list"></ul>
+    <h3 class="dcat">Хто хоче допомогти</h3>
+    <ul class="xlist" id="dopom-list"></ul>
+  </section>
+
+  <section id="ak-app" hidden>
+    <p class="dos-intro">Усі, хто створив акаунт на сайті. Прив'яжіть акаунт до людини з команди, і коли вона на сайті, її картка в розділі «Команда» світитиметься зеленим з позначкою «онлайн». Тут же можна відмітити особисті досягнення (наприклад, скільки подій людина відвідала), скинути пароль або заблокувати акаунт.</p>
+    <div class="ak-bar"><input type="search" id="ak-q" placeholder="Пошук за ім'ям або логіном" aria-label="Пошук учасника"><button class="ghost" type="button" id="ak-ref">Оновити</button></div>
+    <ul class="aks" id="ak-list"></ul>
+  </section>
+
+  <section id="dos-app" hidden>
+    <p class="dos-intro">Тут ви відмічаєте досягнення простору. Число зберігається само, а досягнення відкривається на сторінці <a href="dosyagnennia.html">«Досягнення»</a>, щойно прогрес дійде до цілі.</p>
+    <p class="dos-intro">Автоматичні досягнення (години роботи, відвідувачі, листи в капсулі) рахуються самі. Якщо щось почалося раніше, ніж з'явився сайт, натисніть «Вручну» і поставте правильне число: тоді сайт покаже ваше значення.</p>
+    <div id="dos-list"></div>
+  </section>
 
   <main id="app" hidden>
     <div class="stats">
@@ -136,7 +332,10 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="undo">Скасувати</button></div>
 
-<script src="dani.js?v=20261214e"></script>
+<script src="tekst.js?v=20261215t10"></script>
+<script src="dani.js?v=20261215t10"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
 <script>
 (function () {
   var K = (window.DANI || {}).kapsula || {};
@@ -166,6 +365,7 @@
   // Посилання з листа-сповіщення: #parol=...&lyst=ID&dia=ok|no
   var h = new URLSearchParams(location.hash.slice(1));
   var focusId = h.get("lyst"), focusDia = h.get("dia");
+  var VKL = { media: "med", dopysy: "dop", afisha: "pod", bazhannia: "bzh", dosyagnennia: "dos", uchasnyky: "ak" }[h.get("vkladka")] || "";
   if (h.get("parol")) { pass = h.get("parol"); savePass(pass); }
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 
@@ -187,7 +387,7 @@
   }
 
   function showLogin(msg) {
-    $("login").hidden = false; $("app").hidden = true; $("logout").hidden = true;
+    $("login").hidden = false; $("app").hidden = true; $("logout").hidden = true; $("switch").hidden = true; $("dos-app").hidden = true; $("ak-app").hidden = true; $("pod-app").hidden = true; $("dop-app").hidden = true; $("bzh-app").hidden = true; $("med-app").hidden = true;
     $("err").textContent = msg || "";
     $("pass").focus();
   }
@@ -198,7 +398,9 @@
       }
       letters = j.lysty || [];
       $("upd").textContent = "Оновлено о " + new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
-      $("login").hidden = true; $("app").hidden = false; $("logout").hidden = demo;
+      $("login").hidden = true; $("logout").hidden = demo;
+      $("switch").hidden = demo;
+      showView(view);
       render(quiet);
       handleFocus();
       return true;
@@ -336,8 +538,29 @@
       else if (target) toast(target === "схвалено" ? "Цей лист уже в капсулі ✨" : "Цей лист уже відхилено");
     }
   }
+  // Вхід адміна через Google (лише povirusebe.space@gmail.com і vladhov2003@gmail.com)
+  (function () {
+    var GID = String((window.DANI || {}).google_client_id || "").trim();
+    if (!GID || demo) return;
+    var sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+    sc.onload = function () {
+      google.accounts.id.initialize({ client_id: GID, ux_mode: "popup", callback: function (r) {
+        $("err").textContent = "Перевіряю…";
+        fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ a: "adminGoogle", idToken: r.credential }) })
+          .then(function (x) { return x.json(); }).then(function (j) {
+            if (!j || !j.ok) { $("err").textContent = (j && j.message) || "Не вдалося увійти"; return; }
+            pass = j.sesiia; $("err").textContent = "";
+            load(false).then(function (ok) { if (ok) savePass(pass); });
+          }).catch(function () { $("err").textContent = "Немає зв'язку з сервером"; });
+      } });
+      google.accounts.id.renderButton($("g-admin"), { theme: "filled_black", size: "large", shape: "pill", text: "signin_with", locale: "uk", width: 300 });
+      $("g-or").hidden = false;
+    };
+    document.head.appendChild(sc);
+  })();
   $("login").addEventListener("submit", function (e) {
     e.preventDefault();
+    if (!$("pass").value) { $("err").textContent = "Введіть пароль або увійдіть через Google"; return; }
     pass = $("pass").value;
     $("go").disabled = true; $("err").textContent = "";
     load(false).then(function (ok) {
@@ -348,6 +571,440 @@
   $("logout").addEventListener("click", function () {
     savePass(""); pass = ""; $("pass").value = ""; showLogin("");
   });
+  /* ----- Досягнення простору ----- */
+  var view = VKL || "lysty", dosLoaded = false;
+  function showView(v) {
+    view = v;
+    $("switch").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.v === v)); });
+    $("app").hidden = v !== "lysty";
+    $("dos-app").hidden = v !== "dos";
+    $("ak-app").hidden = v !== "ak";
+    $("pod-app").hidden = v !== "pod";
+    $("dop-app").hidden = v !== "dop";
+    $("bzh-app").hidden = v !== "bzh";
+    $("med-app").hidden = v !== "med";
+    if (v === "dos" && !dosLoaded) loadDos();
+    if (v === "ak") loadAk();
+    if (v === "pod") loadPod();
+    if (v === "dop") loadDop();
+    if (v === "bzh") loadBzh();
+    if (v === "med") loadMed();
+  }
+  $("switch").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) showView(b.dataset.v); });
+  var AD = window.DOSYAGNENNIA || { spysok: [], ryvni: {}, kategorii: {} }, ZN = window.ZNAKY || {};
+  var TC = { bronza: ["#E9A46A", "#8A4E24"], sriblo: ["#E6EBF5", "#8F9BB3"], zoloto: ["#FFD84D", "#C9900E"], platyna: ["#9FF3E6", "#4A9FD9"], legenda: ["#DAF767", "#FF8870"] };
+  function pl(n, a, b, c) { var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); }
+  function loadDos() {
+    $("dos-list").textContent = "Завантажую…";
+    fetch(API + "?a=dos&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+      dosLoaded = true; renderDos((j && j.progres) || {});
+    }).catch(function () { $("dos-list").textContent = "Не вдалося завантажити. Перевірте інтернет і натисніть «Досягнення» ще раз."; });
+  }
+  function renderDos(progres) {
+    var box = $("dos-list"); box.innerHTML = "";
+    Object.keys(AD.kategorii).forEach(function (k) {
+      var part = AD.spysok.filter(function (a) { return a.kat === k && a.dzherelo !== "pashalka"; });
+      if (!part.length) return;
+      box.appendChild(el("h3", "dcat", AD.kategorii[k]));
+      var ul = el("ul", "drows");
+      part.forEach(function (a) { ul.appendChild(dosRow(a, progres[a.id] || { znach: 0 }, null, (a.dzherelo || "admin") !== "admin")); });
+      box.appendChild(ul);
+    });
+  }
+  var DZH = { kapsula: "рахується з капсули", zbulosia: "рахується з капсули", vidviduvachi: "рахується з відвідувачів", komanda: "рахується з команди", pashalky: "рахується з пасхалок", sait: "рахується сайтом", vidkryttia: "рахується від дня відкриття", dni: "рахується від дня відкриття" };
+  function dosRow(a, p, saver, auto) {
+    var li = el("li", "drow" + (auto ? " auto" : "")), c = TC[a.ryven] || TC.bronza, tsil = a.tsil || 1;
+    var ruchne = !!p.ruchne;
+    li.style.setProperty("--a", c[0]); li.style.setProperty("--b", c[1]);
+    var m = el("div", "dmed" + (a.ikonka ? " img" : "")); if (a.ikonka) m.innerHTML = '<img src="' + a.ikonka + '" alt="" loading="lazy">'; else m.innerHTML = '<svg viewBox="0 0 24 24">' + (ZN[a.znak] || "") + "</svg>"; li.appendChild(m);
+    var t = el("div"); t.appendChild(el("b", "", a.nazva)); t.appendChild(el("small", "", a.opys));
+    t.appendChild(el("em", "", ((AD.ryvni[a.ryven] || {}).nazva || "") + " · +" + ((AD.ryvni[a.ryven] || {}).baly || 0) + " балів" + (a.sekret ? " · секретне" : "") + (auto ? " · " + (DZH[a.dzherelo] || "автоматичне") : "")));
+    li.appendChild(t);
+    var ctl = el("div", "dctl"), st = el("span", "st");
+    var val = +p.znach || 0, timer;
+    function mark() { li.classList.toggle("got", val >= tsil); }
+    function save() {
+      clearTimeout(timer); st.textContent = "…";
+      timer = setTimeout(function () {
+        (saver ? saver(val) : call({ a: "progres", id: a.id, znach: val, vidkryto: val >= tsil, ruchne: auto ? ruchne : false })).then(function (j) {
+          if (!j || !j.ok) throw new Error((j && j.message) || "");
+          st.textContent = auto && !ruchne ? "Знову автоматично ✓" : val >= tsil ? "Відкрито ✨" : "Збережено ✓";
+        }).catch(function (e) { st.textContent = "Помилка"; toast("Не вдалося зберегти" + (e && e.message ? ": " + e.message : "")); });
+      }, 600);
+    }
+    if (a.tsil) {
+      var minus = el("button", "step", "−"), plus = el("button", "step", "+"), inp = el("input");
+      minus.type = plus.type = "button"; minus.setAttribute("aria-label", "Менше"); plus.setAttribute("aria-label", "Більше");
+      inp.type = "number"; inp.min = "0"; inp.value = val; inp.setAttribute("aria-label", a.nazva);
+      var set = function (v) { val = Math.max(0, Math.round(+v || 0)); inp.value = val; mark(); save(); };
+      minus.addEventListener("click", function () { set(val - 1); });
+      plus.addEventListener("click", function () { set(val + 1); });
+      inp.addEventListener("change", function () { set(inp.value); });
+      var u = a.odynytsi || ["", "", ""];
+      ctl.appendChild(minus); ctl.appendChild(inp); ctl.appendChild(plus);
+      ctl.appendChild(el("span", "st", "з " + tsil + (u[2] ? " " + pl(tsil, u[0], u[1], u[2]) : "")));
+    } else {
+      var tg = el("button", "tog"); tg.type = "button";
+      var paint = function () { tg.setAttribute("aria-pressed", String(val >= 1)); tg.textContent = val >= 1 ? "✓ Відкрито" : "Ще ні"; };
+      tg.addEventListener("click", function () { val = val >= 1 ? 0 : 1; paint(); mark(); save(); });
+      paint(); ctl.appendChild(tg);
+    }
+    ctl.appendChild(st);
+    if (auto) {
+      var rb = el("button", "ruch"); rb.type = "button";
+      var paintR = function () { rb.setAttribute("aria-pressed", String(ruchne)); rb.textContent = ruchne ? "✋ Вручну" : "⚙ Авто"; rb.title = ruchne ? "Сайт показує ваше значення. Натисніть, щоб повернути автоматичний підрахунок" : "Натисніть, щоб задати значення вручну"; ctl.classList.toggle("lock", !ruchne); };
+      rb.addEventListener("click", function () { ruchne = !ruchne; paintR(); save(); });
+      ctl.insertBefore(rb, ctl.firstChild); paintR();
+    }
+    mark();
+    li.appendChild(ctl);
+    return li;
+  }
+
+  /* ----- Учасники (акаунти) ----- */
+  var akList = [], akQ = "";
+  var DD = window.DANI || {};
+  var TEAM = [].concat(DD.koordynator && DD.koordynator.imia ? [[DD.koordynator.imia, DD.koordynator.rol || "Координатор"]] : [],
+    (DD.komanda || []).filter(function (x) { return x && x.imia; }).map(function (x) { return [x.imia, x.rol || "Команда простору"]; }),
+    (DD.uchasnyky || []).filter(function (x) { return x && x.imia; }).map(function (x) { return [x.imia, "Команда простору"]; }));
+  var GR = [["#DAF767", "#2B3FD6"], ["#FF8870", "#FFC93C"], ["#8FE0C6", "#2B3FD6"], ["#FFC93C", "#FF5C8A"], ["#8496FF", "#DAF767"], ["#FF5C8A", "#8496FF"]];
+  function akAv(u) {
+    var s = el("span", "ak-av"), h = 0;
+    for (var i = 0; i < u.id.length; i++) h = (h * 31 + u.id.charCodeAt(i)) >>> 0;
+    var g = GR[h % GR.length]; s.style.background = "linear-gradient(135deg," + g[0] + "," + g[1] + ")";
+    s.textContent = (u.imia || u.login).trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+    if (u.onlain) s.appendChild(el("span", "dot"));
+    return s;
+  }
+  function koly(t) { return t ? new Date(t).toLocaleString("uk-UA", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Kyiv" }) : "ще не заходив(-ла)"; }
+  function loadAk() {
+    if (demo) { $("ak-list").innerHTML = ""; $("ak-list").appendChild(el("li", "empty", "Учасники з'являться, коли підключено сервер.")); return; }
+    $("ak-list").innerHTML = ""; $("ak-list").appendChild(el("li", "empty", "Завантажую…"));
+    call({ a: "akaunty" }).then(function (j) { akList = (j && j.spysok) || []; renderAk(); }).catch(function () { $("ak-list").innerHTML = ""; $("ak-list").appendChild(el("li", "empty", "Не вдалося завантажити учасників.")); });
+  }
+  $("ak-ref").addEventListener("click", loadAk);
+  $("ak-q").addEventListener("input", function () { akQ = this.value.trim().toLowerCase(); renderAk(); });
+  function renderAk() {
+    var ul = $("ak-list"); ul.innerHTML = "";
+    var list = akList.filter(function (u) { return !akQ || (u.imia + " " + u.login + " " + u.komanda).toLowerCase().indexOf(akQ) >= 0; })
+      .sort(function (p, q) { return (q.onlain - p.onlain) || (!!q.komanda - !!p.komanda) || q.stvoreno - p.stvoreno; });
+    if (!list.length) { var e = el("li", "empty"); e.appendChild(el("b", "", akList.length ? "Нікого не знайдено" : "Ще ніхто не зареєструвався")); e.appendChild(document.createTextNode(akList.length ? "" : "Акаунти з'являться тут, щойно учасники створять їх на сайті (кнопка «Увійти» вгорі).")); ul.appendChild(e); return; }
+    list.forEach(function (u) { ul.appendChild(akCard(u)); });
+  }
+  function akCard(u) {
+    var li = el("li", "ak" + (u.onlain ? " on" : "") + (u.blok ? " bl" : ""));
+    var top = el("div", "ak-top");
+    top.appendChild(akAv(u));
+    var t = el("div"); t.appendChild(el("b", "", u.imia + (u.blok ? " · заблоковано" : "")));
+    t.appendChild(el("small", "", "@" + u.login + " · зареєструвався(-лась) " + koly(u.stvoreno)));
+    t.appendChild(el("small", "", u.onlain ? "🟢 Зараз на сайті" : "Востаннє на сайті: " + koly(u.ostannii)));
+    top.appendChild(t);
+    var sel = el("select"); sel.setAttribute("aria-label", "Хто це з команди");
+    var o0 = el("option", "", "Не в команді"); o0.value = ""; sel.appendChild(o0);
+    TEAM.forEach(function (m) { var o = el("option", "", m[0] + " — " + m[1]); o.value = m[0]; if (u.komanda === m[0]) o.selected = true; sel.appendChild(o); });
+    if (u.komanda && !TEAM.some(function (m) { return m[0] === u.komanda; })) { var ox = el("option", "", u.komanda); ox.value = u.komanda; ox.selected = true; sel.appendChild(ox); }
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      call({ a: "zviazaty", acc: u.id, komanda: v }).then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.message) || "");
+        akList.forEach(function (x) { if (v && x.komanda === v && x.id !== u.id) x.komanda = ""; });
+        u.komanda = v; renderAk();
+        toast(v ? u.imia + " тепер у команді як " + v + " ✨" : u.imia + " більше не прив'язаний(-а) до команди");
+      }).catch(function (e) { toast("Не вдалося зберегти" + (e && e.message ? ": " + e.message : "")); sel.value = u.komanda; });
+    });
+    top.appendChild(sel);
+    li.appendChild(top);
+    var det = el("details", "ak-more");
+    var personal = (AD.osobysti || []).filter(function (a) { return (a.dzherelo || "admin") === "admin"; });
+    var got = personal.filter(function (a) { var p = u.progres[a.id]; return p && p.z >= (a.tsil || 1); }).length;
+    det.appendChild(el("summary", "", "Особисті досягнення (" + got + " з " + personal.length + ") і керування акаунтом"));
+    var rows = el("ul", "drows");
+    personal.forEach(function (a) {
+      var p = u.progres[a.id];
+      rows.appendChild(dosRow(a, { znach: p ? p.z : 0 }, function (val) {
+        return call({ a: "osobyste", acc: u.id, id: a.id, znach: val }).then(function (j) { if (j && j.ok) { if (val) u.progres[a.id] = { z: val, t: (p && p.t) || Date.now() }; else delete u.progres[a.id]; } return j; });
+      }));
+    });
+    det.appendChild(rows);
+    var tools = el("div", "ak-tools");
+    var np = el("input"); np.type = "text"; np.placeholder = "Новий пароль (від 6 символів)"; np.setAttribute("aria-label", "Новий пароль для " + u.imia);
+    var npb = el("button", "ghost", "Скинути пароль"); npb.type = "button";
+    npb.addEventListener("click", function () {
+      if (np.value.length < 6) { toast("Пароль має бути не коротшим за 6 символів"); np.focus(); return; }
+      call({ a: "novyiparol", acc: u.id, novyi: np.value }).then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.message) || "");
+        toast("Новий пароль для " + u.imia + " збережено. Передайте його особисто"); np.value = "";
+      }).catch(function (e) { toast("Не вдалося" + (e && e.message ? ": " + e.message : "")); });
+    });
+    var bl = el("button", "ghost", u.blok ? "Розблокувати" : "Заблокувати"); bl.type = "button";
+    bl.addEventListener("click", function () {
+      call({ a: "blok", acc: u.id, blok: !u.blok }).then(function (j) { if (!j || !j.ok) throw 0; u.blok = !u.blok; renderAk(); toast(u.blok ? "Акаунт заблоковано" : "Акаунт розблоковано"); })
+        .catch(function () { toast("Не вдалося зберегти"); });
+    });
+    tools.appendChild(np); tools.appendChild(npb); tools.appendChild(bl);
+    det.appendChild(tools);
+    li.appendChild(det);
+    return li;
+  }
+
+
+  /* ----- Афіша ----- */
+  var KOL = [["sun", "#FFC93C"], ["mint", "#8FE0C6"], ["pink", "#FF5C8A"], ["lime", "#DAF767"], ["coral", "#FF8870"], ["cobalt", "#8496FF"]];
+  var KOLMAP = {}; KOL.forEach(function (k) { KOLMAP[k[0]] = k[1]; });
+  var podList = [], podEdit = null, podKolir = "sun";
+  var pf = $("pod-form"), clr = pf.querySelector(".clr");
+  KOL.forEach(function (k) { var b = el("button"); b.type = "button"; b.style.setProperty("--c", k[1]); b.dataset.k = k[0]; b.setAttribute("aria-label", "Колір " + k[0]); b.addEventListener("click", function () { podKolir = k[0]; paintKol(); }); clr.appendChild(b); });
+  function paintKol() { clr.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === podKolir)); }); }
+  function toLocal(t) { if (!t) return ""; var d = new Date(t); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }
+  function emptyLi(ul, b, t) { ul.innerHTML = ""; var e = el("li", "empty"); if (b) e.appendChild(el("b", "", b)); if (t) e.appendChild(document.createTextNode(t)); ul.appendChild(e); }
+  function openPod(p) {
+    podEdit = p || null; pf.hidden = false; pf.reset();
+    $("pod-ft").textContent = p ? "Редагувати подію" : "Нова подія";
+    if (p) { pf.nazva.value = p.nazva; pf.pochatok.value = toLocal(p.pochatok); pf.kinets.value = toLocal(p.kinets); pf.mistse.value = p.mistse; pf.mists.value = p.mists || 0; pf.opys.value = p.opys; pf.znak.value = p.znak; pf.publ.checked = p.publ !== false; }
+    podKolir = (p && p.kolir) || "sun"; paintKol();
+    pf.scrollIntoView({ behavior: "smooth", block: "start" }); pf.nazva.focus();
+  }
+  $("pod-new").addEventListener("click", function () { openPod(null); });
+  $("pod-cancel").addEventListener("click", function () { pf.hidden = true; });
+  $("pod-ref").addEventListener("click", loadPod);
+  pf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var b = pf.querySelector("[type=submit]"); b.disabled = true;
+    var p = { id: podEdit ? podEdit.id : "", nazva: pf.nazva.value.trim(), pochatok: new Date(pf.pochatok.value).getTime(), kinets: pf.kinets.value ? new Date(pf.kinets.value).getTime() : 0,
+      mistse: pf.mistse.value.trim(), mists: +pf.mists.value || 0, opys: pf.opys.value.trim(), znak: pf.znak.value.trim(), kolir: podKolir, publ: pf.publ.checked };
+    call({ a: "podiia", podiia: p }).then(function (j) {
+      b.disabled = false;
+      if (!j || !j.ok) throw new Error((j && j.message) || "");
+      pf.hidden = true; toast(podEdit ? "Подію оновлено ✓" : "Подію додано в афішу 🎟️"); loadPod();
+    }).catch(function (er) { b.disabled = false; toast("Не вдалося зберегти" + (er && er.message ? ": " + er.message : "")); });
+  });
+  function loadPod() {
+    if (demo) { emptyLi($("pod-list"), "", "Афіша запрацює, коли підключено сервер."); return; }
+    emptyLi($("pod-list"), "", "Завантажую…");
+    call({ a: "podiiAdmin" }).then(function (j) { podList = (j && j.podii) || []; renderPod(); }).catch(function () { emptyLi($("pod-list"), "", "Не вдалося завантажити події."); });
+  }
+  function renderPod() {
+    var ul = $("pod-list"); ul.innerHTML = "";
+    if (!podList.length) { emptyLi(ul, "Подій ще немає", "Натисніть «Нова подія», щоб додати першу в афішу."); return; }
+    podList.forEach(function (p) {
+      var past = (p.kinets || p.pochatok + 2 * 36e5) < Date.now();
+      var li = el("li", "xi" + (p.publ === false || past ? " off" : ""));
+      var ic = el("span", "ic", p.znak || "🎟️"); ic.style.setProperty("--c", KOLMAP[p.kolir] || "#FFC93C"); li.appendChild(ic);
+      var t = el("div");
+      var bt = el("b"); if (p.publ === false) bt.appendChild(el("span", "tag", "чернетка")); if (past) bt.appendChild(el("span", "tag", "минула")); bt.appendChild(document.createTextNode(p.nazva)); t.appendChild(bt);
+      t.appendChild(el("small", "", when(p.pochatok) + (p.mistse ? " · " + p.mistse : "")));
+      t.appendChild(el("span", "cnt", "🙋 " + p.pryidut + (p.mists ? " з " + p.mists : "") + " " + pl(p.pryidut, "записався", "записалися", "записалися")));
+      li.appendChild(t);
+      var ac = el("div", "acts");
+      var ed = el("button", "", "Змінити"); ed.type = "button"; ed.addEventListener("click", function () { openPod(p); });
+      var dl = el("button", "no", "Видалити"); dl.type = "button";
+      dl.addEventListener("click", function () {
+        if (dl.dataset.sure !== "1") { dl.dataset.sure = "1"; dl.textContent = "Точно видалити?"; setTimeout(function () { dl.dataset.sure = ""; dl.textContent = "Видалити"; }, 4000); return; }
+        call({ a: "podiiaVydalyty", id: p.id }).then(function (j) { if (!j || !j.ok) throw 0; toast("Подію видалено"); loadPod(); }).catch(function () { toast("Не вдалося видалити"); });
+      });
+      ac.appendChild(ed); ac.appendChild(dl); li.appendChild(ac);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ----- Дописи: подяки й оголошення ----- */
+  var dopList = [], dopTab = "очікує";
+  function loadDop() {
+    if (demo) { emptyLi($("dop-list"), "", "Дописи з'являться, коли підключено сервер."); return; }
+    emptyLi($("dop-list"), "", "Завантажую…");
+    call({ a: "dopysyAdmin" }).then(function (j) { dopList = (j && j.dopysy) || []; renderDop(); }).catch(function () { emptyLi($("dop-list"), "", "Не вдалося завантажити дописи."); });
+  }
+  function dopBadge() { var n = dopList.filter(function (d) { return d.status === "очікує"; }).length; $("dop-n").hidden = !n; $("dop-n").textContent = n; }
+  $("dop-ref").addEventListener("click", loadDop);
+  $("dop-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; dopTab = b.dataset.t; $("dop-tabs").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); renderDop(); });
+  function renderDop() {
+    dopBadge();
+    var ul = $("dop-list"); ul.innerHTML = "";
+    var list = dopList.filter(function (d) { return d.status === dopTab; });
+    if (!list.length) { emptyLi(ul, dopTab === "очікує" ? "Усе перевірено ✨" : "Тут порожньо", dopTab === "очікує" ? "Нові подяки й оголошення з'являться тут." : ""); return; }
+    list.forEach(function (d) {
+      var li = el("li", "xi");
+      var ic = el("span", "ic", d.typ === "podyaka" ? "💛" : "📌"); ic.style.setProperty("--c", d.typ === "podyaka" ? "#FFC93C" : "#8FE0C6"); li.appendChild(ic);
+      var t = el("div");
+      var bt = el("b"); bt.appendChild(el("span", "tag", d.typ === "podyaka" ? "Подяка" : "Оголошення")); if (d.kat) bt.appendChild(el("span", "tag", (d.typ === "podyaka" ? "Кому: " : "") + d.kat)); bt.appendChild(document.createTextNode(d.vid || "без підпису")); t.appendChild(bt);
+      t.appendChild(el("small", "", when(d.koly) + (d.kontakt ? " · контакт: " + d.kontakt : "") + (d.do ? " · діє до " + new Date(d.do).toLocaleDateString("uk-UA") : "")));
+      t.appendChild(el("p", "", d.tekst));
+      li.appendChild(t);
+      var ac = el("div", "acts");
+      function setS(s, msg) {
+        var old = d.status; d.status = s; renderDop();
+        call({ a: "dopysStatus", id: d.id, status: s }).then(function (j) { if (!j || !j.ok) throw 0; toast(msg, function () { call({ a: "dopysStatus", id: d.id, status: old }).then(function () { d.status = old; renderDop(); }); }); })
+          .catch(function () { d.status = old; renderDop(); toast("Не вдалося зберегти"); });
+      }
+      if (d.status !== "схвалено") { var ok = el("button", "ok", "Показати на сайті"); ok.type = "button"; ok.addEventListener("click", function () { setS("схвалено", d.typ === "podyaka" ? "Подяка на стіні 💛" : "Оголошення на дошці 📌"); }); ac.appendChild(ok); }
+      if (d.status !== "відхилено") { var no = el("button", "no", "Відхилити"); no.type = "button"; no.addEventListener("click", function () { setS("відхилено", "Допис відхилено"); }); ac.appendChild(no); }
+      if (d.status !== "очікує") { var bk = el("button", "", "На перевірку"); bk.type = "button"; bk.addEventListener("click", function () { setS("очікує", "Повернуто на перевірку"); }); ac.appendChild(bk); }
+      var edb = el("button", "", "✏️ Змінити"); edb.type = "button";
+      edb.addEventListener("click", function () {
+        if (t.querySelector(".ed")) return;
+        var f = el("form", "ed");
+        var ta = el("textarea"); ta.rows = 4; ta.value = d.tekst; ta.maxLength = d.typ === "podyaka" ? 600 : 1000; f.appendChild(ta);
+        var r2 = el("div", "row2");
+        var iv = el("input"); iv.placeholder = "Підпис"; iv.value = d.vid; iv.maxLength = 60; r2.appendChild(iv);
+        var ik = el("input"); ik.placeholder = d.typ === "podyaka" ? "Кому" : "Категорія"; ik.value = d.kat; ik.maxLength = 30; r2.appendChild(ik);
+        f.appendChild(r2);
+        var ic = null; if (d.typ !== "podyaka") { ic = el("input"); ic.placeholder = "Контакт"; ic.value = d.kontakt; ic.maxLength = 120; f.appendChild(ic); }
+        var a2 = el("div", "acts2"), sv = el("button", "ok", "Зберегти"), cn = el("button", "", "Скасувати"); sv.type = "submit"; cn.type = "button";
+        cn.addEventListener("click", function () { f.remove(); }); a2.appendChild(sv); a2.appendChild(cn); f.appendChild(a2);
+        f.addEventListener("submit", function (ev) {
+          ev.preventDefault(); sv.disabled = true;
+          var upd = { a: "dopysRedahuvaty", id: d.id, tekst: ta.value.trim(), vid: iv.value.trim(), kat: ik.value.trim(), kontakt: ic ? ic.value.trim() : d.kontakt };
+          call(upd).then(function (j) { if (!j || !j.ok) throw new Error((j && j.message) || ""); d.tekst = upd.tekst; d.vid = upd.vid; d.kat = upd.kat; d.kontakt = upd.kontakt; renderDop(); toast("Допис оновлено ✓"); })
+            .catch(function (er) { sv.disabled = false; toast("Не вдалося зберегти" + (er && er.message ? ": " + er.message : "")); });
+        });
+        t.appendChild(f); ta.focus();
+      });
+      var dlb = el("button", "no", "🗑 Видалити"); dlb.type = "button";
+      dlb.addEventListener("click", function () {
+        if (dlb.dataset.sure !== "1") { dlb.dataset.sure = "1"; dlb.textContent = "Точно видалити?"; setTimeout(function () { dlb.dataset.sure = ""; dlb.textContent = "🗑 Видалити"; }, 4000); return; }
+        li.classList.add("gone");
+        call({ a: "dopysVydalyty", id: d.id }).then(function (j) { if (!j || !j.ok) throw 0; dopList = dopList.filter(function (x) { return x.id !== d.id; }); setTimeout(renderDop, 450); toast("Допис видалено назавжди"); })
+          .catch(function () { li.classList.remove("gone"); toast("Не вдалося видалити"); });
+      });
+      ac.appendChild(edb); ac.appendChild(dlb);
+      li.appendChild(ac);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ----- Список бажань ----- */
+  var bzhList = [], bzhEdit = null, bf = $("bzh-form");
+  function openBzh(b) {
+    bzhEdit = b || null; bf.hidden = false; bf.reset();
+    $("bzh-ft").textContent = b ? "Редагувати бажання" : "Нове бажання";
+    if (b) { bf.nazva.value = b.nazva; bf.opys.value = b.opys; bf.treba.value = b.treba; bf.ye.value = b.ye; bf.znak.value = b.znak; bf.poriadok.value = b.poriadok; bf.publ.checked = b.publ !== false; }
+    bf.scrollIntoView({ behavior: "smooth", block: "start" }); bf.nazva.focus();
+  }
+  $("bzh-new").addEventListener("click", function () { openBzh(null); });
+  $("bzh-cancel").addEventListener("click", function () { bf.hidden = true; });
+  $("bzh-ref").addEventListener("click", loadBzh);
+  function saveBzh(b) { return call({ a: "bazhannia", bazhannia: b }).then(function (j) { if (!j || !j.ok) throw new Error((j && j.message) || ""); return j; }); }
+  bf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = bf.querySelector("[type=submit]"); btn.disabled = true;
+    saveBzh({ id: bzhEdit ? bzhEdit.id : "", nazva: bf.nazva.value.trim(), opys: bf.opys.value.trim(), treba: +bf.treba.value || 1, ye: +bf.ye.value || 0, znak: bf.znak.value.trim(), poriadok: +bf.poriadok.value || 0, publ: bf.publ.checked })
+      .then(function () { btn.disabled = false; bf.hidden = true; toast(bzhEdit ? "Збережено ✓" : "Бажання додано 🎁"); loadBzh(); })
+      .catch(function (er) { btn.disabled = false; toast("Не вдалося зберегти" + (er && er.message ? ": " + er.message : "")); });
+  });
+  function loadBzh() {
+    if (demo) { emptyLi($("bzh-list"), "", "Список запрацює, коли підключено сервер."); return; }
+    emptyLi($("bzh-list"), "", "Завантажую…");
+    call({ a: "bazhanniaAdmin" }).then(function (j) { bzhList = (j && j.bazhannia) || []; renderBzh(); renderDopom((j && j.dopomoha) || []); }).catch(function () { emptyLi($("bzh-list"), "", "Не вдалося завантажити."); });
+  }
+  function renderBzh() {
+    var ul = $("bzh-list"); ul.innerHTML = "";
+    if (!bzhList.length) { emptyLi(ul, "Список порожній", "Додайте те, що потрібно простору: пуфики, проєктор, настільні ігри…"); return; }
+    bzhList.forEach(function (b) {
+      var li = el("li", "xi" + (b.publ === false ? " off" : ""));
+      var ic = el("span", "ic", b.znak || "🎁"); ic.style.setProperty("--c", b.ye >= b.treba ? "#DAF767" : "#FFC93C"); li.appendChild(ic);
+      var t = el("div");
+      var bt = el("b"); if (b.publ === false) bt.appendChild(el("span", "tag", "приховано")); bt.appendChild(document.createTextNode(b.nazva)); t.appendChild(bt);
+      if (b.opys) t.appendChild(el("small", "", b.opys));
+      var cnt = el("div", "dctl"); cnt.style.marginTop = ".5rem";
+      var mi = el("button", "step", "−"), inp = el("input"), pv = el("button", "step", "+"), st = el("span", "st", "є з " + b.treba);
+      mi.type = pv.type = "button"; inp.type = "number"; inp.min = "0"; inp.value = b.ye; inp.setAttribute("aria-label", "Скільки вже є: " + b.nazva);
+      var tm;
+      var setV = function (v) { b.ye = Math.max(0, Math.round(+v || 0)); inp.value = b.ye; st.textContent = "…"; clearTimeout(tm); tm = setTimeout(function () { saveBzh(b).then(function () { st.textContent = b.ye >= b.treba ? "є все! ✨" : "є з " + b.treba; ic.style.setProperty("--c", b.ye >= b.treba ? "#DAF767" : "#FFC93C"); }).catch(function () { st.textContent = "Помилка"; }); }, 600); };
+      mi.addEventListener("click", function () { setV(b.ye - 1); }); pv.addEventListener("click", function () { setV(b.ye + 1); }); inp.addEventListener("change", function () { setV(inp.value); });
+      cnt.appendChild(mi); cnt.appendChild(inp); cnt.appendChild(pv); cnt.appendChild(st);
+      t.appendChild(cnt);
+      li.appendChild(t);
+      var ac = el("div", "acts");
+      var ed = el("button", "", "Змінити"); ed.type = "button"; ed.addEventListener("click", function () { openBzh(b); });
+      var dl = el("button", "no", "Видалити"); dl.type = "button";
+      dl.addEventListener("click", function () {
+        if (dl.dataset.sure !== "1") { dl.dataset.sure = "1"; dl.textContent = "Точно видалити?"; setTimeout(function () { dl.dataset.sure = ""; dl.textContent = "Видалити"; }, 4000); return; }
+        call({ a: "bazhanniaVydalyty", id: b.id }).then(function (j) { if (!j || !j.ok) throw 0; toast("Видалено"); loadBzh(); }).catch(function () { toast("Не вдалося видалити"); });
+      });
+      ac.appendChild(ed); ac.appendChild(dl); li.appendChild(ac);
+      ul.appendChild(li);
+    });
+  }
+  function renderDopom(list) {
+    var ul = $("dopom-list"); ul.innerHTML = "";
+    if (!list.length) { emptyLi(ul, "", "Поки ніхто не відгукнувся. Коли хтось натисне «Я можу допомогти», ви побачите це тут і отримаєте лист."); return; }
+    list.forEach(function (d) {
+      var li = el("li", "xi"); var ic = el("span", "ic", "🤝"); ic.style.setProperty("--c", "#8FE0C6"); li.appendChild(ic);
+      var t = el("div"); t.appendChild(el("b", "", d.imia + " → " + d.shcho)); t.appendChild(el("small", "", when(d.koly) + " · " + d.kontakt)); if (d.povidomlennia) t.appendChild(el("p", "", d.povidomlennia));
+      li.appendChild(t); ul.appendChild(li);
+    });
+  }
+  // Лічильник непрочитаних дописів на вкладці
+  function pingDop() { if (demo || !pass) return; call({ a: "dopysyAdmin" }).then(function (j) { if (j && j.ok) { dopList = j.dopysy || []; dopBadge(); } }).catch(function () {}); }
+  setTimeout(pingDop, 1500);
+
+
+  /* ----- Медіакуток ----- */
+  var medList = [], medEdit = null, medKolir = "cobalt", mf = $("med-form"), mclr = mf.querySelector(".clr");
+  KOL.forEach(function (k) { var b = el("button"); b.type = "button"; b.style.setProperty("--c", k[1]); b.dataset.k = k[0]; b.setAttribute("aria-label", "Колір " + k[0]); b.addEventListener("click", function () { medKolir = k[0]; paintMK(); }); mclr.appendChild(b); });
+  function paintMK() { mclr.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === medKolir)); }); }
+  function pv() { $("med-pv").innerHTML = (window.TEKST ? TEKST.render(mf.tekst.value) : "") || '<p style="opacity:.5">Тут буде попередній перегляд</p>'; }
+  mf.tekst.addEventListener("input", pv);
+  $("med-tb").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var ta = mf.tekst, s0 = ta.selectionStart, s1 = ta.selectionEnd, sel = ta.value.slice(s0, s1), ins;
+    var m = b.dataset.m;
+    if (m === "b") ins = "**" + (sel || "жирний текст") + "**";
+    else if (m === "i") ins = "*" + (sel || "курсив") + "*";
+    else if (m === "h") ins = "\n\n## " + (sel || "Підзаголовок") + "\n\n";
+    else if (m === "l") ins = "\n- " + (sel || "пункт") + "\n- \n";
+    else if (m === "q") ins = "\n\n> " + (sel || "Цитата") + "\n\n";
+    else if (m === "a") { var u = prompt("Посилання (https://…)"); if (!u) return; ins = "[" + (sel || "текст посилання") + "](" + u.trim() + ")"; }
+    else if (m === "p") { var u2 = prompt("Посилання на картинку (https://…)"); if (!u2) return; var cap = prompt("Підпис під фото (можна порожній)") || ""; ins = "\n\n![" + cap + "](" + u2.trim() + ")\n\n"; }
+    ta.setRangeText(ins, s0, s1, "end"); ta.focus(); pv();
+  });
+  function openMed(a) {
+    medEdit = a || null; mf.hidden = false; mf.reset();
+    $("med-ft").textContent = a ? "Редагувати статтю" : "Нова стаття";
+    if (a) { mf.nazva.value = a.nazva; mf.anons.value = a.anons; mf.rubryka.value = a.rubryka; mf.avtor.value = a.avtor; mf.obkl.value = a.obkl; mf.znak.value = a.znak; mf.tekst.value = a.tekst; mf.publ.checked = a.publ !== false; }
+    medKolir = (a && a.kolir) || "cobalt"; paintMK(); pv();
+    mf.scrollIntoView({ behavior: "smooth", block: "start" }); mf.nazva.focus();
+  }
+  $("med-new").addEventListener("click", function () { openMed(null); });
+  $("med-cancel").addEventListener("click", function () { mf.hidden = true; });
+  $("med-ref").addEventListener("click", loadMed);
+  mf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var b = mf.querySelector("[type=submit]"); b.disabled = true;
+    var st = { id: medEdit ? medEdit.id : "", nazva: mf.nazva.value.trim(), anons: mf.anons.value.trim(), rubryka: mf.rubryka.value.trim(), avtor: mf.avtor.value.trim(), obkl: mf.obkl.value.trim(),
+      znak: mf.znak.value.trim(), kolir: medKolir, tekst: mf.tekst.value, publ: mf.publ.checked, data: medEdit ? medEdit.data : 0 };
+    call({ a: "stattia", stattia: st }).then(function (j) {
+      b.disabled = false; if (!j || !j.ok) throw new Error((j && j.message) || "");
+      mf.hidden = true; toast(medEdit ? "Статтю оновлено ✓" : "Статтю опубліковано 📰"); loadMed();
+    }).catch(function (er) { b.disabled = false; toast("Не вдалося зберегти" + (er && er.message ? ": " + er.message : "")); });
+  });
+  function loadMed() {
+    if (demo) { emptyLi($("med-list"), "", "Медіакуток запрацює, коли підключено сервер."); return; }
+    emptyLi($("med-list"), "", "Завантажую…");
+    call({ a: "stattiAdmin" }).then(function (j) { medList = (j && j.statti) || []; renderMed(); }).catch(function () { emptyLi($("med-list"), "", "Не вдалося завантажити статті."); });
+  }
+  function renderMed() {
+    var ul = $("med-list"); ul.innerHTML = "";
+    if (!medList.length) { emptyLi(ul, "Статей ще немає", "Натисніть «Нова стаття», щоб написати першу."); return; }
+    medList.forEach(function (a) {
+      var li = el("li", "xi" + (a.publ === false ? " off" : ""));
+      var ic = el("span", "ic", a.znak || "📰"); ic.style.setProperty("--c", KOLMAP[a.kolir] || "#8496FF"); li.appendChild(ic);
+      var t = el("div"); var bt = el("b"); if (a.publ === false) bt.appendChild(el("span", "tag", "чернетка")); if (a.rubryka) bt.appendChild(el("span", "tag", a.rubryka)); bt.appendChild(document.createTextNode(a.nazva)); t.appendChild(bt);
+      t.appendChild(el("small", "", when(a.data) + (a.avtor ? " · " + a.avtor : "") + " · " + (window.TEKST ? TEKST.chas(a.tekst) : 1) + " хв читання"));
+      li.appendChild(t);
+      var ac = el("div", "acts");
+      var vw = el("a", "", "Відкрити"); vw.href = "media.html?s=" + a.id; vw.target = "_blank"; vw.style.cssText = "border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.35rem .8rem;font-size:.85rem;font-weight:600;color:#fff;text-decoration:none";
+      var ed = el("button", "", "Змінити"); ed.type = "button"; ed.addEventListener("click", function () { openMed(a); });
+      var dl = el("button", "no", "Видалити"); dl.type = "button";
+      dl.addEventListener("click", function () {
+        if (dl.dataset.sure !== "1") { dl.dataset.sure = "1"; dl.textContent = "Точно видалити?"; setTimeout(function () { dl.dataset.sure = ""; dl.textContent = "Видалити"; }, 4000); return; }
+        call({ a: "stattiaVydalyty", id: a.id }).then(function (j) { if (!j || !j.ok) throw 0; toast("Статтю видалено"); loadMed(); }).catch(function () { toast("Не вдалося видалити"); });
+      });
+      ac.appendChild(vw); ac.appendChild(ed); ac.appendChild(dl); li.appendChild(ac);
+      ul.appendChild(li);
+    });
+  }
+
   $("refresh").addEventListener("click", function () {
     var b = this; b.disabled = true; b.textContent = "Оновлюю…";
     load(true).then(function () { b.disabled = false; b.textContent = "Оновити"; });

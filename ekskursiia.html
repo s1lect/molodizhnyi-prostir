@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Віртуальна екскурсія (скоро) · Молодіжний простір «Повір у себе»</title>
+<meta name="description" content="Скоро: віртуальна екскурсія молодіжним простором «Повір у себе».">
+<meta property="og:title" content="Віртуальна екскурсія (скоро) · Молодіжний простір «Повір у себе»">
+<meta property="og:description" content="Скоро: віртуальна екскурсія молодіжним простором «Повір у себе».">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D1446">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storinka.css?v=20261215t10">
+<style>
+  body { --bg: #0D1446; }
+
+  body { background: var(--night); color: #fff; }
+  .shapka { background: rgba(13, 20, 70, .82); border-bottom-color: rgba(255, 255, 255, .1); }
+  .soon { position: relative; min-height: 72vh; display: grid; place-items: center; text-align: center; padding: 3rem 0; overflow: hidden; }
+  .room { position: relative; width: min(30rem, 86vw); aspect-ratio: 1; margin: 0 auto 2rem; perspective: 900px; }
+  .cube { position: absolute; inset: 18%; transform-style: preserve-3d; animation: spin 14s linear infinite; }
+  .cube div { position: absolute; inset: 0; border: 3px solid rgba(218, 247, 103, .9); border-radius: 18px; background: rgba(43, 63, 214, .18); box-shadow: inset 0 0 40px rgba(218, 247, 103, .2); display: grid; place-items: center; font-size: 2.6rem; }
+  .cube .f1 { transform: translateZ(7.5rem); } .cube .f2 { transform: rotateY(90deg) translateZ(7.5rem); } .cube .f3 { transform: rotateY(180deg) translateZ(7.5rem); }
+  .cube .f4 { transform: rotateY(-90deg) translateZ(7.5rem); } .cube .f5 { transform: rotateX(90deg) translateZ(7.5rem); border-color: rgba(255, 136, 112, .9); } .cube .f6 { transform: rotateX(-90deg) translateZ(7.5rem); }
+  @keyframes spin { from { transform: rotateX(-18deg) rotateY(0); } to { transform: rotateX(-18deg) rotateY(360deg); } }
+  .soon h1 { font-size: clamp(2.2rem, 6.4vw, 4.6rem); font-weight: 900; }
+  .soon h1 em { font-style: normal; color: var(--lime); }
+  .soon p { max-width: 50ch; margin: 1.1rem auto 1.8rem; opacity: .85; font-size: 1.1rem; }
+  .pill { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem 1rem; border-radius: 999px; background: rgba(218, 247, 103, .15); color: var(--lime); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.2rem; }
+  .pill i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--lime); animation: bl 1.4s infinite; }
+  @keyframes bl { 50% { opacity: .2; } }
+  .feat { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1rem; }
+  .feat span { padding: .5rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: .9rem; }
+  @media (max-width: 480px) { .cube div { font-size: 1.8rem; } .cube .f1 { transform: translateZ(5rem); } .cube .f2 { transform: rotateY(90deg) translateZ(5rem); } .cube .f3 { transform: rotateY(180deg) translateZ(5rem); } .cube .f4 { transform: rotateY(-90deg) translateZ(5rem); } .cube .f5 { transform: rotateX(90deg) translateZ(5rem); } .cube .f6 { transform: rotateX(-90deg) translateZ(5rem); } }
+
+</style>
+</head>
+<body>
+
+<header class="shapka">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
+    <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
+  </div>
+</header>
+<main>
+
+<section class="soon"><div class="wrap">
+  <div class="room" aria-hidden="true"><div class="cube"><div class="f1">🛋️</div><div class="f2">🎲</div><div class="f3">🎬</div><div class="f4">☕</div><div class="f5">✨</div><div class="f6">🎧</div></div></div>
+  <span class="pill"><i></i>Скоро на сайті</span>
+  <h1 data-split>Віртуальна <em>екскурсія</em></h1>
+  <p>Ми готуємо прогулянку простором онлайн: можна буде «зайти» в кожну кімнату, роздивитися все навколо й натиснути на цікаві місця, щоб дізнатися, що там відбувається.</p>
+  <div class="feat"><span>🔄 Огляд на 360°</span><span>📍 Точки з поясненнями</span><span>📱 Зручно з телефона</span></div>
+  <p style="margin-top:2rem"><a class="btn lime" href="afisha.html">А поки приходьте наживо →</a></p>
+</div></section>
+
+</main>
+<footer class="pidval">
+  <div class="wrap">
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Простір, де ідеї молоді стають справами</small></span>
+    <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
+  </div>
+</footer>
+<script src="dani.js?v=20261215t10"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
+<script src="pashalky.js?v=20261215t10"></script>
+<script src="akaunt.js?v=20261215t10"></script>
+<script src="menu.js?v=20261215t10"></script>
+<script src="ruh.js?v=20261215t10"></script>
+<script>
+(function () {
+
+})();
+</script>
+</body>
+</html>

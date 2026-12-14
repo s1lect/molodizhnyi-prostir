@@ -34,6 +34,9 @@ window.DANI = {
     foto: "img/komanda/koordynator.webp"
   },
 
+  // Коли відкрився простір (від цієї дати рахуються досягнення «Двері відчинено», «Як удома» тощо)
+  prostir_z: "2026-12-09T14:00",
+
   // Скільки всього людей у команді разом із координатором.
   // Поки когось бракує, на сайті стоять порожні місця «Місце в команді».
   mistsia: 14,
@@ -241,6 +244,15 @@ window.DANI = {
       posylannia: "anketa.html?f=propozytsiia",
       do: ""
     },
+  ],
+
+  // ---------- ВХІД ЧЕРЕЗ GOOGLE ----------
+  // Client ID з Google Cloud (проєкт «Povir u sebe sait»). Він публічний, це не пароль.
+  google_client_id: "1005480101298-kle5qqq9j5ptoh6lu6aa0blcnckmhdf9.apps.googleusercontent.com",
+
+  // ---------- ПАРТНЕРИ ----------
+  // Показуються на сторінці partnery.html. Кожен партнер: { nazva: "Назва", logo: "img/partnery/logo.png", posylannia: "https://..." }
+  partnery: [
   ],
 
   // ---------- КАПСУЛА ЧАСУ ----------
