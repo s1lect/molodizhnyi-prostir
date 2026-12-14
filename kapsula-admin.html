@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Капсула часу: перевірка листів</title>
+<meta name="theme-color" content="#0D1446">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --night: #0D1446; --ink: #1B2559; --cobalt: #2B3FD6; --lime: #DAF767; --coral: #FF8870; --sun: #FFC93C; --mint: #8FE0C6; --paper: #FFFCF3;
+    --display: "Unbounded", "Arial Black", sans-serif; --body: "Golos Text", "Segoe UI", Arial, sans-serif; --ease: cubic-bezier(.2, .8, .2, 1); }
+  * , *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: var(--body); font-size: 1.05rem; line-height: 1.5; color: #fff;
+    background: radial-gradient(50rem 30rem at 85% 0%, rgba(43, 63, 214, .6), transparent 70%), radial-gradient(40rem 26rem at 0% 100%, rgba(255, 136, 112, .14), transparent 70%), var(--night); background-attachment: fixed; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
+  button { font: inherit; cursor: pointer; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; }
+  .brand { display: flex; align-items: center; gap: .8rem; color: inherit; text-decoration: none; }
+  .brand svg { width: 2.4rem; height: 2.4rem; }
+  .brand b { display: block; font-family: var(--display); font-size: 1.05rem; }
+  .brand small { opacity: .7; font-size: .85rem; }
+  .ghost { background: rgba(255, 255, 255, .08); color: #fff; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; padding: .55rem 1.1rem; font-weight: 500; }
+  .ghost:hover { background: rgba(255, 255, 255, .16); }
+  .demo { margin: 0 0 1.5rem; padding: .9rem 1.2rem; border-radius: 16px; background: rgba(255, 201, 60, .14); border: 1px solid rgba(255, 201, 60, .4); font-size: .95rem; }
+  .demo b { color: var(--sun); }
+
+  .login { max-width: 26rem; margin: 10vh auto 0; padding: 2.2rem; border-radius: 26px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); text-align: center; }
+  .login h1 { font-size: 1.5rem; margin: 1rem 0 .6rem; }
+  .login p { opacity: .8; margin: 0 0 1.4rem; }
+  .login input { width: 100%; font: inherit; padding: .9rem 1.1rem; border-radius: 14px; border: 2px solid transparent; background: #fff; color: var(--ink); outline: none; }
+  .login input:focus { border-color: var(--lime); }
+  .login .err { color: #FFB3A2; min-height: 1.5em; margin: .7rem 0 0; font-size: .92rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; border: 0; border-radius: 999px; padding: .6rem 1rem; font-size: .95rem; font-weight: 600; transition: transform .2s var(--ease), filter .2s; }
+  .btn:active { transform: scale(.96); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn svg { width: 1.1rem; height: 1.1rem; }
+  .btn-ok { background: var(--lime); color: var(--ink); }
+  .btn-no { padding: .5rem .9rem; background: transparent; color: #FFB3A2; border: 2px solid rgba(255, 136, 112, .6); }
+  .btn-soft { background: rgba(27, 37, 89, .08); color: var(--ink); }
+  .login .btn { width: 100%; margin-top: 1rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1.6rem; }
+  .stat { padding: 1.1rem 1.2rem; border-radius: 20px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); }
+  .stat b { display: block; font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1; }
+  .stat span { font-size: .85rem; opacity: .75; }
+  .stat.wait b { color: var(--sun); } .stat.ok b { color: var(--lime); } .stat.no b { color: #FFB3A2; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; }
+  .tabs button { background: none; color: #fff; border: 2px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: .5rem 1rem; font-weight: 500; }
+  .tabs button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+  .tabs i { font-style: normal; opacity: .6; margin-left: .35rem; }
+
+  .list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.2rem; align-items: start; }
+  .card { position: relative; padding: 1.3rem 1.3rem 1.1rem; border-radius: 20px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .7);
+    animation: in .5s var(--ease) both; }
+  @keyframes in { from { opacity: 0; transform: translateY(1rem); } }
+  .card.out-ok { animation: outok .55s var(--ease) forwards; }
+  .card.out-no { animation: outno .45s ease forwards; }
+  @keyframes outok { to { opacity: 0; transform: translateY(-2.5rem) scale(.85); } }
+  @keyframes outno { to { opacity: 0; transform: translateX(2rem) rotate(4deg); } }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; font-size: .82rem; color: #5A6290; }
+  .chip { display: inline-block; padding: .15rem .65rem; border-radius: 999px; background: var(--c, var(--sun)); color: var(--ink); font-weight: 600; }
+  .private { padding: .15rem .55rem; border-radius: 999px; background: rgba(27, 37, 89, .08); }
+  .card p.txt { margin: .8rem 0 .7rem; font-family: "Caveat", "Segoe Print", cursive; font-size: 1.6rem; line-height: 1.25; color: #22307A; white-space: pre-line; word-break: break-word; }
+  .who { font-size: .9rem; color: #5A6290; margin: 0 0 1rem; }
+  .who b { color: var(--ink); font-weight: 600; }
+  .acts { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .card .btn-no { color: #C9563F; border-color: rgba(201, 86, 63, .45); }
+  .zb { margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed rgba(27, 37, 89, .2); display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .88rem; }
+  .zb span { margin-right: .3rem; font-weight: 600; }
+  .zb button { border: 1.5px solid rgba(27, 37, 89, .25); background: #fff; color: var(--ink); border-radius: 999px; padding: .25rem .7rem; font-size: .85rem; }
+  .zb button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .empty { grid-column: 1 / -1; padding: 3rem 1rem; text-align: center; opacity: .75; }
+  .empty b { display: block; font-family: var(--display); font-size: 1.2rem; margin-bottom: .4rem; color: var(--lime); }
+
+  .toast { position: fixed; left: 50%; bottom: 1.4rem; z-index: 10; transform: translate(-50%, 150%); display: flex; align-items: center; gap: 1rem; padding: .75rem .9rem .75rem 1.2rem;
+    border-radius: 999px; background: #fff; color: var(--ink); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); font-weight: 500; transition: transform .45s var(--ease); max-width: calc(100% - 2rem); }
+  .toast.on { transform: translate(-50%, 0); }
+  .toast button { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: .4rem .9rem; font-weight: 600; }
+  .foot { margin: 3rem 0 2rem; font-size: .85rem; opacity: .6; }
+  .foot a { color: inherit; }
+  @media (max-width: 560px) { .stats { gap: .5rem; } .stat { padding: .9rem; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html#kapsula">
+      <svg viewBox="-14 -14 128 128" aria-hidden="true"><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg>
+      <span><b>Капсула часу</b><small>перевірка листів</small></span>
+    </a>
+    <button class="ghost" id="logout" type="button" hidden>Вийти</button>
+  </header>
+
+  <p class="demo" id="demo" hidden><b>Демо.</b> Сервер капсули ще не підключено, тому тут тестові листи: можна спробувати схвалювати й відхиляти, але нікуди нічого не зберігається. Як підключити, написано у файлі <code>kapsula.gs</code>.</p>
+
+  <form class="login" id="login" hidden>
+    <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#DAF767" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <h1>Вхід для адміна</h1>
+    <p>Тут видно всі листи до капсули: схвалюйте ті, що мають з'явитися на сайті.</p>
+    <input type="password" id="pass" placeholder="Пароль адміна" autocomplete="current-password" required>
+    <button class="btn btn-ok" type="submit" id="go">Увійти</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <main id="app" hidden>
+    <div class="stats">
+      <div class="stat wait"><b id="n-wait">0</b><span>чекають на перевірку</span></div>
+      <div class="stat ok"><b id="n-ok">0</b><span>у капсулі</span></div>
+      <div class="stat no"><b id="n-no">0</b><span>відхилено</span></div>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Які листи показати">
+      <button type="button" data-s="очікує" aria-pressed="true">На перевірці<i id="t-wait"></i></button>
+      <button type="button" data-s="схвалено" aria-pressed="false">У капсулі<i id="t-ok"></i></button>
+      <button type="button" data-s="відхилено" aria-pressed="false">Відхилені<i id="t-no"></i></button>
+      <button type="button" data-s="" aria-pressed="false">Усі</button>
+    </div>
+    <ul class="list" id="list"></ul>
+    <p class="foot">Список оновлюється сам кожні 30 секунд. Тексти схвалених листів на сайті з'являться лише в день відкриття капсули, а до того їх видно тільки тут. <a href="index.html#kapsula">Подивитися капсулу на сайті</a></p>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="undo">Скасувати</button></div>
+
+<script src="dani.js?v=20261214c"></script>
+<script>
+(function () {
+  var K = (window.DANI || {}).kapsula || {};
+  var API = String(K.adresa || "").trim();
+  var apiOk = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API);
+  var demo = !apiOk;
+  var COLORS = { "Мрія": "#FFC93C", "План": "#8FE0C6", "Лист собі": "#FFB3C8", "Для простору": "#DAF767" };
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+  function when(t) { return new Date(t).toLocaleString("uk-UA", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Kyiv" }); }
+
+  var TEST = [
+    { typ: "Мрія", tekst: "Хочу, щоб у просторі з'явилася справжня студія подкастів і ми записали хоча б 10 випусків про цікавих людей нашого села.", vid: "Софія" },
+    { typ: "План", tekst: "Організувати благодійний ярмарок до Великодня: випічка, вироби своїми руками, а всі гроші на ЗСУ.", vid: "Андрій" },
+    { typ: "Лист собі", tekst: "Привіт, я через рік! Сподіваюся, ти таки склав НМТ і не закинув англійську. Я в тебе вірю.", vid: "" },
+    { typ: "Для простору", tekst: "Поставте нормальний чайник і пуфики, бо після уроків сидіти на стільцях сумно 😅", vid: "Макс" },
+    { typ: "Мрія", tekst: "Поїхати всією командою простору влітку в Карпати.", vid: "Ірина" },
+    { typ: "План", tekst: "Навчитися монтувати відео і зняти ролик про наш ліцей.", vid: "Дмитро", kontakt: "dmytro@example.com", publichno: false },
+    { typ: "Мрія", tekst: "аааааааааа ааа", vid: "" },
+    { typ: "Лист собі", tekst: "Хто це читає, той лох 🤡", vid: "Тест" }
+  ];
+  var letters = [];
+  var tab = "очікує";
+  var pass = "";
+  try { pass = sessionStorage.getItem("kapsula-parol") || ""; } catch (e) {}
+
+  function call(body) {
+    if (demo) return Promise.resolve(fakeCall(body));
+    body.parol = pass;
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+  function fakeCall(b) {
+    if (b.a === "admin") {
+      if (!letters.length) letters = TEST.map(function (t, i) { return { id: "test" + (i + 1), koly: Date.now() - (TEST.length - i) * 47 * 6e4, typ: t.typ, tekst: t.tekst, vid: t.vid, kontakt: t.kontakt || "", publichno: t.publichno !== false, status: "очікує", zbulosia: "" }; });
+      return { ok: true, lysty: letters };
+    }
+    var l = letters.filter(function (x) { return x.id === b.id; })[0];
+    if (l && b.a === "status") l.status = b.status;
+    if (l && b.a === "zbulosia") l.zbulosia = b.zbulosia;
+    return { ok: true };
+  }
+
+  function showLogin(msg) {
+    $("login").hidden = false; $("app").hidden = true; $("logout").hidden = true;
+    $("err").textContent = msg || "";
+    $("pass").focus();
+  }
+  function load(quiet) {
+    return call({ a: "admin" }).then(function (j) {
+      if (!j || !j.ok) {
+        try { sessionStorage.removeItem("kapsula-parol"); } catch (e) {}
+        pass = ""; showLogin(j && j.message); return false;
+      }
+      letters = j.lysty || [];
+      $("login").hidden = true; $("app").hidden = false; $("logout").hidden = demo;
+      render(quiet);
+      return true;
+    }).catch(function () { if (!quiet) showLogin("Немає зв'язку з сервером капсули. Перевірте інтернет."); return false; });
+  }
+
+  function count(s) { return letters.filter(function (l) { return l.status === s; }).length; }
+  function render(quiet) {
+    var w = count("очікує"), o = count("схвалено"), n = count("відхилено");
+    $("n-wait").textContent = w; $("n-ok").textContent = o; $("n-no").textContent = n;
+    $("t-wait").textContent = w; $("t-ok").textContent = o; $("t-no").textContent = n;
+    document.title = (w ? "(" + w + ") " : "") + "Капсула часу: перевірка листів";
+    var ul = $("list");
+    var list = letters.filter(function (l) { return !tab || l.status === tab; })
+      .sort(function (a, b) { return tab === "очікує" ? a.koly - b.koly : b.koly - a.koly; });
+    ul.innerHTML = "";
+    list.forEach(function (l) { ul.appendChild(card(l, quiet)); });
+    if (!list.length) {
+      var e = el("li", "empty");
+      e.appendChild(el("b", "", tab === "очікує" ? "Усе перевірено!" : "Тут поки порожньо"));
+      e.appendChild(document.createTextNode(tab === "очікує" ? "Нові листи з'являться тут, щойно їх напишуть на сайті." : "Листи з'являться тут після вашого рішення."));
+      ul.appendChild(e);
+    }
+  }
+  function svgIcon(d) {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", "currentColor"); p.setAttribute("stroke-width", "2.4"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
+    s.appendChild(p); return s;
+  }
+  function btn(cls, text, icon, fn) {
+    var b = el("button", "btn " + cls); b.type = "button";
+    if (icon) b.appendChild(svgIcon(icon));
+    b.appendChild(document.createTextNode(text));
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function card(l, quiet) {
+    var li = el("li", "card");
+    if (quiet) li.style.animation = "none";
+    var meta = el("div", "meta");
+    var chip = el("span", "chip", l.typ); chip.style.setProperty("--c", COLORS[l.typ] || "#FFC93C");
+    meta.appendChild(chip);
+    meta.appendChild(el("span", "", when(l.koly)));
+    if (!l.publichno) meta.appendChild(el("span", "private", "лише для автора"));
+    if (tab === "") meta.appendChild(el("span", "private", l.status));
+    li.appendChild(meta);
+    li.appendChild(el("p", "txt", l.tekst));
+    var who = el("p", "who");
+    who.appendChild(document.createTextNode("Підпис: "));
+    who.appendChild(el("b", "", l.vid || "без підпису"));
+    if (l.kontakt) { who.appendChild(document.createTextNode(" · " + l.kontakt)); }
+    li.appendChild(who);
+    var acts = el("div", "acts");
+    var OK = "M5 12.5l4.5 4.5L19 7.5", NO = "M6 6l12 12M18 6L6 18", BACK = "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2";
+    if (l.status !== "схвалено") acts.appendChild(btn("btn-ok", l.status === "відхилено" ? "Усе ж додати" : "Додати в капсулу", OK, function () { decide(l, "схвалено", li); }));
+    if (l.status !== "відхилено") acts.appendChild(btn("btn-no", "Відхилити", NO, function () { decide(l, "відхилено", li); }));
+    if (l.status !== "очікує") acts.appendChild(btn("btn-soft", "На перевірку", BACK, function () { decide(l, "очікує", li); }));
+    li.appendChild(acts);
+    if (l.status === "схвалено") {
+      var zb = el("div", "zb");
+      zb.appendChild(el("span", "", "Збулося?"));
+      [["", "ще не знаємо"], ["так", "так"], ["частково", "частково"], ["ні", "ні"]].forEach(function (o) {
+        var b = el("button", "", o[1]); b.type = "button";
+        b.setAttribute("aria-pressed", String((l.zbulosia || "") === o[0]));
+        b.addEventListener("click", function () {
+          var old = l.zbulosia; l.zbulosia = o[0];
+          zb.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          call({ a: "zbulosia", id: l.id, zbulosia: o[0] }).then(function (j) { if (!j || !j.ok) throw 0; })
+            .catch(function () { l.zbulosia = old; render(true); toast("Не вдалося зберегти. Спробуйте ще раз."); });
+        });
+        zb.appendChild(b);
+      });
+      li.appendChild(zb);
+    }
+    return li;
+  }
+
+  var tTimer;
+  function toast(text, undo) {
+    $("toast-t").textContent = text;
+    $("undo").hidden = !undo;
+    $("undo").onclick = function () { $("toast").classList.remove("on"); if (undo) undo(); };
+    $("toast").classList.add("on");
+    clearTimeout(tTimer); tTimer = setTimeout(function () { $("toast").classList.remove("on"); }, 5000);
+  }
+  function setStatus(l, s) {
+    var old = l.status; l.status = s;
+    return call({ a: "status", id: l.id, status: s }).then(function (j) { if (!j || !j.ok) throw new Error((j && j.message) || ""); })
+      .catch(function (e) { l.status = old; render(true); toast("Не вдалося зберегти" + (e && e.message ? ": " + e.message : ". Спробуйте ще раз.")); throw e; });
+  }
+  function decide(l, s, li) {
+    var old = l.status;
+    li.classList.add(s === "схвалено" ? "out-ok" : "out-no");
+    setTimeout(function () { render(true); }, 450);
+    setStatus(l, s).then(function () {
+      var msg = s === "схвалено" ? "Лист додано в капсулу ✨" : s === "відхилено" ? "Лист відхилено" : "Лист повернуто на перевірку";
+      toast(msg, function () { setStatus(l, old).then(function () { render(true); }, function () {}); render(true); });
+    }, function () {});
+  }
+
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    tab = b.dataset.s;
+    $("tabs").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    render(false);
+  });
+  $("login").addEventListener("submit", function (e) {
+    e.preventDefault();
+    pass = $("pass").value;
+    $("go").disabled = true; $("err").textContent = "";
+    load(false).then(function (ok) {
+      $("go").disabled = false;
+      if (ok) { try { sessionStorage.setItem("kapsula-parol", pass); } catch (x) {} }
+    });
+  });
+  $("logout").addEventListener("click", function () {
+    try { sessionStorage.removeItem("kapsula-parol"); } catch (e) {}
+    pass = ""; $("pass").value = ""; showLogin("");
+  });
+  setInterval(function () { if (!$("app").hidden && !document.hidden) load(true); }, 30000);
+
+  if (demo) { $("demo").hidden = false; load(false); }
+  else if (pass) load(false);
+  else showLogin("");
+})();
+</script>
+</body>
+</html>
