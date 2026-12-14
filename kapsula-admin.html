@@ -50,7 +50,11 @@
   .stat span { font-size: .85rem; opacity: .75; }
   .stat.wait b { color: var(--sun); } .stat.ok b { color: var(--lime); } .stat.no b { color: #FFB3A2; }
 
-  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1rem; margin-bottom: 1.4rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .upd { display: flex; align-items: center; gap: .7rem; }
+  .upd small { opacity: .6; font-size: .82rem; }
+  .ghost:disabled { opacity: .5; cursor: wait; }
   .tabs button { background: none; color: #fff; border: 2px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: .5rem 1rem; font-weight: 500; }
   .tabs button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
   .tabs i { font-style: normal; opacity: .6; margin-left: .35rem; }
@@ -80,7 +84,8 @@
 
   .toast { position: fixed; left: 50%; bottom: 1.4rem; z-index: 10; transform: translate(-50%, 150%); display: flex; align-items: center; gap: 1rem; padding: .75rem .9rem .75rem 1.2rem;
     border-radius: 999px; background: #fff; color: var(--ink); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); font-weight: 500; transition: transform .45s var(--ease); max-width: calc(100% - 2rem); }
-  .toast.on { transform: translate(-50%, 0); }
+  .toast { visibility: hidden; }
+  .toast.on { transform: translate(-50%, 0); visibility: visible; }
   .toast button { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: .4rem .9rem; font-weight: 600; }
   .foot { margin: 3rem 0 2rem; font-size: .85rem; opacity: .6; }
   .foot a { color: inherit; }
@@ -115,11 +120,14 @@
       <div class="stat ok"><b id="n-ok">0</b><span>у капсулі</span></div>
       <div class="stat no"><b id="n-no">0</b><span>відхилено</span></div>
     </div>
+    <div class="bar">
     <div class="tabs" id="tabs" role="group" aria-label="Які листи показати">
       <button type="button" data-s="очікує" aria-pressed="true">На перевірці<i id="t-wait"></i></button>
       <button type="button" data-s="схвалено" aria-pressed="false">У капсулі<i id="t-ok"></i></button>
       <button type="button" data-s="відхилено" aria-pressed="false">Відхилені<i id="t-no"></i></button>
       <button type="button" data-s="" aria-pressed="false">Усі</button>
+    </div>
+    <div class="upd"><small id="upd"></small><button class="ghost" type="button" id="refresh">Оновити</button></div>
     </div>
     <ul class="list" id="list"></ul>
     <p class="foot">Список оновлюється сам кожні 30 секунд. Тексти схвалених листів на сайті з'являться лише в день відкриття капсули, а до того їх видно тільки тут. <a href="index.html#kapsula">Подивитися капсулу на сайті</a></p>
@@ -127,7 +135,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="undo">Скасувати</button></div>
 
-<script src="dani.js?v=20261214d"></script>
+<script src="dani.js?v=20261214e"></script>
 <script>
 (function () {
   var K = (window.DANI || {}).kapsula || {};
@@ -183,6 +191,7 @@
         pass = ""; showLogin(j && j.message); return false;
       }
       letters = j.lysty || [];
+      $("upd").textContent = "Оновлено о " + new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
       $("login").hidden = true; $("app").hidden = false; $("logout").hidden = demo;
       render(quiet);
       return true;
@@ -303,6 +312,10 @@
   $("logout").addEventListener("click", function () {
     try { sessionStorage.removeItem("kapsula-parol"); } catch (e) {}
     pass = ""; $("pass").value = ""; showLogin("");
+  });
+  $("refresh").addEventListener("click", function () {
+    var b = this; b.disabled = true; b.textContent = "Оновлюю…";
+    load(true).then(function () { b.disabled = false; b.textContent = "Оновити"; });
   });
   setInterval(function () { if (!$("app").hidden && !document.hidden) load(true); }, 30000);
 

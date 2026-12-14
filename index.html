@@ -178,6 +178,17 @@
   .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
   .js .hero-foot > * { opacity: 0; transform: translateY(1.5rem); transition: opacity .8s ease 1s, transform .9s var(--ease) 1s; }
   .js .ready .hero-foot > * { opacity: 1; transform: none; }
+  .hero-kaps { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.8rem; padding: .6rem 1.1rem .6rem .8rem; border-radius: 999px; max-width: 100%;
+    background: #0D1446; color: #fff; text-decoration: none; font-weight: 500; font-size: .98rem; box-shadow: 0 14px 30px -14px rgba(13, 20, 70, .8), 0 0 0 1px rgba(218, 247, 103, .35) inset;
+    transition: transform .3s var(--ease), box-shadow .3s ease; }
+  .hero-kaps:hover { transform: translateY(-3px); box-shadow: 0 20px 36px -14px rgba(13, 20, 70, .9), 0 0 0 2px #DAF767 inset; }
+  .hero-kaps i { width: .7rem; height: .7rem; flex: none; border-radius: 50%; background: #DAF767; box-shadow: 0 0 0 0 rgba(218, 247, 103, .7); animation: k-ping 1.8s ease-out infinite; }
+  .hero-kaps b { color: #DAF767; transition: transform .3s var(--ease); }
+  .hero-kaps:hover b { transform: translateX(4px); }
+  .js .hero-kaps { opacity: 0; transform: translateY(1rem); transition: opacity .8s ease 1.3s, transform .9s var(--ease) 1.3s; }
+  .js .ready .hero-kaps { opacity: 1; transform: none; }
+  .js .ready .hero-kaps:hover { transform: translateY(-3px); transition-delay: 0s; }
+  html.calm .hero-kaps { opacity: 1 !important; transform: none !important; }
   .btn {
     position: relative; overflow: hidden; isolation: isolate;
     display: inline-block; padding: 1rem 1.7rem; border-radius: 999px; border: 0;
@@ -1016,6 +1027,12 @@
   .kaps-env.no { opacity: .5; }
   .kaps-env.no::after { background: radial-gradient(circle at 35% 30%, #ccc, #8A8FA8 70%); }
   @media (max-width: 480px) { .kaps-orb { width: 2.7rem; height: 2.7rem; } .kaps-orbs { gap: .7rem; } }
+  .kaps-orbs.many { gap: .6rem; }
+  .kaps-orbs.many .kaps-orb { width: 2.3rem; height: 2.3rem; }
+  .kaps-orbs.many .kaps-orb-in svg { width: .95rem; height: .95rem; }
+  .kaps-orbs.lots { gap: .45rem; }
+  .kaps-orbs.lots .kaps-orb { width: 1.6rem; height: 1.6rem; }
+  .kaps-orbs.lots .kaps-orb-in svg { display: none; }
   html.calm { --night: #5A4842; }
   html.calm body[data-theme="night"] { --fg: #FBF4EA; }
   html.calm .kaps-sky { display: none; }
@@ -1093,6 +1110,7 @@
         <button class="link-btn" id="replay" type="button">Показати трейлер ще раз</button>
       </div>
     </div>
+    <a class="hero-kaps" id="hero-kaps" href="#kapsula"><i aria-hidden="true"></i><span id="hero-kaps-t">Нове: капсула часу. Напишіть лист у майбутнє</span><b aria-hidden="true">→</b></a>
   </div>
 </header>
 
@@ -1503,7 +1521,7 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261214d"></script>
+<script src="dani.js?v=20261214e"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -2529,6 +2547,7 @@
       renderField();
       renderOpen(st === "vidkryto");
       renderMine();
+      heroText();
       tick();
       if (animate) gulp();
     }
@@ -2626,6 +2645,8 @@
         li.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(0)", opacity: 0 }], { duration: 500, easing: "ease-in" }).onfinish = function () { li.remove(); };
       });
       var ok = srv.lysty.length, w = srv.ochikuiut.length;
+      ul.classList.toggle("many", ok + w > 40 && ok + w <= 110);
+      ul.classList.toggle("lots", ok + w > 110);
       $("k-f-ok").textContent = ok + " " + pl(ok, "лист", "листи", "листів") + " у капсулі";
       $("k-f-wait").textContent = w + " на перевірці";
       $("k-f-wait").hidden = !w;
@@ -2742,7 +2763,15 @@
         srv.ochikuiut.push({ id: "w" + Date.now(), typ: TYPES[Math.floor(Math.random() * 4)], koly: Date.now() });
       }
     }
+    function heroText() {
+      var t = $("hero-kaps-t"); if (!t) return;
+      var n = total();
+      if (stage === "zbir") t.textContent = n ? "Капсула часу: уже " + n + " " + pl(n, "лист", "листи", "листів") + ". Напишіть і свій" : "Нове: капсула часу. Напишіть лист у майбутнє";
+      else if (stage === "zakryto") { var d = Math.max(1, Math.ceil((open - Date.now()) / 864e5)); t.textContent = "Капсулу часу запечатано: відкриємо через " + d + " " + pl(d, "день", "дні", "днів"); }
+      else t.textContent = "Капсулу часу відкрито! Читайте, що ми написали рік тому";
+    }
     function onData() {
+      heroText();
       var grew = setCount();
       drawNotes(stage === "vidkryto" ? Math.min(total(), 4) : total(), grew);
       if (grew) gulp();
