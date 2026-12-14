@@ -14,7 +14,10 @@
 */
 
 var PAROL = "";                                   // пароль адміна, наприклад "zirka-2027-kapsula"
-var TABLYTSIA = "";                               // id таблиці, якщо скрипт створено окремо від неї (з адреси .../spreadsheets/d/ЦЕ/edit)
+var TABLYTSIA = "";
+var TABLYTSIA_TEST = "1JGdLBIYN18TkJHpH6J2XvkF0yrlkCVfOWVS4SzXsoaU";                          // таблиця для тестової копії сайту (запити з env: "test")
+var ADMIN_TEST = "https://s1lect.github.io/molodprostir-test/kapsula-admin.html";
+var ENV = "live";                               // id таблиці, якщо скрипт створено окремо від неї (з адреси .../spreadsheets/d/ЦЕ/edit)
 var ZAKRYTTIA = "2026-12-31T23:59:00+02:00";      // коли капсулу запечатують (має збігатися з dani.js)
 var VIDKRYTTIA = "2027-12-31T23:59:00+02:00";     // коли відкривають
 var POSHTA = "";                                  // куди слати сповіщення про нові листи; "" = власнику таблиці
@@ -35,10 +38,34 @@ var ARK_ZNAKHIDKY = "Знахідки";
 var ARK_PROGRES = "Прогрес досягнень";
 var ARK_AKAUNTY = "Акаунти";
 var ARK_OS_ZNAKHIDKY = "Особисті знахідки";
-var AK_KOLONKY = ["id", "Логін", "Ім'я", "Сіль", "Хеш", "Створено", "Команда", "Особисті досягнення", "Останній вхід", "Токени", "Заблоковано"];
+var AK_KOLONKY = ["id", "Логін", "Ім'я", "Сіль", "Хеш", "Створено", "Команда", "Особисті досягнення", "Останній вхід", "Токени", "Заблоковано", "Аватар", "Google"];
+// Вхід через Google: Client ID з Google Cloud (він публічний, не секрет). Пошту не зберігаємо, лише хеш внутрішнього номера Google.
+var GOOGLE_CLIENT_ID = "1005480101298-kle5qqq9j5ptoh6lu6aa0blcnckmhdf9.apps.googleusercontent.com";
+// Адміни, які можуть входити в адмінку через Google (пошта лише порівнюється, ніде не зберігається)
+var ADMIN_POSHTY = ["povirusebe.space@gmail.com", "vladhov2003@gmail.com"];
+var ARK_PODII = "Події";
+var ARK_ZAPYSY = "Записи на події";
+var ARK_DOPYSY = "Дописи";
+var ARK_SERDECHKA = "Сердечка";
+var ARK_BAZHANNIA = "Бажання";
+var ARK_DOPOMOHA = "Пропозиції допомоги";
+var ARK_TEST = "Тест «Хто ти»";
+var ARK_ZAPROSHENNIA = "Запрошення";
+var TEST_TYPY = ["iskra", "dusha", "tvorets", "mozok", "opora", "doslidnyk", "kapitan", "holos", "myrotvorets", "tekhnomah", "enerhiia", "mriinyk"];
 
 function tablytsia_() {
-  return TABLYTSIA ? SpreadsheetApp.openById(TABLYTSIA) : SpreadsheetApp.getActiveSpreadsheet();
+  var id = ENV === "test" ? TABLYTSIA_TEST : TABLYTSIA;
+  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+}
+// Кеш з окремим простором імен для живого сайту й тестової копії
+function C_() {
+  var c = CacheService.getScriptCache(), p = ENV + ":";
+  return {
+    get: function (k) { return c.get(p + k); },
+    put: function (k, v, t) { c.put(p + k, v, t); },
+    remove: function (k) { c.remove(p + k); },
+    getAll: function (ks) { var r = c.getAll(ks.map(function (k) { return p + k; })), o = {}; ks.forEach(function (k) { if (r[p + k] != null) o[k] = r[p + k]; }); return o; }
+  };
 }
 
 function ark_(nazva, kolonky) {
@@ -90,7 +117,13 @@ function klitynka_(s, max) {
 
 // Публічний стан: скільки листів і якого типу. Тексти видно тільки після відкриття.
 function doGet(e) {
+  ENV = e && e.parameter && e.parameter.env === "test" ? "test" : "live";
   var a = e && e.parameter && e.parameter.a;
+  if (a === "podii") return json_(podii_());
+  if (a === "dopysy") return json_(dopysy_(e.parameter.typ));
+  if (a === "bazhannia") return json_(bazhannia_());
+  if (a === "test") return json_(testStat_(e.parameter.r));
+  if (a === "statti") return json_(statti_());
   if (a === "dos") return json_(dos_());
   if (a === "onlain") return json_(onlain_());
   if (a === "reityng") return json_(reityng_());
@@ -110,6 +143,17 @@ function doGet(e) {
 function doPost(e) {
   var d = {};
   try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false, message: "Неправильний запит" }); }
+  ENV = d.env === "test" ? "test" : "live";
+  if (d.a === "pryidu") return json_(pryidu_(d));
+  if (d.a === "dopys") return json_(novyiDopys_(d));
+  if (d.a === "serdechko") return json_(serdechko_(d.prystrii, d.id));
+  if (d.a === "dopomoha") return json_(dopomoha_(d));
+  if (d.a === "avatar") return json_(avatar_(d.token, d.avatar));
+  if (d.a === "google") return json_(google_(d));
+  if (d.a === "adminGoogle") return json_(adminGoogle_(d.idToken));
+  if (d.a === "imia") return json_(zminytyImia_(d.token, d.imia));
+  if (d.a === "test") return json_(testRezultat_(d));
+  if (d.a === "zaproshennia") return json_(zaproshennia_(d));
   if (d.a === "lyst") return json_(novyi_(d));
   if (d.a === "vizyt") return json_(vizyt_(d.prystrii));
   if (d.a === "znahidka") { var zr = znahidka_(d.prystrii, d.id); if (zr.ok && d.token) { var ua = poTokenu_(d.token); if (ua) osZnahidky_(ua.id, [d.id]); } return json_(zr); }
@@ -119,13 +163,26 @@ function doPost(e) {
   if (d.a === "vyhid") return json_(vyhid_(d.token));
   if (d.a === "puls") return json_(puls_(d.token));
   if (d.a === "syncznahidky") { var us = poTokenu_(d.token); if (!us) return json_({ ok: false, message: "Увійдіть ще раз" }); osZnahidky_(us.id, d.ids || []); return json_(ya_(d.token)); }
-  if (!PAROL || String(d.parol || "") !== PAROL) { Utilities.sleep(1000); return json_({ ok: false, message: PAROL ? "Неправильний пароль" : "Пароль адміна ще не задано в Apps Script" }); }
+  if (!adminOk_(d.parol)) { Utilities.sleep(1000); return json_({ ok: false, message: PAROL ? "Неправильний пароль або вхід застарів" : "Пароль адміна ще не задано в Apps Script" }); }
   if (d.a === "admin") {
     return json_({ ok: true, zakryttia: ZAKRYTTIA, vidkryttia: VIDKRYTTIA, lysty: riadky_().map(function (l) { delete l.row; return l; }) });
   }
   if (d.a === "status" && STATUSY.indexOf(d.status) >= 0) return json_(zminyty_(d.id, 8, d.status));
   if (d.a === "zbulosia" && ZBULOSIA.indexOf(d.zbulosia) >= 0) return json_(zminyty_(d.id, 9, d.zbulosia));
-  if (d.a === "progres") return json_(progres_(d.id, d.znach, d.vidkryto));
+  if (d.a === "progres") return json_(progres_(d.id, d.znach, d.vidkryto, d.ruchne));
+  if (d.a === "podiia") return json_(zberehtyPodiiu_(d.podiia));
+  if (d.a === "podiiaVydalyty") return json_(vydalytyRiadok_(ARK_PODII, d.id));
+  if (d.a === "dopysyAdmin") return json_(dopysyAdmin_());
+  if (d.a === "dopysStatus") return json_(dopysStatus_(d.id, d.status));
+  if (d.a === "dopysRedahuvaty") return json_(dopysRedahuvaty_(d));
+  if (d.a === "dopysVydalyty") { var dv = vydalytyRiadok_(ARK_DOPYSY, d.id); C_().remove("dop_podyaka"); C_().remove("dop_ogoloshennia"); return json_(dv); }
+  if (d.a === "bazhannia") return json_(zberehtyBazhannia_(d.bazhannia));
+  if (d.a === "bazhanniaVydalyty") return json_(vydalytyRiadok_(ARK_BAZHANNIA, d.id));
+  if (d.a === "podiiAdmin") return json_(podiiAdmin_());
+  if (d.a === "stattiAdmin") return json_({ ok: true, statti: stattiAll_() });
+  if (d.a === "stattia") return json_(zberehtyStattiu_(d.stattia));
+  if (d.a === "stattiaVydalyty") { var rr = vydalytyRiadok_(ARK_STATTI, d.id); C_().remove("statti"); return json_(rr); }
+  if (d.a === "bazhanniaAdmin") return json_(bazhanniaAdmin_());
   if (d.a === "akaunty") return json_(akauntyAdmin_());
   if (d.a === "zviazaty") return json_(zminytyAk_(d.acc, 7, String(d.komanda || "").slice(0, 60)));
   if (d.a === "osobyste") return json_(osobyste_(d.acc, d.id, d.znach));
@@ -143,7 +200,7 @@ function zminyty_(id, col, value) {
     var sh = arkush_();
     sh.getRange(l.row, col).setValue(value);
     sh.getRange(l.row, 10).setValue(new Date());
-    CacheService.getScriptCache().remove("dos");
+    C_().remove("dos");
     return { ok: true };
   } finally { lock.releaseLock(); }
 }
@@ -154,7 +211,7 @@ function novyi_(d) {
   var tekst = String(d.tekst || "").trim();
   if (tekst.length < 5) return { ok: false, message: "Лист закороткий" };
   // не більше 40 листів за хвилину на всіх, щоб ніхто не засипав капсулу
-  var cache = CacheService.getScriptCache();
+  var cache = C_();
   var n = +(cache.get("hvylyna") || 0);
   if (n > 40) return { ok: false, message: "Забагато листів за хвилину, спробуйте трохи згодом" };
   cache.put("hvylyna", String(n + 1), 60);
@@ -186,14 +243,14 @@ function vizyt_(p) {
   lock.waitLock(10000);
   try {
     var sh = ark_(ARK_VIDVIDUVACHI, ["Пристрій", "Перший візит"]);
-    if (!ie_(sh, p)) { sh.appendRow([p, new Date()]); CacheService.getScriptCache().remove("dos"); }
+    if (!ie_(sh, p)) { sh.appendRow([p, new Date()]); C_().remove("dos"); }
   } finally { lock.releaseLock(); }
   return { ok: true };
 }
 
 function znahidka_(p, id) {
   if (!prystriiOk_(p) || PASHALKY.indexOf(id) < 0) return { ok: false, message: "Невідома пасхалка" };
-  var cache = CacheService.getScriptCache();
+  var cache = C_();
   var k = "z_" + p, n = +(cache.get(k) || 0);
   if (n > 40) return { ok: false, message: "Забагато за годину" };
   cache.put(k, String(n + 1), 3600);
@@ -212,24 +269,25 @@ function znahidka_(p, id) {
   } finally { lock.releaseLock(); }
 }
 
-function progres_(id, znach, vidkryto) {
+function progres_(id, znach, vidkryto, ruchne) {
   if (!/^[a-z0-9-]{2,40}$/.test(String(id || ""))) return { ok: false, message: "Неправильне досягнення" };
   znach = Math.max(0, Math.min(1e7, Math.round(+znach || 0)));
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var sh = ark_(ARK_PROGRES, ["Досягнення", "Значення", "Відкрито", "Оновлено"]);
+    var sh = ark_(ARK_PROGRES, ["Досягнення", "Значення", "Відкрито", "Оновлено", "Вручну"]);
+    if (sh.getRange(1, 5).getValue() !== "Вручну") sh.getRange(1, 5).setValue("Вручну").setFontWeight("bold");
     var f = sh.getRange("A:A").createTextFinder(id).matchEntireCell(true).findNext();
     var row = f ? f.getRow() : sh.getLastRow() + 1;
     var bulo = f ? sh.getRange(row, 3).getValue() : "";
-    sh.getRange(row, 1, 1, 4).setValues([[id, znach, vidkryto ? (bulo || new Date()) : "", new Date()]]);
-    CacheService.getScriptCache().remove("dos");
+    sh.getRange(row, 1, 1, 5).setValues([[id, znach, vidkryto ? (bulo || new Date()) : "", new Date(), ruchne ? "так" : ""]]);
+    C_().remove("dos");
     return { ok: true };
   } finally { lock.releaseLock(); }
 }
 
 function dos_() {
-  var cache = CacheService.getScriptCache();
+  var cache = C_();
   var c = cache.get("dos");
   if (c) return JSON.parse(c);
   var ss = tablytsia_();
@@ -245,8 +303,8 @@ function dos_() {
   }
   var progres = {};
   if (pr && pr.getLastRow() > 1) {
-    pr.getRange(2, 1, pr.getLastRow() - 1, 3).getValues().forEach(function (r) {
-      if (r[0]) progres[r[0]] = { znach: +r[1] || 0, vidkryto: r[2] instanceof Date ? r[2].getTime() : 0 };
+    pr.getRange(2, 1, pr.getLastRow() - 1, Math.max(3, Math.min(5, pr.getLastColumn()))).getValues().forEach(function (r) {
+      if (r[0]) progres[r[0]] = { znach: +r[1] || 0, vidkryto: r[2] instanceof Date ? r[2].getTime() : 0, ruchne: r[4] === "так" };
     });
   }
   var lysty = riadky_().filter(function (l) { return l.status === "схвалено"; });
@@ -270,12 +328,13 @@ function akRow_(r, i) {
   var tokeny = []; try { tokeny = JSON.parse(r[9] || "[]"); } catch (x) {}
   return { row: i + 2, id: String(r[0]), login: String(r[1]), imia: String(r[2]), sil: String(r[3]), hesh: String(r[4]),
     stvoreno: r[5] instanceof Date ? r[5].getTime() : 0, komanda: String(r[6] || ""), progres: progres,
-    ostannii: r[8] instanceof Date ? r[8].getTime() : 0, tokeny: tokeny, blok: String(r[10]) === "так" };
+    ostannii: r[8] instanceof Date ? r[8].getTime() : 0, tokeny: tokeny, blok: String(r[10]) === "так", avatar: avatarParse_(r[11]), google: String(r[12] || "") };
 }
 function akaunty_() {
   var sh = ark_(ARK_AKAUNTY, AK_KOLONKY);
   if (sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, AK_KOLONKY.length).getValues().map(akRow_).filter(function (a) { return a.id; });
+  var w = Math.min(AK_KOLONKY.length, Math.max(sh.getLastColumn(), 11));
+  return sh.getRange(2, 1, sh.getLastRow() - 1, w).getValues().map(function (r, i) { while (r.length < AK_KOLONKY.length) r.push(""); return akRow_(r, i); }).filter(function (a) { return a.id; });
 }
 function poTokenu_(token) {
   token = String(token || "");
@@ -284,11 +343,23 @@ function poTokenu_(token) {
   var sh = ark_(ARK_AKAUNTY, AK_KOLONKY);
   var f = sh.getRange("J:J").createTextFinder(h).findNext();
   if (!f) return null;
-  var a = akRow_(sh.getRange(f.getRow(), 1, 1, AK_KOLONKY.length).getValues()[0], f.getRow() - 2);
+  var r0 = sh.getRange(f.getRow(), 1, 1, Math.min(AK_KOLONKY.length, Math.max(sh.getLastColumn(), 11))).getValues()[0]; while (r0.length < AK_KOLONKY.length) r0.push("");
+  var a = akRow_(r0, f.getRow() - 2);
   return a.blok || a.tokeny.indexOf(h) < 0 ? null : a;
 }
+function avatarParse_(v) { try { var o = JSON.parse(v || "null"); return o && typeof o === "object" ? o : null; } catch (x) { return null; } }
 function publichnyi_(a) {
-  return { id: a.id, login: a.login, imia: a.imia, komanda: a.komanda, stvoreno: a.stvoreno, progres: a.progres };
+  return { id: a.id, login: a.login, imia: a.imia, komanda: a.komanda, stvoreno: a.stvoreno, progres: a.progres, avatar: a.avatar, google: !!a.google };
+}
+function avatar_(token, av) {
+  var a = poTokenu_(token);
+  if (!a) return { ok: false, message: "Увійдіть ще раз" };
+  av = av || {};
+  var clean = { z: String(av.z || "").slice(0, 24), t: Math.max(0, Math.min(20, +av.t || 0)), f: Math.max(0, Math.min(5, +av.f || 0)), e: String(av.e || "").slice(0, 8) };
+  ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 12).setValue(JSON.stringify(clean));
+  C_().remove("reityng");
+  a.avatar = clean;
+  return { ok: true, ya: yaDani_(a) };
 }
 function novyiToken_(a) {
   var t = Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "");
@@ -303,7 +374,7 @@ function reiestratsiia_(d) {
   if (!/^[a-z0-9_.]{3,20}$/.test(login)) return { ok: false, message: "Логін: 3–20 латинських літер, цифр, крапок чи «_»" };
   if (imia.length < 2 || imia.length > 30) return { ok: false, message: "Ім'я на сайті: від 2 до 30 символів" };
   if (parol.length < 6) return { ok: false, message: "Пароль має бути не коротшим за 6 символів" };
-  var cache = CacheService.getScriptCache(), n = +(cache.get("reg") || 0);
+  var cache = C_(), n = +(cache.get("reg") || 0);
   if (n > 30) return { ok: false, message: "Забагато реєстрацій, спробуйте за кілька хвилин" };
   cache.put("reg", String(n + 1), 600);
   var lock = LockService.getScriptLock();
@@ -312,8 +383,11 @@ function reiestratsiia_(d) {
     var sh = ark_(ARK_AKAUNTY, AK_KOLONKY);
     if (sh.getLastRow() > 1 && sh.getRange(2, 2, sh.getLastRow() - 1, 1).createTextFinder(login).matchEntireCell(true).findNext()) return { ok: false, message: "Такий логін уже зайнятий" };
     var id = Utilities.getUuid().replace(/-/g, "").slice(0, 10), sil = Utilities.getUuid().replace(/-/g, "");
-    sh.appendRow([id, login, klitynka_(imia, 30), sil, hashParol_(sil, parol), new Date(), "", "{}", "", "[]", ""]);
-    var a = akRow_(sh.getRange(sh.getLastRow(), 1, 1, AK_KOLONKY.length).getValues()[0], sh.getLastRow() - 2);
+    var av = d.avatar ? JSON.stringify({ z: String(d.avatar.z || "").slice(0, 24), t: +d.avatar.t || 0, f: +d.avatar.f || 0, e: String(d.avatar.e || "").slice(0, 8) }) : "";
+    if (sh.getRange(1, 12).getValue() !== "Аватар") sh.getRange(1, 12).setValue("Аватар").setFontWeight("bold");
+    sh.appendRow([id, login, klitynka_(imia, 30), sil, hashParol_(sil, parol), new Date(), "", "{}", "", "[]", "", av]);
+    var rr = sh.getRange(sh.getLastRow(), 1, 1, AK_KOLONKY.length).getValues()[0];
+    var a = akRow_(rr, sh.getLastRow() - 2);
     var t = novyiToken_(a);
     if (d.ids) osZnahidky_(id, d.ids);
     cache.remove("reityng");
@@ -322,7 +396,7 @@ function reiestratsiia_(d) {
 }
 function vhid_(login, parol) {
   login = String(login || "").trim().toLowerCase();
-  var cache = CacheService.getScriptCache(), k = "l_" + login, n = +(cache.get(k) || 0);
+  var cache = C_(), k = "l_" + login, n = +(cache.get(k) || 0);
   if (n >= 8) return { ok: false, message: "Забагато спроб. Зачекайте 10 хвилин" };
   var a = akaunty_().filter(function (x) { return x.login === login; })[0];
   if (!a || a.hesh !== hashParol_(a.sil, String(parol || ""))) { cache.put(k, String(n + 1), 600); Utilities.sleep(700); return { ok: false, message: "Неправильний логін або пароль" }; }
@@ -348,13 +422,13 @@ function vyhid_(token) {
   if (!a) return { ok: true };
   var h = sha_(String(token));
   ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 10).setValue(JSON.stringify(a.tokeny.filter(function (x) { return x !== h; })));
-  CacheService.getScriptCache().remove("on_" + a.id);
+  C_().remove("on_" + a.id);
   return { ok: true };
 }
 function puls_(token) {
   var a = poTokenu_(token);
   if (!a) return { ok: false, message: "Увійдіть ще раз" };
-  var cache = CacheService.getScriptCache();
+  var cache = C_();
   cache.put("on_" + a.id, String(Date.now()), 150);
   if (!cache.get("seen_" + a.id)) { cache.put("seen_" + a.id, "1", 900); ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 9).setValue(new Date()); }
   return { ok: true };
@@ -367,19 +441,19 @@ function osZnahidky_(acc, ids) {
     var k = acc + "|" + id;
     if (!ie_(sh, k)) sh.appendRow([k, acc, id, new Date()]);
   });
-  CacheService.getScriptCache().remove("reityng");
+  C_().remove("reityng");
 }
 function osZnahidkyAk_(acc) {
   var sh = ark_(ARK_OS_ZNAKHIDKY, ["Ключ", "Акаунт", "Пасхалка", "Коли"]);
   return sh.getRange("B:B").createTextFinder(acc).matchEntireCell(true).findAll().map(function (c) { return String(sh.getRange(c.getRow(), 3).getValue()); });
 }
 function onlainIds_(list) {
-  var cache = CacheService.getScriptCache();
+  var cache = C_();
   var got = cache.getAll(list.map(function (a) { return "on_" + a.id; }));
   return list.filter(function (a) { return got["on_" + a.id]; }).map(function (a) { return a.id; });
 }
 function onlain_() {
-  var cache = CacheService.getScriptCache();
+  var cache = C_();
   var linked = cache.get("linked");
   linked = linked ? JSON.parse(linked) : null;
   if (!linked) {
@@ -390,7 +464,7 @@ function onlain_() {
   return { ok: true, onlain: linked.filter(function (a) { return on.indexOf(a.id) >= 0; }).map(function (a) { return a.komanda; }) };
 }
 function reityng_() {
-  var cache = CacheService.getScriptCache();
+  var cache = C_();
   var c = cache.get("reityng"), lysty;
   var spysok;
   if (c) spysok = JSON.parse(c);
@@ -428,7 +502,7 @@ function zminytyAk_(acc, col, value) {
       akaunty_().forEach(function (b) { if (b.komanda === value && b.id !== a.id) ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(b.row, 7).setValue(""); });
     }
     ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, col).setValue(value);
-    var cache = CacheService.getScriptCache(); cache.remove("linked"); cache.remove("reityng");
+    var cache = C_(); cache.remove("linked"); cache.remove("reityng");
     return { ok: true };
   } finally { lock.releaseLock(); }
 }
@@ -442,7 +516,7 @@ function osobyste_(acc, id, znach) {
     znach = Math.max(0, Math.min(100000, Math.round(+znach || 0)));
     if (znach) a.progres[id] = { z: znach, t: (a.progres[id] && a.progres[id].t) || Date.now() }; else delete a.progres[id];
     ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 8).setValue(JSON.stringify(a.progres));
-    CacheService.getScriptCache().remove("reityng");
+    C_().remove("reityng");
     return { ok: true };
   } finally { lock.releaseLock(); }
 }
@@ -457,9 +531,223 @@ function novyiParol_(acc, novyi) {
   return { ok: true };
 }
 
+// ---------- АФІША ----------
+var POD_KOLONKY = ["id", "Назва", "Початок", "Кінець", "Місце", "Опис", "Значок", "Колір", "Місць", "Опубліковано", "Створено"];
+function podiiAll_() {
+  var sh = ark_(ARK_PODII, POD_KOLONKY);
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, POD_KOLONKY.length).getValues().map(function (r, i) {
+    return { row: i + 2, id: String(r[0]), nazva: String(r[1]), pochatok: r[2] instanceof Date ? r[2].getTime() : 0, kinets: r[3] instanceof Date ? r[3].getTime() : 0,
+      mistse: String(r[4]), opys: String(r[5]), znak: String(r[6]), kolir: String(r[7]), mists: +r[8] || 0, publ: String(r[9]) !== "ні" };
+  }).filter(function (p) { return p.id; });
+}
+function zapysy_() {
+  var sh = ark_(ARK_ZAPYSY, ["Ключ", "Подія", "Пристрій", "Акаунт", "Коли"]), o = {};
+  if (sh.getLastRow() > 1) sh.getRange(2, 2, sh.getLastRow() - 1, 3).getValues().forEach(function (r) { if (r[0]) (o[r[0]] = o[r[0]] || []).push(String(r[2] || "")); });
+  return o;
+}
+function podii_() {
+  var c = C_().get("podii");
+  if (c) return JSON.parse(c);
+  var z = zapysy_();
+  var akIds = {};
+  Object.keys(z).forEach(function (k) { z[k].forEach(function (a) { if (a) akIds[a] = 1; }); });
+  var imena = {};
+  if (Object.keys(akIds).length) akaunty_().forEach(function (a) { if (akIds[a.id]) imena[a.id] = { imia: a.imia, avatar: a.avatar, id: a.id }; });
+  var o = { ok: true, teper: Date.now(), podii: podiiAll_().filter(function (p) { return p.publ; }).map(function (p) {
+    var list = z[p.id] || [];
+    delete p.row;
+    p.pryidut = list.length;
+    p.hto = list.filter(function (a) { return a && imena[a]; }).slice(0, 12).map(function (a) { return imena[a]; });
+    return p;
+  }).sort(function (a, b) { return a.pochatok - b.pochatok; }) };
+  C_().put("podii", JSON.stringify(o), 20);
+  return o;
+}
+function pryidu_(d) {
+  if (!prystriiOk_(d.prystrii)) return { ok: false, message: "Неправильна мітка" };
+  var p = podiiAll_().filter(function (x) { return x.id === String(d.id) && x.publ; })[0];
+  if (!p) return { ok: false, message: "Подію не знайдено" };
+  var ak = d.token ? poTokenu_(d.token) : null;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_ZAPYSY, ["Ключ", "Подія", "Пристрій", "Акаунт", "Коли"]);
+    var k = p.id + "|" + d.prystrii;
+    var f = sh.getRange("A:A").createTextFinder(k).matchEntireCell(true).findNext();
+    if (d.ni) { if (f) sh.deleteRow(f.getRow()); }
+    else {
+      var z = zapysy_()[p.id] || [];
+      if (!f && p.mists && z.length >= p.mists) return { ok: false, message: "Усі місця вже зайняті" };
+      if (!f) sh.appendRow([k, p.id, d.prystrii, ak ? ak.id : "", new Date()]);
+      else if (ak) sh.getRange(f.getRow(), 4).setValue(ak.id);
+    }
+    C_().remove("podii");
+    return { ok: true, pryidut: (zapysy_()[p.id] || []).length };
+  } finally { lock.releaseLock(); }
+}
+function zberehtyPodiiu_(p) {
+  p = p || {};
+  var nazva = String(p.nazva || "").trim();
+  if (!nazva || !p.pochatok) return { ok: false, message: "Потрібні назва і дата" };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_PODII, POD_KOLONKY);
+    var id = p.id || Utilities.getUuid().replace(/-/g, "").slice(0, 8);
+    var f = p.id ? sh.getRange("A:A").createTextFinder(p.id).matchEntireCell(true).findNext() : null;
+    var row = f ? f.getRow() : sh.getLastRow() + 1;
+    sh.getRange(row, 1, 1, POD_KOLONKY.length).setValues([[id, klitynka_(nazva, 120), new Date(+p.pochatok), p.kinets ? new Date(+p.kinets) : "", klitynka_(p.mistse, 120),
+      klitynka_(p.opys, 2000), String(p.znak || "").slice(0, 30), String(p.kolir || "").slice(0, 12), +p.mists || "", p.publ === false ? "ні" : "так", f ? sh.getRange(row, 11).getValue() : new Date()]]);
+    C_().remove("podii");
+    return { ok: true, id: id };
+  } finally { lock.releaseLock(); }
+}
+function podiiAdmin_() {
+  var z = zapysy_();
+  return { ok: true, podii: podiiAll_().map(function (p) { delete p.row; p.pryidut = (z[p.id] || []).length; return p; }).sort(function (a, b) { return b.pochatok - a.pochatok; }) };
+}
+function bazhanniaAdmin_() {
+  var sh = ark_(ARK_DOPOMOHA, ["Коли", "Бажання", "Ім'я", "Контакт", "Повідомлення"]), dop = [];
+  if (sh.getLastRow() > 1) dop = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().map(function (r) {
+    return { koly: r[0] instanceof Date ? r[0].getTime() : 0, shcho: String(r[1]), imia: String(r[2]), kontakt: String(r[3]), povidomlennia: String(r[4]) };
+  }).reverse().slice(0, 50);
+  return { ok: true, bazhannia: bazhanniaAll_(), dopomoha: dop };
+}
+function vydalytyRiadok_(arkush, id) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = tablytsia_().getSheetByName(arkush);
+    if (!sh) return { ok: false, message: "Не знайдено" };
+    var f = sh.getRange("A:A").createTextFinder(String(id)).matchEntireCell(true).findNext();
+    if (!f || f.getRow() < 2) return { ok: false, message: "Не знайдено" };
+    sh.deleteRow(f.getRow());
+    C_().remove("podii"); C_().remove("bazhannia");
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+
+// ---------- СТІНА ПОДЯК І ДОШКА ОГОЛОШЕНЬ ----------
+var DOP_KOLONKY = ["id", "Тип", "Текст", "Підпис", "Акаунт", "Контакт", "Категорія", "Статус", "Створено", "Діє до"];
+var DOP_TYPY = { podyaka: "Подяка", ogoloshennia: "Оголошення" };
+function dopysyAll_() {
+  var sh = ark_(ARK_DOPYSY, DOP_KOLONKY);
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, DOP_KOLONKY.length).getValues().map(function (r, i) {
+    return { row: i + 2, id: String(r[0]), typ: String(r[1]), tekst: String(r[2]), vid: String(r[3]), akaunt: String(r[4]), kontakt: String(r[5]),
+      kat: String(r[6]), status: String(r[7] || "очікує"), koly: r[8] instanceof Date ? r[8].getTime() : 0, do: r[9] instanceof Date ? r[9].getTime() : 0 };
+  }).filter(function (x) { return x.id; });
+}
+function serdechka_() {
+  var sh = ark_(ARK_SERDECHKA, ["Ключ", "Допис", "Пристрій"]), o = {};
+  if (sh.getLastRow() > 1) sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues().forEach(function (r) { o[r[0]] = (o[r[0]] || 0) + 1; });
+  return o;
+}
+function dopysy_(typ) {
+  typ = DOP_TYPY[typ] ? typ : "podyaka";
+  var c = C_().get("dop_" + typ);
+  if (c) return JSON.parse(c);
+  var sv = serdechka_(), now = Date.now();
+  var o = { ok: true, dopysy: dopysyAll_().filter(function (x) { return x.typ === typ && x.status === "схвалено" && (!x.do || x.do > now); }).map(function (x) {
+    return { id: x.id, tekst: x.tekst, vid: x.vid, kat: x.kat, koly: x.koly, do: x.do, kontakt: typ === "ogoloshennia" ? x.kontakt : "", serdechka: sv[x.id] || 0 };
+  }).sort(function (a, b) { return b.koly - a.koly; }) };
+  C_().put("dop_" + typ, JSON.stringify(o), 20);
+  return o;
+}
+function novyiDopys_(d) {
+  var typ = DOP_TYPY[d.typ] ? d.typ : "";
+  if (!typ) return { ok: false, message: "Невідомий тип" };
+  if (d._honey) return { ok: true, id: "x" };
+  var tekst = String(d.tekst || "").trim();
+  if (tekst.length < 5) return { ok: false, message: "Напишіть трохи більше" };
+  var cache = C_(), n = +(cache.get("dop_h") || 0);
+  if (n > 40) return { ok: false, message: "Забагато дописів за хвилину, спробуйте згодом" };
+  cache.put("dop_h", String(n + 1), 60);
+  var ak = d.token ? poTokenu_(d.token) : null;
+  var id = Utilities.getUuid().replace(/-/g, "").slice(0, 10);
+  var dni = Math.max(1, Math.min(60, +d.dni || 30));
+  ark_(ARK_DOPYSY, DOP_KOLONKY).appendRow([id, typ, klitynka_(tekst, typ === "podyaka" ? 600 : 1000), klitynka_(d.imia || (ak && ak.imia) || "", 60), ak ? ak.id : "",
+    klitynka_(d.kontakt, 120), klitynka_(d.kat, 30), "очікує", new Date(), typ === "ogoloshennia" ? new Date(Date.now() + dni * 864e5) : ""]);
+  try {
+    var vhid = (ENV === "test" ? ADMIN_TEST : ADMIN) + "#parol=" + encodeURIComponent(PAROL) + "&vkladka=dopysy";
+    MailApp.sendEmail({ to: POSHTA || Session.getEffectiveUser().getEmail(), name: "Молодіжний простір",
+      subject: (ENV === "test" ? "[ТЕСТ] " : "") + (typ === "podyaka" ? "Нова подяка" : "Нове оголошення") + " чекає перевірки",
+      body: tekst + "\n\nПідпис: " + (d.imia || "без підпису") + "\n\nПереглянути й схвалити: " + vhid });
+  } catch (x) {}
+  return { ok: true, id: id };
+}
+function serdechko_(p, id) {
+  if (!prystriiOk_(p)) return { ok: false };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_SERDECHKA, ["Ключ", "Допис", "Пристрій"]), k = id + "|" + p;
+    var f = sh.getRange("A:A").createTextFinder(k).matchEntireCell(true).findNext();
+    if (f) sh.deleteRow(f.getRow()); else sh.appendRow([k, String(id).slice(0, 12), p]);
+    C_().remove("dop_podyaka"); C_().remove("dop_ogoloshennia");
+    return { ok: true, je: !f, n: serdechka_()[id] || 0 };
+  } finally { lock.releaseLock(); }
+}
+function dopysyAdmin_() {
+  return { ok: true, dopysy: dopysyAll_().map(function (x) { delete x.row; return x; }).sort(function (a, b) { return b.koly - a.koly; }) };
+}
+function dopysStatus_(id, status) {
+  if (STATUSY.indexOf(status) < 0) return { ok: false, message: "Невідомий статус" };
+  var x = dopysyAll_().filter(function (q) { return q.id === String(id); })[0];
+  if (!x) return { ok: false, message: "Не знайдено" };
+  ark_(ARK_DOPYSY, DOP_KOLONKY).getRange(x.row, 8).setValue(status);
+  C_().remove("dop_podyaka"); C_().remove("dop_ogoloshennia");
+  return { ok: true };
+}
+
+// ---------- СПИСОК БАЖАНЬ ----------
+var BAZH_KOLONKY = ["id", "Назва", "Опис", "Потрібно", "Вже є", "Значок", "Порядок", "Показувати"];
+function bazhanniaAll_() {
+  var sh = ark_(ARK_BAZHANNIA, BAZH_KOLONKY);
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, BAZH_KOLONKY.length).getValues().map(function (r) {
+    return { id: String(r[0]), nazva: String(r[1]), opys: String(r[2]), treba: +r[3] || 1, ye: +r[4] || 0, znak: String(r[5]), poriadok: +r[6] || 0, publ: String(r[7]) !== "ні" };
+  }).filter(function (x) { return x.id; }).sort(function (a, b) { return a.poriadok - b.poriadok; });
+}
+function bazhannia_() {
+  var c = C_().get("bazhannia");
+  if (c) return JSON.parse(c);
+  var o = { ok: true, bazhannia: bazhanniaAll_().filter(function (x) { return x.publ; }) };
+  C_().put("bazhannia", JSON.stringify(o), 30);
+  return o;
+}
+function zberehtyBazhannia_(b) {
+  b = b || {};
+  if (!String(b.nazva || "").trim()) return { ok: false, message: "Потрібна назва" };
+  var sh = ark_(ARK_BAZHANNIA, BAZH_KOLONKY);
+  var id = b.id || Utilities.getUuid().replace(/-/g, "").slice(0, 8);
+  var f = b.id ? sh.getRange("A:A").createTextFinder(b.id).matchEntireCell(true).findNext() : null;
+  var row = f ? f.getRow() : sh.getLastRow() + 1;
+  sh.getRange(row, 1, 1, BAZH_KOLONKY.length).setValues([[id, klitynka_(b.nazva, 100), klitynka_(b.opys, 400), Math.max(1, +b.treba || 1), Math.max(0, +b.ye || 0), String(b.znak || "").slice(0, 30), +b.poriadok || 0, b.publ === false ? "ні" : "так"]]);
+  C_().remove("bazhannia");
+  return { ok: true, id: id };
+}
+function dopomoha_(d) {
+  if (d._honey) return { ok: true };
+  var imia = String(d.imia || "").trim(), kontakt = String(d.kontakt || "").trim();
+  if (!imia || !kontakt) return { ok: false, message: "Вкажіть ім'я і як з вами зв'язатися" };
+  var cache = C_(), n = +(cache.get("dopom") || 0);
+  if (n > 30) return { ok: false, message: "Спробуйте трохи згодом" };
+  cache.put("dopom", String(n + 1), 60);
+  var b = bazhanniaAll_().filter(function (x) { return x.id === String(d.id); })[0];
+  ark_(ARK_DOPOMOHA, ["Коли", "Бажання", "Ім'я", "Контакт", "Повідомлення"]).appendRow([new Date(), b ? b.nazva : "Загальна допомога", klitynka_(imia, 80), klitynka_(kontakt, 120), klitynka_(d.povidomlennia, 1000)]);
+  try {
+    MailApp.sendEmail({ to: POSHTA || Session.getEffectiveUser().getEmail(), name: "Молодіжний простір",
+      subject: (ENV === "test" ? "[ТЕСТ] " : "") + "Хтось хоче допомогти простору: " + (b ? b.nazva : "загальна допомога"),
+      body: "Що: " + (b ? b.nazva : "загальна допомога") + "\nХто: " + imia + "\nЯк зв'язатися: " + kontakt + "\n\n" + String(d.povidomlennia || "") });
+  } catch (x) {}
+  return { ok: true };
+}
+
 // Лист-сповіщення адміну: текст листа, кнопки «Додати» і «Відхилити», посилання на адмінку й пароль
 function lystNaPoshtu_(id, typ, tekst, imia, kontakt, publichno) {
-  var vhid = ADMIN + "#parol=" + encodeURIComponent(PAROL);
+  var vhid = (ENV === "test" ? ADMIN_TEST : ADMIN) + "#parol=" + encodeURIComponent(PAROL);
   var dia = function (d) { return vhid + "&lyst=" + encodeURIComponent(id) + "&dia=" + d; };
   var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var kolir = { "Мрія": "#FFC93C", "План": "#8FE0C6", "Лист собі": "#FFB3C8", "Для простору": "#DAF767" }[typ] || "#FFC93C";
@@ -483,7 +771,7 @@ function lystNaPoshtu_(id, typ, tekst, imia, kontakt, publichno) {
   var tekstLysta = typ + ":\n\n" + tekst + "\n\nПідпис: " + (imia || "без підпису") +
     "\n\nДодати в капсулу: " + dia("ok") + "\nВідхилити: " + dia("no") +
     "\n\nАдмінка: " + vhid + "\nПароль адміна: " + PAROL;
-  MailApp.sendEmail({ to: POSHTA || Session.getEffectiveUser().getEmail(), subject: "Капсула часу: новий лист чекає перевірки", body: tekstLysta, htmlBody: html, name: "Капсула часу" });
+  MailApp.sendEmail({ to: POSHTA || Session.getEffectiveUser().getEmail(), subject: (ENV === "test" ? "[ТЕСТ] " : "") + "Капсула часу: новий лист чекає перевірки", body: tekstLysta, htmlBody: html, name: "Капсула часу" });
 }
 
 // Надсилає тестове сповіщення, щоб подивитися, як виглядає лист (у таблицю нічого не додає)
@@ -509,3 +797,193 @@ var TESTOVI = [
   { typ: "Мрія", tekst: "аааааааааа ааа", vid: "" },
   { typ: "Лист собі", tekst: "Хто це читає, той лох 🤡", vid: "Тест" }
 ];
+
+
+// ---------- ТЕСТ «ХТО ТИ В ПРОСТОРІ?» І ЗАПРОШЕННЯ ----------
+// Результати тесту рахуються по пристрою (без імен), запрошення: хто чиїм посиланням прийшов на сайт.
+function testRezultat_(d) {
+  if (!prystriiOk_(d.prystrii) || TEST_TYPY.indexOf(d.typ) < 0) return { ok: false };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_TEST, ["Пристрій", "Результат", "Коли"]);
+    var f = sh.getRange("A:A").createTextFinder(d.prystrii).matchEntireCell(true).findNext();
+    if (f) sh.getRange(f.getRow(), 2, 1, 2).setValues([[d.typ, new Date()]]);
+    else sh.appendRow([d.prystrii, d.typ, new Date()]);
+    C_().remove("teststat");
+  } finally { lock.releaseLock(); }
+  return testStat_(d.prystrii);
+}
+function zaproshennia_(d) {
+  var r = String(d.r || ""), p = String(d.prystrii || "");
+  if (!prystriiOk_(r) || !prystriiOk_(p) || r === p) return { ok: false };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_ZAPROSHENNIA, ["Ключ", "Хто запросив", "Новий гість", "Коли"]);
+    var k = r + "|" + p;
+    var f = sh.getRange("A:A").createTextFinder(k).matchEntireCell(true).findNext();
+    if (!f) {
+      // гість, який уже когось запрошував, сам не рахується як новий
+      var vzhe = sh.getRange("B:B").createTextFinder(p).matchEntireCell(true).findNext();
+      if (vzhe) return { ok: true, novyi: false };
+      sh.appendRow([k, r, p, new Date()]);
+    }
+    return { ok: true, novyi: !f };
+  } finally { lock.releaseLock(); }
+}
+function testStat_(r) {
+  var c = C_().get("teststat"), base;
+  if (c) base = JSON.parse(c);
+  else {
+    var sh = ark_(ARK_TEST, ["Пристрій", "Результат", "Коли"]), typy = {}, vsogo = 0;
+    TEST_TYPY.forEach(function (t) { typy[t] = 0; });
+    if (sh.getLastRow() > 1) sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues().forEach(function (x) { if (typy[x[0]] != null) { typy[x[0]]++; vsogo++; } });
+    base = { typy: typy, vsogo: vsogo };
+    C_().put("teststat", JSON.stringify(base), 60);
+  }
+  var o = { ok: true, typy: base.typy, vsogo: base.vsogo, pryvely: 0 };
+  if (prystriiOk_(r)) {
+    var z = ark_(ARK_ZAPROSHENNIA, ["Ключ", "Хто запросив", "Новий гість", "Коли"]);
+    if (z.getLastRow() > 1) o.pryvely = z.getRange(2, 2, z.getLastRow() - 1, 1).getValues().filter(function (x) { return x[0] === r; }).length;
+  }
+  return o;
+}
+
+
+// ---------- ВХІД ЧЕРЕЗ GOOGLE ----------
+function google_(d) {
+  var tok = String(d.idToken || "");
+  if (!GOOGLE_CLIENT_ID) return { ok: false, message: "Вхід через Google ще не налаштовано" };
+  if (tok.length < 100) return { ok: false, message: "Google не передав дані входу" };
+  var p = googleToken_(tok);
+  if (!p) return { ok: false, message: "Google не підтвердив вхід. Спробуйте ще раз" };
+  var gh = sha_("google|" + p.sub + "|povir-u-sebe");
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_AKAUNTY, AK_KOLONKY);
+    if (sh.getRange(1, 13).getValue() !== "Google") sh.getRange(1, 13).setValue("Google").setFontWeight("bold");
+    var f = sh.getLastRow() > 1 ? sh.getRange(2, 13, sh.getLastRow() - 1, 1).createTextFinder(gh).matchEntireCell(true).findNext() : null;
+    if (f) {
+      var r0 = sh.getRange(f.getRow(), 1, 1, AK_KOLONKY.length).getValues()[0];
+      var a = akRow_(r0, f.getRow() - 2);
+      if (a.blok) return { ok: false, message: "Акаунт заблоковано. Зверніться до команди простору" };
+      if (d.ids) osZnahidky_(a.id, d.ids);
+      return { ok: true, token: novyiToken_(a), ya: yaDani_(a) };
+    }
+    // уже є акаунт з паролем — прив'язуємо до нього Google
+    var me = d.token ? poTokenu_(d.token) : null;
+    if (me) {
+      sh.getRange(me.row, 13).setValue(gh);
+      return { ok: true, token: d.token, ya: yaDani_(me), pryviazano: true };
+    }
+    var cache = C_(), n = +(cache.get("reg") || 0);
+    if (n > 30) return { ok: false, message: "Забагато реєстрацій, спробуйте за кілька хвилин" };
+    cache.put("reg", String(n + 1), 600);
+    var id = Utilities.getUuid().replace(/-/g, "").slice(0, 10), sil = Utilities.getUuid().replace(/-/g, "");
+    var login = "g" + gh.slice(0, 7);
+    var imia = String(p.given_name || p.name || "Учасник").trim().slice(0, 30) || "Учасник";
+    sh.appendRow([id, login, klitynka_(imia, 30), sil, hashParol_(sil, Utilities.getUuid()), new Date(), "", "{}", "", "[]", "", "", gh]);
+    var a2 = akRow_(sh.getRange(sh.getLastRow(), 1, 1, AK_KOLONKY.length).getValues()[0], sh.getLastRow() - 2);
+    var t = novyiToken_(a2);
+    if (d.ids) osZnahidky_(id, d.ids);
+    cache.remove("reityng");
+    return { ok: true, token: t, ya: yaDani_(a2), novyi: true };
+  } finally { lock.releaseLock(); }
+}
+
+function zminytyImia_(token, imia) {
+  var a = poTokenu_(token);
+  if (!a) return { ok: false, message: "Увійдіть ще раз" };
+  imia = String(imia || "").trim().replace(/\s+/g, " ");
+  if (imia.length < 2 || imia.length > 30) return { ok: false, message: "Ім'я на сайті: від 2 до 30 символів" };
+  ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 3).setValue(klitynka_(imia, 30));
+  a.imia = imia; C_().remove("reityng");
+  return { ok: true, ya: yaDani_(a) };
+}
+
+// ---------- МЕДІАКУТОК ----------
+var ARK_STATTI = "Статті";
+var ST_KOLONKY = ["id", "Заголовок", "Анонс", "Обкладинка", "Текст", "Автор", "Рубрика", "Опубліковано", "Дата", "Значок", "Колір"];
+function stattiAll_() {
+  var sh = ark_(ARK_STATTI, ST_KOLONKY);
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, ST_KOLONKY.length).getValues().map(function (r) {
+    return { id: String(r[0]), nazva: String(r[1]), anons: String(r[2]), obkl: String(r[3]), tekst: String(r[4]), avtor: String(r[5]), rubryka: String(r[6]),
+      publ: String(r[7]) !== "ні", data: r[8] instanceof Date ? r[8].getTime() : 0, znak: String(r[9] || ""), kolir: String(r[10] || "") };
+  }).filter(function (x) { return x.id; }).sort(function (a, b) { return b.data - a.data; });
+}
+function statti_() {
+  var c = C_().get("statti");
+  if (c) return JSON.parse(c);
+  var o = { ok: true, statti: stattiAll_().filter(function (x) { return x.publ && x.data <= Date.now() + 6e4; }) };
+  var js = JSON.stringify(o);
+  if (js.length < 90000) C_().put("statti", js, 60);
+  return o;
+}
+function zberehtyStattiu_(b) {
+  b = b || {};
+  var nazva = String(b.nazva || "").trim();
+  if (!nazva) return { ok: false, message: "Потрібен заголовок" };
+  var obkl = String(b.obkl || "").trim();
+  if (obkl && !/^https:\/\//.test(obkl)) return { ok: false, message: "Посилання на обкладинку має починатися з https://" };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_STATTI, ST_KOLONKY);
+    var id = b.id || Utilities.getUuid().replace(/-/g, "").slice(0, 8);
+    var f = b.id ? sh.getRange("A:A").createTextFinder(b.id).matchEntireCell(true).findNext() : null;
+    var row = f ? f.getRow() : sh.getLastRow() + 1;
+    sh.getRange(row, 1, 1, ST_KOLONKY.length).setValues([[id, klitynka_(nazva, 160), klitynka_(b.anons, 400), obkl.slice(0, 500), (function (t) { return /^[=+@]/.test(t) ? "'" + t : t; })(String(b.tekst || "").slice(0, 40000)),
+      klitynka_(b.avtor, 60), klitynka_(b.rubryka, 40), b.publ === false ? "ні" : "так", b.data ? new Date(+b.data) : new Date(), String(b.znak || "").slice(0, 8), String(b.kolir || "").slice(0, 12)]]);
+    C_().remove("statti");
+    return { ok: true, id: id };
+  } finally { lock.releaseLock(); }
+}
+
+// Перевірка токена Google: повертає дані лише якщо він виданий саме для нашого сайту і ще дійсний
+function googleToken_(tok) {
+  tok = String(tok || "");
+  if (!GOOGLE_CLIENT_ID || tok.length < 100) return null;
+  var r = UrlFetchApp.fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(tok), { muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) return null;
+  var p = JSON.parse(r.getContentText());
+  if (p.aud !== GOOGLE_CLIENT_ID || ["accounts.google.com", "https://accounts.google.com"].indexOf(p.iss) < 0 || +p.exp * 1000 < Date.now()) return null;
+  return p;
+}
+// Сесія адміна після входу через Google: «g1.пошта.термін.підпис», підпис — HMAC з паролем адміна
+function pidpys_(s) { return hex_(Utilities.computeHmacSha256Signature(s, PAROL || "x")).slice(0, 32); }
+function adminGoogle_(tok) {
+  if (!PAROL) return { ok: false, message: "Пароль адміна ще не задано в Apps Script" };
+  var p = googleToken_(tok);
+  if (!p) return { ok: false, message: "Google не підтвердив вхід" };
+  var email = String(p.email || "").toLowerCase();
+  if (String(p.email_verified) !== "true" || ADMIN_POSHTY.indexOf(email) < 0) return { ok: false, message: "Ця пошта не має доступу до адмінки" };
+  var termin = Date.now() + 30 * 864e5;
+  var body = Utilities.base64EncodeWebSafe(email) + "." + termin;
+  return { ok: true, sesiia: "g1." + body + "." + pidpys_(body), email: email };
+}
+function adminOk_(parol) {
+  parol = String(parol || "");
+  if (!PAROL) return false;
+  if (parol === PAROL) return true;
+  var m = parol.match(/^g1\.([A-Za-z0-9_=-]+)\.(\d+)\.([0-9a-f]{32})$/);
+  if (!m) return false;
+  var body = m[1] + "." + m[2];
+  if (+m[2] < Date.now() || pidpys_(body) !== m[3]) return false;
+  var email = Utilities.newBlob(Utilities.base64DecodeWebSafe(m[1])).getDataAsString().toLowerCase();
+  return ADMIN_POSHTY.indexOf(email) >= 0;
+}
+function dopysRedahuvaty_(d) {
+  var x = dopysyAll_().filter(function (q) { return q.id === String(d.id); })[0];
+  if (!x) return { ok: false, message: "Не знайдено" };
+  var tekst = String(d.tekst || "").trim();
+  if (tekst.length < 2) return { ok: false, message: "Текст не може бути порожнім" };
+  var sh = ark_(ARK_DOPYSY, DOP_KOLONKY);
+  sh.getRange(x.row, 3, 1, 1).setValue(klitynka_(tekst, x.typ === "podyaka" ? 600 : 1000));
+  sh.getRange(x.row, 4).setValue(klitynka_(d.vid, 60));
+  sh.getRange(x.row, 6, 1, 2).setValues([[klitynka_(d.kontakt, 120), klitynka_(d.kat, 30)]]);
+  C_().remove("dop_podyaka"); C_().remove("dop_ogoloshennia");
+  return { ok: true };
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Паспорт учасника · Молодіжний простір «Повір у себе»</title>
+<meta name="description" content="Паспорт учасника молодіжного простору «Повір у себе»: звання, рівень і штампи досягнень.">
+<meta property="og:title" content="Паспорт учасника · Молодіжний простір «Повір у себе»">
+<meta property="og:description" content="Паспорт учасника молодіжного простору «Повір у себе»: звання, рівень і штампи досягнень.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D1446">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storinka.css?v=20261215t10">
+<style>
+  body { --bg: #0D1446; }
+
+  body { background: radial-gradient(50rem 30rem at 85% -5%, rgba(43, 63, 214, .55), transparent 60%), radial-gradient(40rem 26rem at 0% 100%, rgba(255, 92, 138, .22), transparent 60%), #0D1446; color: #fff; }
+  .shapka { background: rgba(13, 20, 70, .82); border-bottom-color: rgba(255, 255, 255, .1); }
+  .shapka .brand { color: #fff; }
+  #ps { padding: clamp(1.5rem, 5vw, 3.5rem) 1.25rem 4rem; }
+  .ps-head { text-align: center; margin-bottom: 2rem; }
+  .ps-head h1 { font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 900; }
+  .ps-head h1 em { font-style: normal; color: var(--lime); }
+  .ps-head p { opacity: .75; max-width: 46ch; margin: .8rem auto 0; }
+  .book { position: relative; max-width: 62rem; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; border-radius: 28px; overflow: hidden;
+    box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .08); animation: open 1s var(--ease) both; perspective: 1600px; }
+  @keyframes open { from { opacity: 0; transform: translateY(30px) scale(.96); } }
+  .pg { position: relative; padding: clamp(1.2rem, 3.5vw, 2.4rem); background: #FBF8EE; color: var(--ink); min-height: 34rem; }
+  .pg::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background: repeating-linear-gradient(135deg, rgba(43, 63, 214, .05) 0 2px, transparent 2px 10px), radial-gradient(40rem 20rem at 50% 50%, rgba(255, 201, 60, .12), transparent 70%); }
+  .pg > * { position: relative; }
+  .pg.l { border-right: 2px dashed rgba(27, 37, 89, .18); }
+  .pg.l::after { content: ""; position: absolute; top: 0; bottom: 0; right: -14px; width: 26px; background: linear-gradient(90deg, transparent, rgba(27, 37, 89, .12), transparent); }
+  .pg-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cobalt); }
+  .pg-top svg { width: 2.2rem; height: 2.2rem; }
+  .ps-id { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: start; }
+  .ps-photo { position: relative; width: 8.5rem; aspect-ratio: 3 / 4; border-radius: 14px; background: linear-gradient(160deg, #DCE3FB, #fff); display: grid; place-items: center; box-shadow: inset 0 0 0 2px rgba(27, 37, 89, .15); overflow: hidden; }
+  .ps-photo .acc-av { width: 6.2rem; height: 6.2rem; font-size: 2.2rem; }
+  .ps-photo .acc-av.emo { font-size: 3.4rem; }
+  .ps-holo { position: absolute; right: -.6rem; bottom: -.6rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: conic-gradient(from var(--r, 0deg), #DAF767, #8FE0C6, #8496FF, #FF8FB0, #FFC93C, #DAF767); opacity: .85; mix-blend-mode: multiply; animation: holo 5s linear infinite; }
+  @property --r { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes holo { to { --r: 360deg; } }
+  .f { margin: 0 0 .7rem; }
+  .f small { display: block; font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .55; }
+  .f b { display: block; font-family: var(--display); font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .f.big b { font-size: clamp(1.3rem, 3vw, 1.7rem); }
+  .ps-rank { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .7rem; border-radius: 999px; background: var(--ink); color: var(--sun); font-weight: 800; font-size: .85rem; }
+  .ps-lv { margin: 1.2rem 0 0; padding: 1rem; border-radius: 16px; background: rgba(43, 63, 214, .07); }
+  .ps-lv .row { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; }
+  .ps-bar { height: .6rem; border-radius: 999px; background: rgba(27, 37, 89, .12); margin: .5rem 0; overflow: hidden; }
+  .ps-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--lime), var(--sun), var(--coral)); }
+  .ps-lv small { font-size: .8rem; opacity: .7; }
+  .ps-type { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; padding: .8rem; border-radius: 16px; background: #fff; box-shadow: 0 10px 24px -18px rgba(27, 37, 89, .6); text-decoration: none; }
+  .ps-type img { width: 3.2rem; height: 3.2rem; border-radius: 12px; object-fit: cover; }
+  .ps-type span { font-size: .85rem; }
+  .ps-type b { display: block; font-family: var(--display); }
+  .mrz { margin-top: 1.4rem; padding-top: .9rem; border-top: 1px dashed rgba(27, 37, 89, .25); font-family: "Courier New", monospace; font-size: clamp(.62rem, 1.4vw, .8rem); letter-spacing: .14em; line-height: 1.5; opacity: .6; word-break: break-all; }
+  /* штампи */
+  .st-h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .st-h h2 { font-size: 1.15rem; }
+  .st-h span { font-weight: 800; color: var(--cobalt); font-size: .9rem; }
+  .stamps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
+  .stamp { position: relative; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; transform: rotate(var(--rot)); }
+  .stamp.on { padding: 5px; background: conic-gradient(from 210deg, var(--a), var(--b), var(--a)); box-shadow: 0 8px 18px -10px var(--a); animation: thump .5s var(--ease) both; animation-delay: var(--d); }
+  @keyframes thump { 0% { opacity: 0; transform: rotate(var(--rot)) scale(1.8); } 70% { transform: rotate(var(--rot)) scale(.92); } 100% { opacity: 1; } }
+  .stamp.on img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .stamp.off { border: 2px dashed rgba(27, 37, 89, .2); color: rgba(27, 37, 89, .25); font-size: 1.2rem; font-weight: 800; }
+  .stamp .tip { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%) rotate(calc(-1 * var(--rot))); white-space: nowrap; padding: .3rem .6rem; border-radius: 8px; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 2; }
+  .stamp:hover .tip, .stamp:focus .tip { opacity: 1; }
+  .ps-more { margin-top: 1rem; font-size: .85rem; text-align: center; opacity: .7; }
+  .ps-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin: 2rem auto 0; max-width: 62rem; }
+  .ps-acts .btn.ghost { color: #fff; }
+  .ps-msg { text-align: center; color: var(--lime); font-weight: 600; min-height: 1.5em; margin-top: .8rem; }
+  .ps-empty { max-width: 34rem; margin: 2rem auto; text-align: center; padding: 2.5rem 1.5rem; border-radius: 28px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
+  .ps-empty .cover { width: 11rem; margin: 0 auto 1.4rem; aspect-ratio: 3 / 4; border-radius: 16px; background: linear-gradient(160deg, #2B3FD6, #1B2559); display: grid; place-items: center; align-content: center; gap: .8rem; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .7), inset 0 0 0 2px rgba(255, 201, 60, .45); color: var(--sun); font-family: var(--display); font-size: .8rem; letter-spacing: .14em; }
+  .ps-empty .cover svg { width: 3.4rem; height: 3.4rem; }
+  .ps-empty h2 { font-size: 1.5rem; }
+  .ps-empty p { opacity: .75; }
+  @media (max-width: 820px) { .book { grid-template-columns: 1fr; } .pg.l { border-right: 0; border-bottom: 2px dashed rgba(27, 37, 89, .18); } .pg.l::after { display: none; } .pg { min-height: 0; } }
+  @media (max-width: 480px) { .ps-id { grid-template-columns: 1fr; justify-items: center; text-align: center; } .stamps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+</style>
+</head>
+<body>
+<div class="ruh-bg" aria-hidden="true"><i style="--c:#2B3FD6;--t:22s"></i><i style="--c:#7A4BD6;--t:29s"></i><i style="--c:#FF5C8A;--t:36s"></i></div>
+<header class="shapka">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
+    <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
+  </div>
+</header>
+<main>
+<div id="ps"></div>
+</main>
+<footer class="pidval">
+  <div class="wrap">
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Простір, де ідеї молоді стають справами</small></span>
+    <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
+  </div>
+</footer>
+<script src="dani.js?v=20261215t10"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
+<script src="pashalky.js?v=20261215t10"></script>
+<script src="akaunt.js?v=20261215t10"></script>
+<script src="menu.js?v=20261215t10"></script>
+<script src="ruh.js?v=20261215t10"></script>
+<script src="spilne.js?v=20261215t10"></script>
+<script>
+(function () {
+
+  var el = S.el, AK = window.AKAUNT, A = window.DOSYAGNENNIA;
+  var box = document.getElementById("ps");
+  var TIER = { bronza: ["#E9A46A", "#8A4E24"], sriblo: ["#E6EBF5", "#8F9BB3"], zoloto: ["#FFD84D", "#C9900E"], platyna: ["#9FF3E6", "#4A9FD9"], legenda: ["#DAF767", "#FF8870"] };
+  var TYPY = { iskra: "Іскра", dusha: "Душа компанії", tvorets: "Творець", mozok: "Мозок операції", opora: "Опора", doslidnyk: "Дослідник",
+    kapitan: "Капітан", holos: "Голос простору", myrotvorets: "Миротворець", tekhnomah: "Техномаг", enerhiia: "Енерджайзер", mriinyk: "Мрійник" };
+  var TEM = { iskra: "⚡", dusha: "🎉", tvorets: "🎨", mozok: "🧠", opora: "🤝", doslidnyk: "🧭", kapitan: "🚩", holos: "🎤", myrotvorets: "🕊️", tekhnomah: "💻", enerhiia: "🏃", mriinyk: "🌙" };
+  var LOGO = document.querySelector(".brand svg").outerHTML;
+  var q = new URLSearchParams(location.search).get("u");
+  function dt(t) { return t ? new Date(t).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }) : "—"; }
+  function head(title, sub) { var h = el("div", "ps-head"); h.innerHTML = "<h1 data-split>" + title + "</h1>"; if (sub) h.appendChild(el("p", "", sub)); return h; }
+  function empty() {
+    box.innerHTML = "";
+    var e = el("div", "ps-empty");
+    e.innerHTML = '<div class="cover">' + LOGO + "<span>ПАСПОРТ<br>УЧАСНИКА</span></div>";
+    e.appendChild(el("h2", "", "Отримайте свій паспорт"));
+    e.appendChild(el("p", "", "Паспорт учасника простору: ваше фото-аватар, звання, рівень і штампи за кожне здобуте досягнення. Увійдіть або зареєструйтеся (можна через Google), і паспорт з'явиться тут."));
+    var b = el("button", "btn sun", "Увійти або зареєструватися"); b.type = "button"; b.addEventListener("click", function () { AK.open(); });
+    e.appendChild(b); box.appendChild(e);
+  }
+  function render(u, own) {
+    box.innerHTML = "";
+    var st = AK.stanOsoby(u);
+    box.appendChild(head(own ? "Мій <em>паспорт</em>" : "Паспорт <em>учасника</em>", own ? "Кожне досягнення ставить у паспорт новий штамп. Збирайте всі!" : ""));
+    var book = el("div", "book");
+    // ліва сторінка
+    var L = el("div", "pg l");
+    L.innerHTML = '<div class="pg-top"><span>Паспорт учасника<br>простору «Повір у себе»</span>' + LOGO + "</div>";
+    var id = el("div", "ps-id");
+    var ph = el("div", "ps-photo"); ph.appendChild(AK.avatar(u)); ph.appendChild(el("span", "ps-holo")); id.appendChild(ph);
+    var fs = el("div");
+    function f(lbl, val, cls) { var d = el("div", "f" + (cls ? " " + cls : "")); d.appendChild(el("small", "", lbl)); d.appendChild(el("b", "", val)); fs.appendChild(d); return d; }
+    f("Ім'я в просторі", u.imia, "big");
+    f("Номер паспорта", "ПС-" + String(u.id || "").slice(0, 6).toUpperCase());
+    f("Учасник з", dt(u.stvoreno));
+    if (u.komanda) f("Команда простору", u.komanda);
+    var rk = el("div", "f"); rk.appendChild(el("small", "", "Звання")); var rb = el("span", "ps-rank", "★ " + AK.zvannia(st.riven)); rk.appendChild(rb); fs.appendChild(rk);
+    id.appendChild(fs); L.appendChild(id);
+    var lv = el("div", "ps-lv");
+    lv.innerHTML = '<div class="row"><span>Рівень ' + st.riven + "</span><span>" + st.baly + " " + S.pl(st.baly, "бал", "бали", "балів") + '</span></div><div class="ps-bar"><i style="width:' + Math.round(st.p * 100) + '%"></i></div>';
+    lv.appendChild(el("small", "", st.do ? "До звання «" + AK.zvannia(st.riven + 1) + "» ще " + (st.do - st.baly) + " " + S.pl(st.do - st.baly, "бал", "бали", "балів") : "Найвище звання простору!"));
+    L.appendChild(lv);
+    var typ = own ? (function () { try { return localStorage.getItem("prostir-khto"); } catch (e) { return ""; } })() : "";
+    var tl = el("a", "ps-type"); tl.href = "khto-ty.html";
+    if (typ && TYPY[typ]) { tl.innerHTML = '<img src="img/khto-ty/' + typ + '.jpg" alt=""><span>Тип у просторі<b>' + TYPY[typ] + "</b></span>"; var ti = tl.querySelector("img"); ti.onerror = function () { var e = el("span", "", TEM[typ] || "✨"); e.style.fontSize = "1.8rem"; ti.replaceWith(e); }; }
+    else tl.innerHTML = '<span style="font-size:1.8rem">❓</span><span>Тип у просторі<b>' + (own ? "Пройди тест «Хто ти?» →" : "Невідомий") + "</b></span>";
+    if (own || typ) L.appendChild(tl);
+    var nm = (u.imia || "").toUpperCase().replace(/[^A-ZА-ЯІЇЄҐ0-9]/g, "<");
+    L.appendChild(el("div", "mrz", "P<UKRPOVIR<U<SEBE<<" + nm + "<<<<<<<<<<\nПС" + String(u.id || "").toUpperCase().slice(0, 9) + "<<" + new Date(u.stvoreno || Date.now()).toISOString().slice(2, 10).replace(/-/g, "") + "<<ПОВІРУСЕБЕ<<<<"));
+    book.appendChild(L);
+    // права сторінка: штампи
+    var R = el("div", "pg r");
+    var sh = el("div", "st-h"); sh.appendChild(el("h2", "", "Штампи досягнень")); sh.appendChild(el("span", "", st.got + " з " + st.vsogo)); R.appendChild(sh);
+    var grid = el("div", "stamps");
+    var got = st.spysok.filter(function (x) { return x.s.got; }), rest = st.spysok.filter(function (x) { return !x.s.got; });
+    var show = got.concat(rest.slice(0, Math.max(0, 16 - got.length)));
+    show.forEach(function (x, i) {
+      var a = x.a, c = TIER[a.ryven] || TIER.bronza;
+      var s = el("div", "stamp " + (x.s.got ? "on" : "off")); s.tabIndex = 0;
+      s.style.setProperty("--rot", (((i * 37) % 23) - 11) + "deg"); s.style.setProperty("--d", (i * 60) + "ms");
+      s.style.setProperty("--a", c[0]); s.style.setProperty("--b", c[1]);
+      if (x.s.got) { var im = el("img"); im.src = a.ikonka; im.alt = a.nazva; s.appendChild(im); s.appendChild(el("span", "tip", a.nazva)); }
+      else { s.textContent = "?"; s.appendChild(el("span", "tip", a.sekret ? "Секретне" : a.nazva)); }
+      grid.appendChild(s);
+    });
+    R.appendChild(grid);
+    R.appendChild(el("p", "ps-more", got.length ? "Наведіть на штамп, щоб побачити назву." : "Поки порожньо. Перший штамп ви вже отримали за реєстрацію, а далі шукайте пасхалки і приходьте на події!"));
+    book.appendChild(R);
+    box.appendChild(book);
+    var acts = el("div", "ps-acts");
+    var link = location.origin + location.pathname + "?u=" + encodeURIComponent(u.login);
+    var msg = el("p", "ps-msg");
+    if (own) {
+      var sh2 = el("button", "btn sun", "Поділитися паспортом"); sh2.type = "button";
+      sh2.addEventListener("click", function () {
+        if (navigator.share) navigator.share({ title: "Мій паспорт учасника «Повір у себе»", url: link }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { msg.textContent = "Посилання скопійовано ✓"; });
+      });
+      var av = el("button", "btn ghost", "Змінити аватарку"); av.type = "button"; av.addEventListener("click", function () { AK.zminytyAvatar(); });
+      var al = el("a", "btn ghost", "Усі досягнення"); al.href = "dosyagnennia.html#profil";
+      acts.appendChild(sh2); acts.appendChild(av); acts.appendChild(al);
+    } else { var me = el("a", "btn sun", "Отримати свій паспорт"); me.href = "pasport.html"; acts.appendChild(me); }
+    box.appendChild(acts); box.appendChild(msg);
+  }
+  function go() {
+    if (q) {
+      box.innerHTML = '<p class="loading">Шукаю паспорт…</p>';
+      S.get("reityng").then(function (j) {
+        var u = j && j.spysok && j.spysok.filter(function (x) { return x.login === q.toLowerCase(); })[0];
+        if (u) render(u, AK.ya() && AK.ya().id === u.id); else { box.innerHTML = ""; box.appendChild(head("Паспорт <em>не знайдено</em>", "Можливо, учасник змінив логін.")); }
+      });
+      return;
+    }
+    var u = AK.ya();
+    if (u) render(u, true); else empty();
+  }
+  go();
+  AK.onChange(function () { if (!q) go(); });
+
+})();
+</script>
+</body>
+</html>

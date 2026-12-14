@@ -246,6 +246,15 @@ window.DANI = {
     },
   ],
 
+  // ---------- ВХІД ЧЕРЕЗ GOOGLE ----------
+  // Client ID з Google Cloud (проєкт «Povir u sebe sait»). Він публічний, це не пароль.
+  google_client_id: "1005480101298-kle5qqq9j5ptoh6lu6aa0blcnckmhdf9.apps.googleusercontent.com",
+
+  // ---------- ПАРТНЕРИ ----------
+  // Показуються на сторінці partnery.html. Кожен партнер: { nazva: "Назва", logo: "img/partnery/logo.png", posylannia: "https://..." }
+  partnery: [
+  ],
+
   // ---------- КАПСУЛА ЧАСУ ----------
   // До дати zakryttia на сайті можна написати лист у капсулу (він приходить на пошту простору).
   // Після zakryttia капсула запечатана й іде відлік до vidkryttia. У день відкриття листи з'являються на сайті.

@@ -123,9 +123,16 @@
   .med::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #26307A, var(--night2) 70%); }
   .med svg { position: relative; width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--a); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px var(--g)); }
   .med img { position: relative; width: 78%; height: 78%; object-fit: contain; border-radius: 50%; }
-  .med.img { background: none; border-radius: 24%; box-shadow: 0 10px 26px -10px var(--g); }
+  .med.img { padding: 3px; border-radius: 28%; background: conic-gradient(from 210deg, var(--a), var(--b), var(--a)); box-shadow: 0 12px 28px -10px var(--g); }
   .med.img::before { display: none; }
-  .med.img img { width: 100%; height: 100%; border-radius: 24%; object-fit: cover; }
+  .med.img img { width: 100%; height: 100%; border-radius: 25%; object-fit: cover; background: #1A36D6; }
+  .med.img.leg-f { background: conic-gradient(from var(--r, 0deg), #DAF767, #FFC93C, #FF8870, #8496FF, #8FE0C6, #DAF767); box-shadow: 0 0 26px rgba(218, 247, 103, .45); }
+  .med.img { width: 4.8rem; height: 4.8rem; }
+  .lock .med.img { filter: grayscale(1) brightness(.85); opacity: .55; }
+  .ach:not(.lock) .med.img img { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .ach:not(.lock):hover .med.img img { transform: scale(1.08) rotate(-3deg); }
+  @media (max-width: 560px) { .med.img { width: 4rem; height: 4rem; } }
+  .lg .med.img, .rare-card .med.img { width: 5.6rem; height: 5.6rem; }
   .med.leg { background: conic-gradient(from var(--r, 0deg), #DAF767, #FFC93C, #FF8870, #8496FF, #8FE0C6, #DAF767); animation: spin 6s linear infinite; }
   .med.leg svg, .med.leg img { animation: spin 6s linear infinite reverse; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -158,6 +165,19 @@
   .since i { width: .6rem; height: .6rem; border-radius: 50%; background: #2EE07A; box-shadow: 0 0 0 0 rgba(46, 224, 122, .7); animation: ping 1.8s ease-out infinite; }
   @keyframes ping { 70% { box-shadow: 0 0 0 .55rem rgba(46, 224, 122, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 224, 122, 0); } }
   .since b { color: var(--lime); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lch-dark { margin: 0 0 2.4rem; padding: clamp(1.2rem, 3vw, 2rem); border-radius: 30px; background: linear-gradient(170deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03)); border: 1px solid rgba(255, 255, 255, .16); }
+  .rv { animation: inn .7s var(--ease) both; }
+  .ladder { margin: 0 0 1.6rem; padding: 1.3rem 1.4rem 1.1rem; border-radius: 26px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); }
+  .ladder h3 { font-size: 1rem; margin-bottom: 1rem; }
+  .lad { list-style: none; margin: 0; padding: .8rem 0 .4rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(6.4rem, 1fr); gap: .4rem; overflow-x: auto; scrollbar-width: thin; }
+  .lad li { position: relative; padding: .7rem .5rem .6rem; border-radius: 16px; text-align: center; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); font-size: .78rem; }
+  .lad li b { display: block; font-family: var(--display); font-size: .74rem; line-height: 1.2; margin: .25rem 0; }
+  .lad li span { opacity: .6; font-size: .7rem; }
+  .lad li i { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; margin: 0 auto; border-radius: 50%; background: rgba(255, 255, 255, .1); font-style: normal; font-weight: 800; font-size: .75rem; }
+  .lad li.done i { background: var(--lime); color: var(--ink); }
+  .lad li.cur { background: rgba(218, 247, 103, .14); border-color: var(--lime); box-shadow: 0 0 24px -8px rgba(218, 247, 103, .7); }
+  .lad li.cur::after { content: "Ви тут"; position: absolute; top: -.6rem; left: 50%; transform: translateX(-50%); padding: .05rem .5rem; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: .62rem; font-weight: 800; white-space: nowrap; }
+  .prof .ch-av { display: inline-flex; align-items: center; gap: .4rem; margin-top: .7rem; margin-left: .5rem; border: 0; border-radius: 999px; padding: .35rem .85rem; background: rgba(255, 255, 255, .12); color: #fff; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
   .views { display: flex; gap: .4rem; padding: .35rem; margin: 0 0 2.2rem; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); width: max-content; max-width: 100%; overflow-x: auto; }
   .views button { display: inline-flex; align-items: center; gap: .5rem; border: 0; border-radius: 999px; padding: .7rem 1.2rem; font: inherit; font-weight: 600; font-size: .95rem; color: #fff; background: none; cursor: pointer; white-space: nowrap; transition: background .3s, color .3s; }
   .views button svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -258,6 +278,13 @@
     .chip { white-space: nowrap; flex: none; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out .35s cubic-bezier(.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: vt-in .55s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes vt-out { to { opacity: 0; transform: scale(.98); filter: blur(6px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 </style>
 </head>
 <body>
@@ -268,14 +295,13 @@
       <svg viewBox="-14 -14 128 128" aria-hidden="true"><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg>
       <span><b>Повір у себе</b><small>молодіжний простір</small></span>
     </a>
-    <div class="hdr-r"><span id="acc-slot"></span><a class="back" href="index.html"><span aria-hidden="true">←</span> <span class="bk-t">На головну</span></a></div>
+    <div class="hdr-r"><span id="acc-slot"></span><span id="menu-slot"></span><a class="back" href="index.html"><span aria-hidden="true">←</span> <span class="bk-t">На головну</span></a></div>
   </header>
 
   <section class="hero">
     <div>
       <p class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Зала слави</p>
       <h1>Досягнення <em>простору</em></h1>
-      <p class="since" id="since" hidden><i aria-hidden="true"></i><span id="since-t"></span></p>
       <p class="lead">Усе, що ми вже зробили разом, і все, що ще попереду. Кожне досягнення приносить простору бали: чим складніше, тим більше. А на сайті сховані <b>пасхалки</b>: варто комусь одному знайти пасхалку, і вона відкривається для всіх.</p>
     </div>
     <div class="score">
@@ -293,6 +319,8 @@
       <span class="live" id="s-live" hidden><i aria-hidden="true"></i>оновлюється наживо</span>
     </div>
   </section>
+
+  <section class="lch-dark rv"><div data-lichylnyk data-razom></div></section>
 
   <div class="tiers" id="tiers" aria-label="Рівні складності"></div>
 
@@ -345,11 +373,13 @@
   </footer>
 </div>
 
-<script src="dani.js?v=20261214g"></script>
-<script src="dosyagnennia.js?v=20261214g"></script>
-<script src="dosyagnennia-znaky.js?v=20261214g"></script>
-<script src="pashalky.js?v=20261214g"></script>
-<script src="akaunt.js?v=20261214g"></script>
+<script src="dani.js?v=20261215t10"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
+<script src="pashalky.js?v=20261215t10"></script>
+<script src="akaunt.js?v=20261215t10"></script>
+<script src="menu.js?v=20261215t10"></script>
+<script src="lichylnyk.js?v=20261215t10"></script>
 <script>
 (function () {
   var D = window.DANI || {}, A = window.DOSYAGNENNIA, Z = window.ZNAKY || {};
@@ -396,6 +426,9 @@
     else if (src === "pashalka") { var z = data.znakhidky[a.id]; if (z) { v = 1; date = z.pershyi; extra.n = z.n; } }
     var got = v >= tsil;
     if (src === "admin" && !a.tsil && data && data.progres[a.id]) got = !!data.progres[a.id].vidkryto || v >= 1;
+    // Адмін вручну відмітив досягнення (навіть автоматичне)
+    var man = data && data.progres[a.id];
+    if (man && man.ruchne && src !== "pashalka") { v = man.znach; date = man.vidkryto || date; got = !!man.vidkryto || v >= tsil; }
     var you = src === "pashalka" && mine().indexOf(a.id) >= 0;
     if (src === "pashalka" && you && !got) { got = true; extra.n = extra.n || 1; }
     return { v: Math.min(v, tsil), raw: v, tsil: tsil, got: got, date: date, n: extra.n || 0, you: you, p: Math.min(1, v / tsil) };
@@ -404,8 +437,8 @@
   function medal(a, s, big) {
     var c = TIERS[a.ryven] || TIERS.bronza;
     var showSecret = a.sekret && !s.got;
-    var m = el("div", "med" + (a.ikonka && !showSecret ? " img" : a.ryven === "legenda" ? " leg" : ""));
-    if (a.ikonka && !showSecret) { var img = el("img"); img.src = a.ikonka; img.alt = ""; m.appendChild(img); }
+    var m = el("div", "med" + (a.ikonka && !showSecret ? " img" + (a.ryven === "legenda" ? " leg-f" : "") : a.ryven === "legenda" ? " leg" : ""));
+    if (a.ikonka && !showSecret) { var img = el("img"); img.src = a.ikonka; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; m.appendChild(img); }
     else m.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true">' + (showSecret ? Z.lock : (Z[a.znak] || Z.trophy)) + "</svg>");
     if (s.got) m.insertAdjacentHTML("beforeend", '<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>');
     return m;
@@ -553,25 +586,6 @@
       jump();
     }).catch(function () {});
   }
-  /* Скільки працює простір */
-  (function () {
-    var z = String(D.prostir_z || "");
-    if (!z) return;
-    var start = new Date(z.replace(/^(\d{4}-\d{2}-\d{2})$/, "$1T00:00") + (/[zZ]|[+-]\d\d:?\d\d$/.test(z) ? "" : ":00+02:00")).getTime();
-    if (!start) return;
-    var box = $("since"), t = $("since-t");
-    function tick() {
-      var ms = Date.now() - start;
-      if (ms < 0) { box.hidden = true; return; }
-      var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-      t.innerHTML = "";
-      t.appendChild(document.createTextNode("Працюємо з " + new Date(start).toLocaleDateString("uk-UA", { day: "numeric", month: "long", timeZone: "Europe/Kyiv" }) + " · вже "));
-      t.appendChild(el("b", "", d + " " + pl(d, "день", "дні", "днів") + " " + h + " год " + m + " хв"));
-      box.hidden = false;
-    }
-    tick(); setInterval(tick, 30000);
-  })();
-
   /* Вкладки: простір, профіль, рейтинг */
   var view = "prostir";
   function showView(v, scroll) {
@@ -616,10 +630,11 @@
     var st = AK.stanOsoby(u);
     var pr = el("div", "prof");
     var ring = el("div", "ring"); ring.style.setProperty("--p", st.p.toFixed(3));
-    ring.appendChild(AK.avatar(u)); ring.appendChild(el("span", "lvl", "Рівень " + st.riven));
+    ring.appendChild(AK.avatar(u)); ring.appendChild(el("span", "lvl", "Рівень " + st.riven + " · " + AK.zvannia(st.riven)));
     pr.appendChild(ring);
     var t = el("div"); t.appendChild(el("h2", "", u.imia)); t.appendChild(el("p", "lg-n", "@" + u.login + (u.stvoreno ? " · з нами з " + day(u.stvoreno) : "")));
     if (u.komanda) t.appendChild(el("span", "tm", "✓ Команда простору · " + u.komanda));
+    var cha = el("button", "ch-av", "🎨 Змінити аватарку"); cha.type = "button"; cha.addEventListener("click", function () { AK.zminytyAvatar(); }); t.appendChild(cha);
     pr.appendChild(t);
     var mine = st.spysok.filter(function (x) { return x.a.dzherelo === "pashalka" && x.s.got; }).length;
     var ps = el("div", "pstats");
@@ -628,9 +643,18 @@
     });
     pr.appendChild(ps);
     var nx = el("div", "nxt"), bar = el("div", "bar"), bi = el("i"); bi.style.setProperty("--p", st.p.toFixed(3)); bar.appendChild(bi); nx.appendChild(bar);
-    var bt = el("div", "bar-t"); bt.appendChild(el("span", "", "Рівень " + st.riven)); bt.appendChild(el("span", "", st.do ? "до рівня " + (st.riven + 1) + ": ще " + (st.do - st.baly) + " " + pl(st.do - st.baly, "бал", "бали", "балів") : "Максимальний рівень!"));
+    var bt = el("div", "bar-t"); bt.appendChild(el("span", "", "Рівень " + st.riven + " · " + AK.zvannia(st.riven))); bt.appendChild(el("span", "", st.do ? "до звання «" + AK.zvannia(st.riven + 1) + "»: ще " + (st.do - st.baly) + " " + pl(st.do - st.baly, "бал", "бали", "балів") : "Найвище звання!"));
     nx.appendChild(bt); pr.appendChild(nx);
     box.appendChild(pr);
+    var lad = el("section", "ladder"); lad.appendChild(el("h3", "", "Шкала звань"));
+    var lu = el("ol", "lad");
+    (A.rivni || []).forEach(function (thr, i) {
+      var li = el("li", (i + 1 < st.riven ? "done" : "") + (i + 1 === st.riven ? " cur done" : ""));
+      li.appendChild(el("i", "", String(i + 1))); li.appendChild(el("b", "", AK.ZVANNIA[i] || "")); li.appendChild(el("span", "", num(thr) + " " + pl(thr, "бал", "бали", "балів")));
+      lu.appendChild(li);
+    });
+    lad.appendChild(lu); box.appendChild(lad);
+    setTimeout(function () { var c = lu.querySelector(".cur"); if (c) lu.scrollLeft = c.offsetLeft - lu.clientWidth / 2 + c.clientWidth / 2; }, 50);
     [["Особисті досягнення", st.spysok.filter(function (x) { return x.a.dzherelo !== "pashalka"; })], ["Пасхалки, знайдені вами", st.spysok.filter(function (x) { return x.a.dzherelo === "pashalka"; })]].forEach(function (g) {
       var h = el("h3", "cat-title", g[0] + " "); h.appendChild(el("span", "", g[1].filter(function (x) { return x.s.got; }).length + " з " + g[1].length)); box.appendChild(h);
       var ul = el("ul", "grid");
@@ -667,7 +691,7 @@
       var p = el("div", "pod p" + (k + 1)); var c = MED[k + 1];
       var plc = el("span", "pl", String(k + 1)); plc.style.background = "linear-gradient(150deg," + c[0] + "," + c[1] + ")"; p.appendChild(plc);
       p.appendChild(av(r.u)); p.appendChild(el("b", "", r.u.imia));
-      p.appendChild(el("span", "sub2", "Рівень " + r.st.riven + " · " + r.st.got + " " + pl(r.st.got, "досягнення", "досягнення", "досягнень")));
+      p.appendChild(el("span", "sub2", AK.zvannia(r.st.riven) + " · рівень " + r.st.riven));
       p.appendChild(el("strong", "", num(r.st.baly)));
       pod.appendChild(p);
     });
@@ -678,7 +702,7 @@
       li.appendChild(el("span", "n", String(i + 1)));
       li.appendChild(av(r.u));
       var t = el("div"); t.appendChild(el("b", "", r.u.imia + (me && me.id === r.u.id ? " (ви)" : "")));
-      var sm = el("small", "", "Рівень " + r.st.riven + " · " + r.st.got + " з " + r.st.vsogo + " досягнень");
+      var sm = el("small", "", AK.zvannia(r.st.riven) + " · рівень " + r.st.riven + " · " + r.st.got + " з " + r.st.vsogo + " досягнень");
       if (r.u.komanda) { sm.appendChild(document.createTextNode(" · ")); sm.appendChild(el("span", "t", "команда: " + r.u.komanda)); }
       t.appendChild(sm); li.appendChild(t);
       var pt = el("div", "pt", num(r.st.baly)); pt.appendChild(el("span", "", pl(r.st.baly, "бал", "бали", "балів"))); li.appendChild(pt);

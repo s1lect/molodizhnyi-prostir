@@ -1017,6 +1017,31 @@
   .kaps-orbs.lots { gap: .45rem; }
   .kaps-orbs.lots .kaps-orb { width: 1.6rem; height: 1.6rem; }
   .kaps-orbs.lots .kaps-orb-in svg { display: none; }
+  .lch-box { margin-top: clamp(2.5rem, 6vw, 4rem); padding: clamp(1.2rem, 3vw, 2rem); border-radius: 30px; background: #fff; box-shadow: 0 30px 60px -40px rgba(27, 37, 89, .55); }
+  .afisha-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2rem; }
+  .afisha-k { margin: 0 0 .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .85rem; opacity: .85; }
+  .afisha-all { background: #fff; color: var(--ink); }
+  .bilshe .lead { max-width: 56ch; margin: 1.2rem 0 2.4rem; }
+  .kt-ban { display: grid; grid-template-columns: auto 1fr auto; gap: 1.4rem; align-items: center; margin: 0 0 1.2rem; padding: 1.4rem 1.8rem; border-radius: 30px; text-decoration: none; color: #fff;
+    background: radial-gradient(30rem 16rem at 0% 0%, rgba(255, 92, 138, .55), transparent 70%), radial-gradient(30rem 16rem at 100% 100%, rgba(255, 201, 60, .45), transparent 70%), #1B2559; transition: transform .35s var(--ease, ease); }
+  .kt-ban:hover { transform: translateY(-4px) rotate(-.4deg); }
+  .kt-ban-e { display: grid; grid-template-columns: repeat(4, 2.4rem); gap: .3rem; }
+  .kt-ban-e i { display: grid; place-items: center; height: 2.4rem; border-radius: 12px; background: rgba(255, 255, 255, .12); font-style: normal; font-size: 1.35rem; animation: ktb 3s ease-in-out infinite; }
+  .kt-ban-e i:nth-child(2n) { animation-delay: -1.5s; }
+  @keyframes ktb { 50% { transform: translateY(-4px) rotate(6deg); } }
+  .kt-ban-t small { display: block; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #DAF767; }
+  .kt-ban-t b { display: block; font-family: var(--display, "Unbounded"); font-size: clamp(1.4rem, 3.4vw, 2.2rem); line-height: 1.1; margin: .3rem 0; }
+  .kt-ban-t span { opacity: .8; }
+  .kt-ban-go { padding: .9rem 1.4rem; border-radius: 999px; background: #FFC93C; color: #1B2559; font-weight: 800; white-space: nowrap; }
+  @media (max-width: 720px) { .kt-ban { grid-template-columns: 1fr; padding: 1.3rem; } .kt-ban-go { justify-self: start; } }
+  .bil { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .bil a { position: relative; display: grid; gap: .35rem; height: 100%; padding: 1.4rem 1.4rem 1.3rem; border-radius: 24px 24px 24px 6px; background: var(--c); color: var(--ink); text-decoration: none; transition: transform .4s var(--ease), box-shadow .4s; }
+  .bil a:hover { transform: translateY(-6px) rotate(-.8deg); box-shadow: 0 24px 40px -22px rgba(27, 37, 89, .6); }
+  .bil i { font-style: normal; font-size: 2rem; line-height: 1; }
+  .bil b { font-family: var(--display); font-size: 1.1rem; margin-top: .4rem; }
+  .bil span { font-size: .95rem; opacity: .8; }
+  @media (max-width: 900px) { .bil { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .bil { grid-template-columns: 1fr; } }
   html.calm { --night: #5A4842; }
   html.calm body[data-theme="night"] { --fg: #FBF4EA; }
   html.calm .kaps-sky { display: none; }
@@ -1046,13 +1071,9 @@
 <div class="top">
   <nav class="nav" aria-label="Розділи сайту">
     <a href="#pro">Про нас</a>
-    <a href="#licei">Де ми</a>
-    <a href="#initsiatyvy">Ідеї</a>
+    <a href="#afisha">Афіша</a>
     <a href="#komanda">Команда</a>
-    <a href="#pravyla">Правила</a>
-    <a href="#ankety">Анкети</a>
     <a href="#kapsula">Капсула</a>
-    <a href="holosuvannia.html">Вибори</a>
     <a href="dosyagnennia.html">Досягнення</a>
     <a href="#kontakty">Контакти</a>
   </nav>
@@ -1134,6 +1155,20 @@
           <p>Заповніть реєстраційну анкету учасника і приходьте на події простору.</p>
         </li>
       </ul>
+      <div class="lch-box" data-r="up"><div data-lichylnyk data-razom></div></div>
+    </div>
+  </section>
+
+  <section class="block afisha-s" id="afisha" data-theme="cobalt">
+    <div class="wrap">
+      <div class="afisha-head">
+        <div>
+          <p class="afisha-k" data-r="up">🎟 Афіша</p>
+          <h2 data-r="wipe">Найближча подія</h2>
+        </div>
+        <a class="btn afisha-all" href="afisha.html" data-r="up">Уся афіша <span aria-hidden="true">→</span></a>
+      </div>
+      <div data-afisha="1" data-r="up" style="--d:.1s"></div>
     </div>
   </section>
 
@@ -1459,6 +1494,28 @@
     </div>
   </section>
 
+  <section class="block bilshe" id="bilshe" data-theme="paper">
+    <div class="wrap">
+      <h2 data-r="wipe">Ще на сайті</h2>
+      <p class="lead" data-r="up">Усе, що робить наш простір живим: подяки, оголошення для всієї Степанівки, статті, паспорт учасника і сторінка для партнерів.</p>
+      <a class="kt-ban" href="khto-ty.html" data-r="up">
+        <span class="kt-ban-e" aria-hidden="true"><i>⚡</i><i>🎉</i><i>🎨</i><i>🧠</i><i>🤝</i><i>🧭</i><i>🚩</i><i>🎤</i><i>🕊️</i><i>💻</i><i>🏃</i><i>🌙</i></span>
+        <span class="kt-ban-t"><small>Новий тест · 1 хвилина</small><b>Хто ти в просторі?</b><span>10 питань, 12 характерів і картка для сторіз з QR-кодом для друзів</span></span>
+        <span class="kt-ban-go">Пройти тест →</span>
+      </a>
+      <ul class="bil">
+        <li data-r="deal" style="--c:var(--pink)"><a href="stina.html"><i aria-hidden="true">💌</i><b>Стіна подяк</b><span>Скажіть «дякую» тим, хто поруч</span></a></li>
+        <li data-r="deal" style="--c:var(--sun);--d:.08s"><a href="doshka.html"><i aria-hidden="true">📌</i><b>Дошка оголошень</b><span>Шукаю, пропоную, загубив: для всієї Степанівки</span></a></li>
+        <li data-r="deal" style="--c:var(--mint);--d:.16s"><a href="bazhannia.html"><i aria-hidden="true">🎁</i><b>Список бажань</b><span>Чим можна допомогти простору</span></a></li>
+        <li data-r="deal" style="--c:#DAF767;--d:.24s"><a href="partnery.html"><i aria-hidden="true">🤝</i><b>Партнерам</b><span>Як підтримати молодь громади</span></a></li>
+        <li data-r="deal" style="--c:#FFC4B7;--d:.4s"><a href="media.html"><i aria-hidden="true">📰</i><b>Медіакуток</b><span>Статті й історії, які пише молодь</span></a></li>
+        <li data-r="deal" style="--c:#FFE6A3;--d:.48s"><a href="pasport.html"><i aria-hidden="true">🛂</i><b>Паспорт учасника</b><span>Звання, рівень і штампи досягнень</span></a></li>
+        <li data-r="deal" style="--c:#B9F0DD;--d:.56s"><a href="dosyagnennia.html"><i aria-hidden="true">🏆</i><b>Досягнення й рейтинг</b><span>Бали, рівні та пасхалки сайту</span></a></li>
+        <li data-r="deal" style="--c:#E3E7F5;--d:.64s"><a href="ekskursiia.html"><i aria-hidden="true">🧭</i><b>Віртуальна екскурсія</b><span>Скоро: прогулянка простором онлайн</span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="block contacts" id="kontakty" data-theme="ink">
     <div class="wrap">
       <h2 data-r="wipe">Напишіть нам</h2>
@@ -1502,7 +1559,7 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261214g"></script>
+<script src="dani.js?v=20261215t10"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -2925,9 +2982,12 @@
   }
 })();
 </script>
-<script src="dosyagnennia.js?v=20261214g"></script>
-<script src="dosyagnennia-znaky.js?v=20261214g"></script>
-<script src="pashalky.js?v=20261214g"></script>
-<script src="akaunt.js?v=20261214g"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
+<script src="pashalky.js?v=20261215t10"></script>
+<script src="akaunt.js?v=20261215t10"></script>
+<script src="menu.js?v=20261215t10"></script>
+<script src="lichylnyk.js?v=20261215t10"></script>
+<script src="afisha.js?v=20261215t10"></script>
 </body>
 </html>

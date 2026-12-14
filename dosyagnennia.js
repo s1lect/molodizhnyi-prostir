@@ -182,3 +182,9 @@ window.DOSYAGNENNIA = {
     { id: "vsevydiuche-oko", nazva: "Всевидюче око", opys: "Самому знайти 10 пасхалок сайту.", ryven: "legenda", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Шукайте все.", znak: "eye" }
   ]
 };
+
+// Кожне досягнення має свою картинку: img/dosyagnennia/<id>.webp (намальовані для простору, 103 шт.)
+(function (D) {
+  if (!D) return;
+  (D.spysok || []).concat(D.osobysti || []).forEach(function (a) { if (!a.ikonka) a.ikonka = "img/dosyagnennia/" + a.id + ".webp"; });
+})(window.DOSYAGNENNIA);

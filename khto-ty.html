@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест «Хто ти в просторі?» · Молодіжний простір «Повір у себе»</title>
+<meta name="description" content="12 характерів простору: хто ти — Іскра, Капітан, Мрійник чи Техномаг? Пройди тест за 2 хвилини і поділись карткою в сторіз.">
+<meta property="og:title" content="Тест «Хто ти в просторі?» · Молодіжний простір «Повір у себе»">
+<meta property="og:description" content="12 характерів простору: хто ти — Іскра, Капітан, Мрійник чи Техномаг? Пройди тест за 2 хвилини і поділись карткою в сторіз.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F6FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storinka.css?v=20261215t10">
+<style>
+  body { --bg: #F4F6FF; }
+
+  body { background: radial-gradient(60rem 36rem at 90% -10%, rgba(255, 201, 60, .35), transparent 60%), radial-gradient(50rem 30rem at -10% 110%, rgba(255, 92, 138, .25), transparent 60%), #F4F6FF; }
+  #kt { min-height: 70vh; padding-top: clamp(1.5rem, 5vw, 3.5rem); padding-bottom: 4rem; }
+  .btn.big { font-size: 1.15rem; padding: 1.1rem 2rem; }
+  .kt-btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
+  .kt-small { margin-top: 1rem; font-size: .9rem; opacity: .65; min-height: 1.4em; }
+  .kt-ref { display: inline-block; margin: 0 0 1rem; padding: .6rem 1rem; border-radius: 16px; background: #fff; font-weight: 700; box-shadow: 0 14px 30px -20px rgba(27, 37, 89, .6); }
+  /* старт */
+  .kt-start { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+  .kt-start h1 { font-size: clamp(2.3rem, 6.6vw, 4.8rem); font-weight: 900; letter-spacing: -.015em; }
+  .kt-start h1 em { font-style: normal; color: var(--pink); }
+  .kt-orbit { position: relative; aspect-ratio: 1; max-width: 30rem; width: 100%; margin: 0 auto; }
+  .kt-orbit::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; border: 2px dashed rgba(27, 37, 89, .2); animation: ktspin 40s linear infinite; }
+  .kt-o { position: absolute; left: 50%; top: 50%; width: 4.6rem; height: 4.6rem; margin: -2.3rem; border-radius: 50%; display: grid; place-items: center; font-size: 2.2rem; background: var(--c); box-shadow: 0 16px 30px -14px rgba(27, 37, 89, .6);
+    --a: calc(var(--i) * 60deg); transform: rotate(var(--a)) translate(min(13rem, 38vw)) rotate(calc(-1 * var(--a))); animation: ktfl 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.55s); }
+  @keyframes ktfl { 50% { margin-top: -2.8rem; } }
+  @keyframes ktspin { to { transform: rotate(360deg); } }
+  .kt-o { overflow: hidden; border: 4px solid #fff; }
+  .kt-o img { width: 100%; height: 100%; object-fit: cover; }
+  .kt-fan { position: absolute; inset: 21% 30%; display: grid; place-items: center; }
+  .kt-fan.has-hero { inset: 0; }
+  .kt-orbit:has(.has-hero) .kt-o, .kt-orbit:has(.has-hero)::before { display: none; }
+  .kt-orbit:has(.has-hero)::after { content: ""; position: absolute; inset: 10%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(218, 247, 103, .55), rgba(255, 92, 138, .18) 55%, transparent 70%); animation: ktglow 4s ease-in-out infinite; }
+  @keyframes ktglow { 50% { transform: scale(1.08); opacity: .8; } }
+  .kt-heroimg { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 26px 30px rgba(13, 20, 70, .35)); animation: ktfl 4s ease-in-out infinite; }
+  .kt-card3 { position: absolute; width: 100%; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 24px 40px -18px rgba(13, 20, 70, .55), 0 0 0 3px #fff;
+    transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), opacity .4s; }
+  .kt-card3 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .kt-card3::after { content: "?"; position: absolute; left: 31.3%; top: 66.7%; width: 37%; height: 20.9%; display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: clamp(1.4rem, 4vw, 2.6rem); color: var(--pink); }
+  .kt-fan.fast .kt-card3::after { font-size: 1.2rem; }
+  .kt-card3.c0 { transform: rotate(-16deg) translate(-34%, 6%) scale(.86); opacity: .85; }
+  .kt-card3.c1 { transform: rotate(14deg) translate(34%, 6%) scale(.86); opacity: .92; }
+  .kt-card3.c2 { transform: rotate(-2deg) translateY(-4%); z-index: 2; }
+  .kt-card3.out { transform: rotate(28deg) translate(140%, -30%) scale(.9); opacity: 0; }
+  .kt-fan.fast { position: relative; inset: auto; width: 7.5rem; height: 13.4rem; }
+  @keyframes ktblink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  /* питання */
+  .kt-q { max-width: 46rem; margin: 0 auto; }
+  .kt-top { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; margin-bottom: 1.6rem; }
+  .kt-back { border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; padding: .3rem 0; }
+  .kt-bar { height: .7rem; border-radius: 999px; background: rgba(27, 37, 89, .1); overflow: hidden; }
+  .kt-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--sun), var(--pink), var(--cobalt)); transition: width .5s var(--ease); }
+  .kt-num { font-family: var(--display); font-weight: 700; font-size: .9rem; }
+  .kt-card { animation: ktin .45s var(--ease) both; }
+  .kt-card.from-l { animation-name: ktinl; }
+  @keyframes ktin { from { opacity: 0; transform: translateX(40px); } }
+  @keyframes ktinl { from { opacity: 0; transform: translateX(-40px); } }
+  .kt-card h2 { font-size: clamp(1.5rem, 4.4vw, 2.4rem); margin-bottom: 1.4rem; }
+  .kt-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .kt-a { display: flex; align-items: center; gap: .9rem; text-align: left; padding: 1rem 1.1rem; border-radius: 20px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+    transition: transform .25s var(--ease), box-shadow .25s, background .25s; animation: ktup .45s var(--ease) both; animation-delay: var(--d); }
+  @keyframes ktup { from { opacity: 0; transform: translateY(14px); } }
+  .kt-a b { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border-radius: 12px; background: var(--chalk); font-family: var(--display); font-size: .9rem; transition: background .25s; }
+  .kt-a:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+  .kt-a:hover b { background: var(--sun); }
+  .kt-a.pick { background: var(--ink); color: #fff; transform: scale(.98); }
+  .kt-a.pick b { background: var(--lime); color: var(--ink); }
+  .kt-wait { display: grid; place-items: center; gap: 1rem; padding: 3rem 0; text-align: center; font-family: var(--display); font-weight: 700; }
+  .kt-wait .kt-fan { animation: ktpulse 1.4s ease-in-out infinite; }
+  @keyframes ktpulse { 50% { transform: scale(1.06); filter: drop-shadow(0 0 24px rgba(218, 247, 103, .9)); } }
+  /* результат */
+  .kt-res { --tx: var(--ink); }
+  .kt-hero { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.2rem, 4vw, 3rem); align-items: center; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 36px; background: linear-gradient(135deg, var(--c), var(--c2)); color: var(--tx); position: relative; overflow: hidden; }
+  .kt-res.fresh .kt-hero { animation: ktpop .8s var(--ease) both; }
+  @keyframes ktpop { from { opacity: 0; transform: scale(.9) rotate(-2deg); } }
+  .kt-big { display: grid; place-items: center; width: clamp(7rem, 20vw, 12rem); aspect-ratio: 1; border-radius: 50%; background: #fff; font-size: clamp(4rem, 11vw, 6.5rem); box-shadow: 0 0 0 14px rgba(255, 255, 255, .35); overflow: hidden; }
+  .kt-big.img img { width: 100%; height: 100%; object-fit: cover; }
+  .kt-res.fresh .kt-big { animation: ktbounce 1s .3s var(--ease) both; }
+  @keyframes ktbounce { from { transform: scale(0) rotate(-40deg); } }
+  .kt-ty { margin: 0; font-family: Caveat, cursive; font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 700; }
+  .kt-hero h1 { font-size: clamp(2.2rem, 7vw, 5rem); font-weight: 900; letter-spacing: -.015em; }
+  .kt-sl { margin: .7rem 0 0; font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; }
+  .kt-pct { margin: .9rem 0 0; display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .4); font-size: .9rem; font-weight: 700; }
+  .kt-pct:empty { display: none; }
+  .kt-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .kt-box { padding: 1.4rem; border-radius: 26px; background: #fff; box-shadow: 0 24px 50px -40px rgba(27, 37, 89, .6); }
+  .kt-box h3 { font-size: 1rem; margin-bottom: .7rem; }
+  .kt-box p { margin: 0; }
+  .kt-sy { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  .kt-sy li { display: flex; align-items: center; gap: .55rem; font-weight: 600; }
+  .kt-sy li::before { content: ""; width: .75rem; height: .75rem; border-radius: 4px; background: var(--c); transform: rotate(45deg); flex: none; }
+  .kt-para { display: flex; align-items: center; gap: .5rem; margin-top: .9rem !important; padding-top: .8rem; border-top: 1px dashed rgba(27, 37, 89, .2); font-weight: 700; }
+  .kt-share { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: clamp(1.2rem, 4vw, 3rem); align-items: center; margin-top: 2.5rem; padding: clamp(1.2rem, 4vw, 2.5rem); border-radius: 32px; background: var(--ink); color: #fff; }
+  .kt-prev canvas { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6); transform: rotate(-2deg); }
+  .kt-side h2 { font-size: clamp(1.5rem, 3.6vw, 2.3rem); }
+  .kt-side > p { opacity: .82; max-width: 44ch; }
+  .kt-side .btn.ghost { color: #fff; }
+  .kt-msg { min-height: 1.5em; margin: .9rem 0 0; font-weight: 600; color: var(--lime); }
+  .kt-pr { margin: .3rem 0 0; font-weight: 700; color: var(--sun); }
+  .kt-pr:empty { display: none; }
+  .kt-again { margin-top: 1.2rem; border: 0; background: none; color: #fff; opacity: .75; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; padding: 0; }
+  .kt-all { margin-top: 2.5rem; }
+  .kt-all h3 { margin-bottom: 1rem; }
+  .kt-all-g { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .7rem; }
+  .kt-mini { display: grid; justify-items: center; gap: .3rem; padding: 1rem .5rem; border-radius: 20px; background: #fff; text-align: center; border: 3px solid transparent; }
+  .kt-mini span { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--c); font-size: 1.6rem; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 10px 20px -10px var(--c); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .kt-mini span img { width: 100%; height: 100%; object-fit: cover; }
+  .kt-mini:hover span { transform: scale(1.12) rotate(-6deg); }
+  .kt-mini b { font-size: .85rem; line-height: 1.2; }
+  .kt-mini small { font-size: .8rem; opacity: .6; min-height: 1.2em; }
+  .kt-mini.me { border-color: var(--ink); }
+  @media (max-width: 860px) { .kt-start { grid-template-columns: 1fr; } .kt-orbit { max-width: 20rem; } .kt-o { width: 3.6rem; height: 3.6rem; margin: -1.8rem; font-size: 1.7rem; transform: rotate(var(--a)) translate(8.6rem) rotate(calc(-1 * var(--a))); } .kt-grid { grid-template-columns: 1fr; } .kt-share { grid-template-columns: 1fr; } .kt-prev { max-width: 15rem; margin: 0 auto; } .kt-all-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kt-opts { grid-template-columns: 1fr; } .kt-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; } .kt-o { transform: rotate(var(--a)) translate(7.4rem) rotate(calc(-1 * var(--a))); } .kt-orbit { max-width: 17rem; } .kt-share .btn { width: 100%; } }
+
+</style>
+</head>
+<body>
+<div class="ruh-bg" aria-hidden="true"><i style="--c:#FFE27A;--t:22s"></i><i style="--c:#FFC6D6;--t:29s"></i><i style="--c:#C9D2FF;--t:36s"></i></div>
+<header class="shapka">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
+    <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
+  </div>
+</header>
+<main>
+<div class="wrap" id="kt"></div>
+</main>
+<footer class="pidval">
+  <div class="wrap">
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Простір, де ідеї молоді стають справами</small></span>
+    <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
+  </div>
+</footer>
+<script src="dani.js?v=20261215t10"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
+<script src="pashalky.js?v=20261215t10"></script>
+<script src="akaunt.js?v=20261215t10"></script>
+<script src="menu.js?v=20261215t10"></script>
+<script src="ruh.js?v=20261215t10"></script>
+<script src="spilne.js?v=20261215t10"></script>
+<script src="qrcode.js?v=20261215t10"></script>
+<script src="khto-ty.js?v=20261215t10"></script>
+<script>
+(function () {
+
+})();
+</script>
+</body>
+</html>

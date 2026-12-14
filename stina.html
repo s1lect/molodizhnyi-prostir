@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стіна подяк · Молодіжний простір «Повір у себе»</title>
+<meta name="description" content="Стіна подяк молодіжного простору «Повір у себе»: скажіть «дякую» тим, хто поруч.">
+<meta property="og:title" content="Стіна подяк · Молодіжний простір «Повір у себе»">
+<meta property="og:description" content="Стіна подяк молодіжного простору «Повір у себе»: скажіть «дякую» тим, хто поруч.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF4EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storinka.css?v=20261215t10">
+<style>
+  body { --bg: #FFF4EC; }
+
+  body { background: #FFF4EC; }
+  .shapka { background: rgba(255, 244, 236, .78); }
+  .hero { padding-bottom: 1rem; }
+  .hero .glow { --gc: #FF8FB0; }
+  .hero h1 { font-size: clamp(2.6rem, 9vw, 7rem); line-height: .95; letter-spacing: -.03em; }
+  .hero h1 em { font-style: normal; color: var(--pink); display: inline-block; }
+  .st-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: end; }
+  .floaters { position: relative; height: 100%; min-height: 16rem; }
+  .floaters span { position: absolute; font-size: var(--s, 3rem); animation: fl var(--t, 7s) ease-in-out infinite; animation-delay: var(--dl, 0s); filter: drop-shadow(0 14px 18px rgba(255, 92, 138, .35)); }
+  @keyframes fl { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-26px) rotate(10deg); } }
+  .stats { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.8rem; }
+  .stat { min-width: 9.5rem; padding: 1rem 1.2rem; border-radius: 22px; background: #fff; box-shadow: 0 20px 40px -30px rgba(27, 37, 89, .6); }
+  .stat b { display: block; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; color: var(--pink); }
+  .stat span { font-size: .85rem; font-weight: 600; opacity: .7; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.6rem; }
+  .btn.pink { background: var(--pink); color: #fff; font-size: 1.1rem; padding: 1.1rem 1.8rem; box-shadow: 0 18px 30px -16px rgba(255, 92, 138, .9); }
+  .tick-wrap { position: relative; height: 8.5rem; margin: 1.5rem 0 1rem; }
+  .tick-wrap .ticker { position: absolute; left: -2rem; right: -2rem; top: 1.6rem; }
+  .tick-wrap .ticker.rev { --tk: var(--pink); --tr: 2deg; --tka: #fff; top: 2.6rem; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 2rem 0 1.4rem; }
+  .bar h2 { font-size: clamp(1.4rem, 3.4vw, 2.2rem); }
+  /* найтепліша */
+  .top { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; align-items: center; margin: 0 0 2.4rem; padding: clamp(1.4rem, 4vw, 2.6rem); border-radius: 34px; color: #fff;
+    background: radial-gradient(30rem 18rem at 100% 0%, rgba(255, 201, 60, .55), transparent 60%), linear-gradient(130deg, #FF5C8A, #FF8870); box-shadow: 0 40px 70px -40px rgba(255, 92, 138, .9); }
+  .top .q { font-family: Caveat, cursive; font-size: clamp(1.9rem, 4.6vw, 3.2rem); line-height: 1.05; margin: .3rem 0 .8rem; }
+  .top small { display: inline-flex; gap: .4rem; padding: .3rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .25); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .75rem; }
+  .top .crown { font-size: clamp(3.4rem, 9vw, 6rem); animation: fl 5s ease-in-out infinite; }
+  .top cite { font-style: normal; font-weight: 700; opacity: .9; }
+  /* стіна */
+  .wall { columns: 4 15rem; column-gap: 1.6rem; }
+  .note { --r: -1.5deg; position: relative; break-inside: avoid; margin: 0 0 1.9rem; padding: 1.7rem 1.3rem 1rem; border-radius: 6px 6px 26px 6px; background: var(--c); box-shadow: 0 26px 34px -24px rgba(27, 37, 89, .6); rotate: var(--r); transition: rotate .5s var(--ease), box-shadow .4s, scale .4s var(--ease); }
+  .note:hover { rotate: 0deg; scale: 1.03; z-index: 2; box-shadow: 0 40px 50px -28px rgba(27, 37, 89, .7); }
+  .note::before { content: ""; position: absolute; top: -13px; left: 50%; width: 5.8rem; height: 1.7rem; margin-left: -2.9rem; background: rgba(255, 255, 255, .6); rotate: calc(var(--r) * -2); box-shadow: 0 2px 6px rgba(0, 0, 0, .07); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .note .to { display: inline-block; padding: .15rem .6rem; border-radius: 999px; background: rgba(255, 255, 255, .55); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .5rem; }
+  .note p { margin: 0; font-family: Caveat, cursive; font-size: 1.65rem; line-height: 1.15; white-space: pre-line; overflow-wrap: anywhere; }
+  .note .ft { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: 1rem; font-size: .85rem; }
+  .note cite { font-style: normal; font-weight: 700; }
+  .note time { display: block; font-size: .75rem; opacity: .6; }
+  .hrt { display: inline-flex; align-items: center; gap: .35rem; border: 0; border-radius: 999px; padding: .4rem .75rem; background: rgba(255, 255, 255, .7); color: var(--ink); font: inherit; font-weight: 800; font-size: .85rem; cursor: pointer; transition: transform .2s, background .3s, color .3s; }
+  .hrt svg { width: 1.05rem; height: 1.05rem; transition: transform .4s cubic-bezier(.3, 1.8, .5, 1); }
+  .hrt:hover svg { transform: scale(1.25); }
+  .hrt.on { background: var(--pink); color: #fff; }
+  .hrt.on svg { fill: currentColor; }
+  .hrt.pop svg { animation: hp .6s cubic-bezier(.3, 1.8, .5, 1); }
+  @keyframes hp { 30% { transform: scale(1.8) rotate(-12deg); } }
+  .empty-w { text-align: center; padding: 3rem 1rem; }
+  .env { width: 8rem; height: 5.5rem; margin: 0 auto 1.4rem; position: relative; border-radius: 10px; background: #FFC6D6; animation: fl 4s ease-in-out infinite; }
+  .env::before { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 60%); background: #FF8FB0; border-radius: 10px 10px 0 0; }
+  .env::after { content: "💌"; position: absolute; left: 50%; top: -1.8rem; translate: -50% 0; font-size: 2rem; animation: fl 3s ease-in-out infinite reverse; }
+  .sent { padding: 1rem 1.2rem; border-radius: 16px; background: #E8FFF4; font-weight: 600; }
+  @media (max-width: 760px) { .st-grid { grid-template-columns: 1fr; } .floaters { min-height: 7rem; position: absolute; inset: 0; opacity: .28; pointer-events: none; } .top { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+<div class="ruh-bg" aria-hidden="true"><i style="--c:#FFC6D6;--t:22s"></i><i style="--c:#FFE27A;--t:29s"></i><i style="--c:#FF8FB0;--t:36s"></i></div>
+<header class="shapka">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
+    <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
+  </div>
+</header>
+<main>
+
+<section class="hero"><span class="glow" aria-hidden="true"></span><div class="wrap st-grid">
+  <div>
+    <p class="kicker rv"><i style="--k:var(--pink)"></i>Стіна подяк</p>
+    <h1 data-split>Скажіть <em>«дякую»</em> голосно</h1>
+    <p class="lead rv" style="--d:.5s">Вчителю, другові, сусідці, волонтерам чи команді простору. Добре слово робить громаду теплішою, а тут його побачать усі.</p>
+    <div class="cta-row rv" style="--d:.65s"><button class="btn pink" type="button" id="write"></button></div>
+    <div class="stats">
+      <div class="stat" data-ruh="zoom"><b class="big-num" id="n1">0</b><span>подяк на стіні</span></div>
+      <div class="stat" data-ruh="zoom"><b class="big-num" id="n2">0</b><span>сердечок підтримки</span></div>
+    </div>
+  </div>
+  <div class="floaters" aria-hidden="true">
+    <span style="left:8%;top:6%;--s:4.2rem;--t:6s">💌</span><span style="left:58%;top:0;--s:3rem;--t:7.5s;--dl:-2s">💛</span>
+    <span style="left:30%;top:42%;--s:5.4rem;--t:8s;--dl:-1s">💖</span><span style="left:74%;top:48%;--s:3.4rem;--t:6.5s;--dl:-3s">✨</span>
+    <span style="left:12%;top:72%;--s:2.6rem;--t:7s;--dl:-4s">🌷</span><span style="left:52%;top:80%;--s:3.2rem;--t:9s;--dl:-2.5s">🤝</span>
+  </div>
+</div></section>
+<div class="tick-wrap" aria-hidden="true">
+  <div class="ticker"><div><span>дякую</span><span>thank you</span><span>merci</span><span>gracias</span><span>danke</span><span>grazie</span><span>obrigado</span><span>dziękuję</span><span>дякую</span><span>thank you</span><span>merci</span><span>gracias</span><span>danke</span><span>grazie</span><span>obrigado</span><span>dziękuję</span></div></div>
+  <div class="ticker rev"><div><span>ти неймовірний</span><span>ти неймовірна</span><span>ми поруч</span><span>разом сильніші</span><span>повір у себе</span><span>ти неймовірний</span><span>ти неймовірна</span><span>ми поруч</span><span>разом сильніші</span><span>повір у себе</span></div></div>
+</div>
+<section><div class="wrap">
+  <div id="topbox"></div>
+  <div class="bar"><h2 data-split>Усі подяки</h2><div class="pills" id="sort"><button type="button" data-s="new" aria-pressed="true">✨ Нові</button><button type="button" data-s="hot" aria-pressed="false">💖 Найтепліші</button></div></div>
+  <div class="wall" id="wall"><p class="loading">Завантажуємо подяки…</p></div>
+</div></section>
+
+</main>
+<footer class="pidval">
+  <div class="wrap">
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Простір, де ідеї молоді стають справами</small></span>
+    <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
+  </div>
+</footer>
+<script src="dani.js?v=20261215t10"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
+<script src="pashalky.js?v=20261215t10"></script>
+<script src="akaunt.js?v=20261215t10"></script>
+<script src="menu.js?v=20261215t10"></script>
+<script src="ruh.js?v=20261215t10"></script>
+<script src="spilne.js?v=20261215t10"></script>
+<script>
+(function () {
+
+  var el = S.el, pl = S.pl;
+  var COLS = ["#FFE27A", "#B9F0DD", "#FFC6D6", "#E9FF9A", "#FFD1C4", "#D6DEFF"];
+  var all = [], sort = "new", first = true;
+  document.getElementById("write").innerHTML = S.ic("heart") + "<span>Написати подяку</span>";
+  function liked() { try { return JSON.parse(localStorage.getItem("prostir-serdechka")) || {}; } catch (e) { return {}; } }
+  function note(x, i, mine) {
+    var n = el("article", "note"); n.dataset.key = x.id;
+    n.style.setProperty("--c", COLS[(x.id.charCodeAt(0) + x.id.charCodeAt(1)) % COLS.length]);
+    var r = ((x.id.charCodeAt(2) % 7) - 3) * .7; n.style.setProperty("--r", r + "deg"); n.style.setProperty("--r0", (r * 4) + "deg");
+    n.setAttribute("data-ruh", "tilt"); n.setAttribute("data-tilt", "");
+    if (x.kat) n.appendChild(el("span", "to", "Для: " + x.kat));
+    n.appendChild(el("p", "", x.tekst));
+    var ft = el("div", "ft"), who = el("div");
+    who.appendChild(el("cite", "", x.vid ? "— " + x.vid : "— анонімно"));
+    who.appendChild(el("time", "", S.tomu(x.koly)));
+    ft.appendChild(who);
+    var h = el("button", "hrt" + (mine[x.id] ? " on" : "")); h.type = "button";
+    h.setAttribute("aria-label", "Підтримати сердечком");
+    h.innerHTML = S.ic("heart") + "<span>" + (x.serdechka || "") + "</span>";
+    h.addEventListener("click", function (e) {
+      var was = h.classList.contains("on");
+      h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop");
+      if (!was && window.RUH) RUH.burst(e.clientX, e.clientY, { emoji: ["💖", "💛", "💗", "✨"], n: 14 });
+      h.classList.toggle("on", !was); x.serdechka = Math.max(0, (x.serdechka || 0) + (was ? -1 : 1)); h.querySelector("span").textContent = x.serdechka || ""; totals();
+      S.post({ a: "serdechko", id: x.id, prystrii: S.prystrii() }).then(function (j) {
+        if (!j || !j.ok) return;
+        var m = liked(); if (j.je) m[x.id] = 1; else delete m[x.id];
+        try { localStorage.setItem("prostir-serdechka", JSON.stringify(m)); } catch (e2) {}
+        h.classList.toggle("on", j.je); x.serdechka = j.n || 0; h.querySelector("span").textContent = j.n || ""; totals();
+      });
+    });
+    ft.appendChild(h); n.appendChild(ft);
+    S.adminTools(n, x, "podyaka", function (kind) {
+      if (kind === "edit") { var nn = note(x, i, liked()); nn.classList.add("in"); n.replaceWith(nn); return; }
+      all = all.filter(function (q) { return q.id !== x.id; }); first = false; render(); topNote();
+    });
+    return n;
+  }
+  function totals() {
+    var hs = all.reduce(function (a, x) { return a + (x.serdechka || 0); }, 0);
+    if (first) { RUH.count(document.getElementById("n1"), all.length); RUH.count(document.getElementById("n2"), hs); }
+    else { document.getElementById("n1").textContent = all.length; document.getElementById("n2").textContent = hs; }
+  }
+  function topNote() {
+    var box = document.getElementById("topbox"); box.innerHTML = "";
+    var t = all.slice().sort(function (a, b) { return (b.serdechka || 0) - (a.serdechka || 0); })[0];
+    if (!t || !t.serdechka) return;
+    var c = el("div", "top"); c.setAttribute("data-ruh", "zoom"); c.setAttribute("data-tilt", "");
+    c.appendChild(el("span", "crown", "💖"));
+    var tx = el("div"); tx.appendChild(el("small", "", "Найтепліша подяка · " + t.serdechka + " " + pl(t.serdechka, "сердечко", "сердечка", "сердечок")));
+    tx.appendChild(el("p", "q", "«" + t.tekst + "»")); tx.appendChild(el("cite", "", (t.vid ? "— " + t.vid : "— анонімно") + (t.kat ? " · для: " + t.kat : "")));
+    c.appendChild(tx); box.appendChild(c);
+  }
+  function render() {
+    var w = document.getElementById("wall");
+    totals();
+    if (!all.length) { w.style.columns = "auto"; w.innerHTML = ""; var e = el("div", "empty-w"); e.appendChild(el("div", "env")); e.appendChild(el("b", "big-num", "Стіна чекає першої подяки")); e.appendChild(el("p", "", "Напишіть її, і вона з'явиться тут після перевірки.")); w.appendChild(e); first = false; return; }
+    w.style.columns = "";
+    var mine = liked();
+    var list = all.slice().sort(sort === "hot" ? function (a, b) { return (b.serdechka || 0) - (a.serdechka || 0) || b.koly - a.koly; } : function (a, b) { return b.koly - a.koly; });
+    RUH.flip(w, function () {
+      var keep = {}; Array.prototype.forEach.call(w.children, function (c) { if (c.dataset.key) keep[c.dataset.key] = c; });
+      w.innerHTML = "";
+      list.forEach(function (x, i) { w.appendChild(keep[x.id] || note(x, i, mine)); });
+    });
+    if (first) topNote();
+    first = false;
+  }
+  document.getElementById("sort").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; sort = b.dataset.s;
+    this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    render();
+  });
+  function load() { S.get("dopysy", "&typ=podyaka").then(function (j) { if (j && j.ok) { all = j.dopysy || []; render(); } else if (!S.apiOk) { all = []; render(); } }); }
+  load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
+  document.getElementById("write").addEventListener("click", function () {
+    S.modal("Ваша подяка 💌", function (c, close) {
+      c.appendChild(el("p", "", "Подяка з'явиться на стіні після перевірки адміном."));
+      var f = el("form"); f.noValidate = true;
+      var tomu = S.field(f, "Кому дякуєте", "kat", "text", { max: 30, ph: "Наприклад: пані Олені, команді простору" });
+      var t = S.field(f, "Ваша подяка", "tekst", "textarea", { max: 600, ph: "Дякую за…" });
+      var u = window.AKAUNT && window.AKAUNT.ya && window.AKAUNT.ya();
+      var vid = S.field(f, "Підпис (необов'язково)", "imia", "text", { max: 60, ph: "Ім'я або залиште порожнім" });
+      if (u) vid.value = u.imia;
+      var hp = S.honey(f);
+      var b = el("button", "btn pink", "Надіслати подяку"); b.type = "submit"; f.appendChild(b);
+      var st = el("p", "status"); f.appendChild(st);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (t.value.trim().length < 5) { st.textContent = "Напишіть хоча б кілька слів"; t.focus(); return; }
+        b.disabled = true; st.textContent = "Надсилаємо…";
+        S.post({ a: "dopys", typ: "podyaka", tekst: t.value.trim(), imia: vid.value.trim(), kat: tomu.value.trim(), _honey: hp.value }).then(function (j) {
+          b.disabled = false;
+          if (!j || !j.ok) { st.textContent = (j && j.message) || "Не вдалося надіслати"; return; }
+          f.innerHTML = ""; f.appendChild(el("p", "sent", "Дякуємо! 💌 Подяка з'явиться на стіні, щойно адмін її перегляне."));
+          RUH.confetti(); setTimeout(close, 2600);
+        });
+      });
+      c.appendChild(f);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Медіакуток · Молодіжний простір «Повір у себе»</title>
+<meta name="description" content="Статті, інтерв'ю й репортажі молоді Степанівки про життя простору «Повір у себе».">
+<meta property="og:title" content="Медіакуток · Молодіжний простір «Повір у себе»">
+<meta property="og:description" content="Статті, інтерв'ю й репортажі молоді Степанівки про життя простору «Повір у себе».">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFCF3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storinka.css?v=20261215t10">
+<style>
+  body { --bg: #FFFCF3; }
+
+  body { background: #FFFCF3; }
+  .shapka { background: rgba(255, 252, 243, .86); }
+  .m-hero { padding: clamp(2rem, 6vw, 4rem) 0 1.4rem; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+  .m-hero h1 { font-size: clamp(2.3rem, 7vw, 5rem); font-weight: 900; letter-spacing: -.02em; line-height: .95; }
+  .m-hero h1 em { font-style: normal; color: var(--pink); }
+  .m-hero p { max-width: 40ch; margin: 0; opacity: .75; }
+  .rub { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.6rem; }
+  .rub button { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: .45rem 1rem; font: inherit; font-weight: 600; cursor: pointer; }
+  .rub button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .cov { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--c, var(--cobalt)); }
+  .cov img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cov i { font-style: normal; font-size: clamp(3rem, 9vw, 6rem); filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .25)); }
+  .cov::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(26rem 14rem at 85% 10%, rgba(255, 255, 255, .28), transparent 60%); }
+  .top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0; border-radius: 30px; overflow: hidden; background: var(--ink); color: #fff; text-decoration: none; margin-bottom: 1.4rem; transition: transform .35s var(--ease); }
+  .top:hover { transform: translateY(-4px); }
+  .top .cov { min-height: 22rem; }
+  .top .tx { padding: clamp(1.4rem, 4vw, 2.6rem); display: flex; flex-direction: column; justify-content: center; gap: .8rem; }
+  .top h2 { font-size: clamp(1.5rem, 3.6vw, 2.4rem); }
+  .meta { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .85rem; opacity: .75; font-weight: 600; }
+  .tag { display: inline-block; align-self: flex-start; padding: .25rem .7rem; border-radius: 999px; background: var(--sun); color: var(--ink); font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+  .card-a { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 24px 50px -36px rgba(27, 37, 89, .55); transition: transform .3s var(--ease), box-shadow .3s; }
+  .card-a:hover { transform: translateY(-4px) rotate(-.3deg); box-shadow: 0 30px 60px -30px rgba(27, 37, 89, .6); }
+  .card-a .cov { aspect-ratio: 16 / 10; }
+  .card-a .tx { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
+  .card-a h3 { font-size: 1.1rem; }
+  .card-a p { margin: 0; opacity: .75; font-size: .95rem; }
+  .card-a .meta { margin-top: auto; }
+  .m-empty { padding: 3rem 1.5rem; border-radius: 28px; border: 3px dashed rgba(27, 37, 89, .18); text-align: center; }
+  .m-empty b { display: block; font-family: var(--display); font-size: 1.4rem; margin-bottom: .5rem; }
+  /* стаття */
+  .prog { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 60; background: linear-gradient(90deg, var(--lime), var(--sun), var(--pink)); }
+  .art { max-width: 46rem; margin: 0 auto; padding: 1.5rem 0 4rem; }
+  .back { display: inline-flex; gap: .4rem; margin: .5rem 0 1.4rem; font-weight: 700; text-decoration: none; }
+  .art h1 { font-size: clamp(1.9rem, 5.4vw, 3.4rem); font-weight: 900; letter-spacing: -.015em; margin: .7rem 0 .9rem; }
+  .art .lead { font-size: 1.2rem; opacity: .8; margin: 0 0 1.4rem; }
+  .art .cov { aspect-ratio: 16 / 9; border-radius: 26px; margin: 1.4rem 0 2rem; }
+  .body { font-size: 1.12rem; line-height: 1.75; }
+  .body h2, .body h3 { margin: 2rem 0 .8rem; }
+  .body h2 { font-size: 1.5rem; } .body h3 { font-size: 1.2rem; }
+  .body p { margin: 0 0 1.1rem; }
+  .body a { color: var(--cobalt); font-weight: 600; }
+  .body ul { padding-left: 1.2rem; margin: 0 0 1.1rem; }
+  .body li { margin: .3rem 0; }
+  .body li::marker { color: var(--pink); }
+  .body blockquote { margin: 1.6rem 0; padding: 1rem 1.3rem; border-left: 6px solid var(--sun); background: #fff; border-radius: 0 18px 18px 0; font-family: Caveat, cursive; font-size: 1.6rem; line-height: 1.3; }
+  .body figure { margin: 1.6rem 0; }
+  .body figure img { width: 100%; border-radius: 20px; display: block; }
+  .body figcaption { margin-top: .5rem; font-size: .9rem; opacity: .65; text-align: center; }
+  .end { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.4rem; border-top: 2px dashed rgba(27, 37, 89, .2); }
+  .more-h { margin: 3rem 0 1rem; font-size: 1.3rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .top { grid-template-columns: 1fr; } .top .cov { min-height: 14rem; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+<div class="ruh-bg" aria-hidden="true"><i style="--c:#FFC6D6;--t:22s"></i><i style="--c:#FFE27A;--t:29s"></i><i style="--c:#C9D2FF;--t:36s"></i></div>
+<header class="shapka">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
+    <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
+  </div>
+</header>
+<main>
+<div class="prog" id="prog"></div><div class="wrap" id="m"></div>
+</main>
+<footer class="pidval">
+  <div class="wrap">
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Простір, де ідеї молоді стають справами</small></span>
+    <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
+  </div>
+</footer>
+<script src="dani.js?v=20261215t10"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
+<script src="pashalky.js?v=20261215t10"></script>
+<script src="akaunt.js?v=20261215t10"></script>
+<script src="menu.js?v=20261215t10"></script>
+<script src="ruh.js?v=20261215t10"></script>
+<script src="spilne.js?v=20261215t10"></script>
+<script src="tekst.js?v=20261215t10"></script>
+<script>
+(function () {
+
+  var el = S.el, T = window.TEKST, box = document.getElementById("m");
+  var KOL = { sun: "#FFC93C", mint: "#8FE0C6", pink: "#FF5C8A", lime: "#DAF767", coral: "#FF8870", cobalt: "#2B3FD6" };
+  var all = [], rub = "";
+  function dt(t) { return new Date(t).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }); }
+  function cover(a) {
+    var c = el("div", "cov"); c.style.setProperty("--c", KOL[a.kolir] || a.kolir || "#2B3FD6");
+    c.appendChild(el("i", "", a.znak || "📰"));
+    var u = T.safeUrl(a.obkl); if (u) { var im = el("img"); im.src = u; im.alt = ""; im.loading = "lazy"; im.onerror = function () { im.remove(); }; c.appendChild(im); }
+    return c;
+  }
+  function meta(a) { var m = el("div", "meta"); m.appendChild(el("span", "", dt(a.data))); m.appendChild(el("span", "", T.chas(a.tekst) + " хв читання")); if (a.avtor) m.appendChild(el("span", "", "✍ " + a.avtor)); return m; }
+  function list() {
+    document.title = "Медіакуток · Молодіжний простір «Повір у себе»";
+    box.innerHTML = "";
+    var h = el("div", "m-hero rv"); h.innerHTML = '<div><span class="kicker"><i style="--k:var(--pink)"></i>Медіакуток</span><h1 data-split>Історії <em>простору</em></h1></div>';
+    h.appendChild(el("p", "", "Статті, інтерв'ю й репортажі, які пише молодь Степанівки: про події, людей і ідеї нашого простору."));
+    box.appendChild(h);
+    if (!all.length) { var e = el("div", "m-empty"); e.appendChild(el("b", "", "Перші статті вже пишуться ✍️")); e.appendChild(document.createTextNode("Скоро тут з'являться історії простору. Хочете писати для Медіакутка? Напишіть команді!")); box.appendChild(e); return; }
+    var rs = all.map(function (a) { return a.rubryka; }).filter(function (x, i, z) { return x && z.indexOf(x) === i; });
+    if (rs.length > 1) {
+      var r = el("div", "rub");
+      [""].concat(rs).forEach(function (x) { var b = el("button", "", x || "Усі"); b.type = "button"; b.setAttribute("aria-pressed", String(x === rub)); b.addEventListener("click", function () { rub = x; list(); }); r.appendChild(b); });
+      box.appendChild(r);
+    }
+    var L = all.filter(function (a) { return !rub || a.rubryka === rub; });
+    var f = L[0];
+    var top = el("a", "top"); top.setAttribute("data-ruh", "zoom"); top.setAttribute("data-tilt", ""); top.href = "?s=" + f.id; top.appendChild(cover(f));
+    var tx = el("div", "tx"); if (f.rubryka) tx.appendChild(el("span", "tag", f.rubryka)); tx.appendChild(el("h2", "", f.nazva)); if (f.anons) tx.appendChild(el("p", "", f.anons)); tx.appendChild(meta(f));
+    top.appendChild(tx); box.appendChild(top);
+    var g = el("div", "grid");
+    L.slice(1).forEach(function (a) { g.appendChild(card(a)); });
+    box.appendChild(g);
+  }
+  function card(a) {
+    var c = el("a", "card-a"); c.setAttribute("data-ruh", "tilt"); c.setAttribute("data-tilt", ""); c.href = "?s=" + a.id; c.appendChild(cover(a));
+    var tx = el("div", "tx"); if (a.rubryka) tx.appendChild(el("span", "tag", a.rubryka)); tx.appendChild(el("h3", "", a.nazva)); if (a.anons) tx.appendChild(el("p", "", a.anons)); tx.appendChild(meta(a));
+    c.appendChild(tx); return c;
+  }
+  function show(id) {
+    var a = all.filter(function (x) { return x.id === id; })[0];
+    if (!a) return list();
+    document.title = a.nazva + " · Медіакуток";
+    box.innerHTML = "";
+    var ar = el("article", "art");
+    var bk = el("a", "back", "← Усі статті"); bk.href = location.pathname; ar.appendChild(bk);
+    if (a.rubryka) ar.appendChild(el("span", "tag", a.rubryka));
+    var h1 = el("h1", "", a.nazva); h1.setAttribute("data-split", ""); ar.appendChild(h1);
+    if (a.anons) ar.appendChild(el("p", "lead", a.anons));
+    ar.appendChild(meta(a));
+    ar.appendChild(cover(a));
+    var b = el("div", "body"); b.innerHTML = T.render(a.tekst); ar.appendChild(b);
+    var end = el("div", "end"); end.appendChild(el("span", "", "Дякуємо, що дочитали 💛"));
+    var sh = el("button", "btn sun", "Поділитися"); sh.type = "button";
+    sh.addEventListener("click", function () { var u = location.origin + location.pathname + "?s=" + a.id; if (navigator.share) navigator.share({ title: a.nazva, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { sh.textContent = "Посилання скопійовано ✓"; }); });
+    end.appendChild(sh); ar.appendChild(end);
+    var other = all.filter(function (x) { return x.id !== a.id; }).slice(0, 3);
+    if (other.length) { ar.appendChild(el("h2", "more-h", "Читайте також")); var g = el("div", "grid"); other.forEach(function (o) { g.appendChild(card(o)); }); ar.appendChild(g); }
+    box.appendChild(ar);
+    window.scrollTo(0, 0);
+  }
+  var prog = document.getElementById("prog");
+  window.addEventListener("scroll", function () { var h = document.documentElement; prog.style.width = (/\?s=/.test(location.search) ? Math.min(100, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) : 0) + "%"; }, { passive: true });
+  function route() { var id = new URLSearchParams(location.search).get("s"); if (id) show(id); else list(); }
+  box.innerHTML = '<p class="loading">Завантажую статті…</p>';
+  S.get("statti").then(function (j) { all = (j && j.ok && j.statti) || []; route(); });
+
+})();
+</script>
+</body>
+</html>
