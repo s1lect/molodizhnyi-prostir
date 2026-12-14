@@ -25,7 +25,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("calm")==="1")document.documentElement.classList.add("calm");}catch(e){}</script>
 <style>
   :root {
@@ -43,6 +43,7 @@
     --body: "Golos Text", "Segoe UI", Arial, sans-serif;
     --ease: cubic-bezier(.2, .8, .2, 1);
     --wrap: 74rem;
+    --night: #0D1446;
   }
   @view-transition { navigation: auto; }
   @keyframes vt-out { to { opacity: 0; transform: scale(.94); } }
@@ -777,6 +778,204 @@
     .pf-dot { width: 1.75rem; height: 1.75rem; }
     .pf-dot[aria-current="true"] { width: 2.5rem; }
   }
+
+  /* ---------- Капсула часу ---------- */
+  body[data-theme="night"] { --bg: var(--night); --fg: #fff; }
+  .kaps { position: relative; isolation: isolate; overflow: hidden; --lime: #DAF767; --coral: #FF8870; }
+  .kaps-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(55rem 32rem at 82% 18%, rgba(43, 63, 214, .55), transparent 70%),
+      radial-gradient(40rem 26rem at 8% 92%, rgba(255, 136, 112, .16), transparent 70%),
+      radial-gradient(30rem 20rem at 50% 60%, rgba(218, 247, 103, .07), transparent 70%);
+    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 85%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 85%, transparent); }
+  .kaps-sky::before, .kaps-sky::after { content: ""; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 18px 26px, #fff 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 120px 80px, #fff 50%, transparent 52%),
+      radial-gradient(2px 2px at 200px 150px, #DAF767 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 70px 170px, #fff 50%, transparent 52%),
+      radial-gradient(1.6px 1.6px at 160px 20px, #FFC4B7 50%, transparent 52%);
+    background-size: 230px 190px; opacity: .75; animation: k-twinkle 3.6s ease-in-out infinite alternate; }
+  .kaps-sky::after { background-size: 310px 260px; background-position: 90px 60px; opacity: .45; animation-delay: -1.8s; }
+  @keyframes k-twinkle { from { opacity: .25; } to { opacity: .85; } }
+
+  .kaps-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2rem 4rem; align-items: center; }
+  .kaps-kicker { display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 1.4rem; padding: .45rem 1rem .45rem .8rem; border-radius: 999px;
+    background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); font-weight: 600; font-size: .92rem; }
+  .kaps-kicker i { width: .65rem; height: .65rem; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(218, 247, 103, .7); animation: k-ping 1.8s ease-out infinite; }
+  .kaps[data-stan="zakryto"] .kaps-kicker i { background: var(--coral); box-shadow: 0 0 0 0 rgba(255, 136, 112, .7); }
+  .kaps[data-stan="vidkryto"] .kaps-kicker i { background: var(--sun); }
+  @keyframes k-ping { 70% { box-shadow: 0 0 0 .7rem rgba(218, 247, 103, 0); } 100% { box-shadow: 0 0 0 0 rgba(218, 247, 103, 0); } }
+  .kaps h2 em { font-style: normal; color: var(--lime); }
+  .kaps-lead { max-width: 50ch; margin: 1.3rem 0 2.2rem; opacity: .9; }
+  .kaps-lead b { color: var(--lime); font-weight: 600; }
+
+  .kaps-label { margin: 0 0 .8rem; font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .kaps-timer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; perspective: 600px; }
+  .kaps-timer > div { position: relative; overflow: hidden; padding: 1.15rem .3rem .85rem; border-radius: 20px; text-align: center;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04)); border: 1px solid rgba(255, 255, 255, .2);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .kaps-timer > div::after { content: ""; position: absolute; left: 0; right: 0; top: 44%; height: 1px; background: rgba(0, 0, 0, .22); }
+  .kaps-timer > div:first-child { background: linear-gradient(180deg, #E6FF8A, #BFDD45); color: var(--ink); border-color: transparent; box-shadow: 0 18px 40px -18px rgba(218, 247, 103, .8); }
+  .kaps-timer b { display: flex; justify-content: center; font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4.2vw, 3.1rem); line-height: 1; font-variant-numeric: tabular-nums; }
+  .kaps-timer b i { font-style: normal; display: inline-block; min-width: .62em; }
+  .kaps-timer b i.flip { animation: k-flip .55s var(--ease); }
+  @keyframes k-flip { from { transform: translateY(-45%) rotateX(85deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .kaps-timer small { display: block; margin-top: .55rem; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+
+  .kaps-stats { display: none; align-items: center; gap: 1.4rem; }
+  .kaps-stats svg { width: 7.5rem; height: 7.5rem; flex: none; transform: rotate(-90deg); }
+  .kaps-stats circle { fill: none; stroke-width: 10; }
+  .kaps-stats .bg { stroke: rgba(255, 255, 255, .14); }
+  .kaps-stats .fg { stroke: var(--lime); stroke-linecap: round; stroke-dasharray: 302; stroke-dashoffset: calc(302 - 302 * var(--p, 0)); transition: stroke-dashoffset 2s var(--ease) .4s; }
+  .kaps-stats b { display: block; font-family: var(--display); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; }
+  .kaps-stats span { opacity: .85; }
+  .kaps[data-stan="vidkryto"] .kaps-timer { display: none; }
+  .kaps[data-stan="vidkryto"] .kaps-stats { display: flex; }
+
+  .kaps-line { margin-top: 1.8rem; }
+  .kaps-track { position: relative; height: 10px; border-radius: 999px;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 2px), rgba(255, 255, 255, .25) calc(100% / 12 - 2px) calc(100% / 12)), rgba(255, 255, 255, .1); }
+  .kaps-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); border-radius: inherit; background: linear-gradient(90deg, var(--lime), var(--coral)); transition: width 1.5s var(--ease); }
+  .kaps-mark { position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 2.1rem; height: 2.1rem; margin: -1.05rem 0 0 -1.05rem; border-radius: 50%;
+    display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: 0 0 0 5px rgba(218, 247, 103, .3), 0 8px 20px rgba(0, 0, 0, .3); transition: left 1.5s var(--ease); }
+  .kaps-mark svg { width: 1.15rem; height: 1.15rem; }
+  .kaps-ends { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; font-size: .9rem; }
+  .kaps-ends span:last-child { text-align: right; }
+  .kaps-ends small { display: block; opacity: .7; }
+  .kaps-ends b { font-family: var(--display); font-weight: 500; }
+  .kaps-pct { margin: .6rem 0 0; text-align: center; font-size: .9rem; opacity: .8; }
+
+  /* сама капсула */
+  .kaps-stage { position: relative; display: grid; justify-items: center; gap: 1rem; }
+  .kaps-svg { width: min(100%, 25rem); height: auto; overflow: visible; transition: transform .6s var(--ease); }
+  .kaps-in { margin: 0; padding: .55rem 1.2rem; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); font-weight: 500; }
+  .kaps-in b { font-family: var(--display); color: var(--lime); display: inline-block; }
+  .kaps-in b.pop { animation: k-pop .7s var(--ease); }
+  @keyframes k-pop { 40% { transform: scale(1.7); } }
+  .k-orbit { fill: none; stroke: rgba(218, 247, 103, .7); stroke-width: 2; stroke-dasharray: 2 13; stroke-linecap: round; animation: k-dash 6s linear infinite; }
+  .k-orbit-back { opacity: .45; }
+  @keyframes k-dash { to { stroke-dashoffset: -150; } }
+  .k-cap { transform-box: fill-box; transform-origin: 50% 100%; }
+  .kaps.gulp .k-cap { animation: k-gulp .9s var(--ease); }
+  @keyframes k-gulp { 30% { transform: scale(1.05, .95); } 60% { transform: scale(.97, 1.04); } }
+  .k-core { transition: opacity .6s ease; animation: k-glow 3.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  .kaps.gulp .k-core { animation: none; transform: scale(1.25); }
+  @keyframes k-glow { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.06); } }
+  .k-lid { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 1.3s cubic-bezier(.55, -.35, .3, 1.35); }
+  .kaps[data-stan="zbir"] .k-lid { transform: translate(58px, -100px) rotate(20deg); }
+  .kaps[data-stan="vidkryto"] .k-lid { transform: translate(104px, -128px) rotate(46deg) scale(.86); }
+  .kaps[data-stan="zbir"] .k-lid-in, .kaps[data-stan="vidkryto"] .k-lid-in { animation: k-bob 4s ease-in-out infinite; }
+  @keyframes k-bob { 50% { transform: translateY(-10px); } }
+  .k-beam { opacity: 0; transition: opacity 1.2s ease; }
+  .kaps[data-stan="zbir"] .k-beam { opacity: .28; }
+  .kaps[data-stan="vidkryto"] .k-beam { opacity: .85; animation: k-beam 2.8s ease-in-out infinite alternate; }
+  @keyframes k-beam { from { opacity: .55; } to { opacity: .95; } }
+  .k-lock-in { transform-box: fill-box; transform-origin: center; opacity: 0; transform: scale(.2) rotate(-90deg); transition: opacity .5s ease .9s, transform .8s cubic-bezier(.3, 1.6, .5, 1) .9s; }
+  .kaps[data-stan="zakryto"] .k-lock-in { opacity: 1; transform: none; }
+  .k-pulse { transform-box: fill-box; transform-origin: center; animation: k-pulse 2.2s ease-out infinite; }
+  @keyframes k-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(2.1); opacity: 0; } }
+  .k-note > g { transform-box: fill-box; transform-origin: center; animation: k-float var(--t, 5s) ease-in-out var(--dl, 0s) infinite alternate; }
+  .k-note.new > g { animation: k-drop .9s cubic-bezier(.3, 1.4, .5, 1) both; }
+  @keyframes k-float { to { transform: translateY(-7px) rotate(4deg); } }
+  @keyframes k-drop { from { transform: translateY(-160px) scale(.6); opacity: 0; } }
+  .k-fly > g { opacity: 0; }
+  .kaps[data-stan="vidkryto"] .k-fly > g { transform-box: fill-box; transform-origin: center; animation: k-rise 5.5s ease-in var(--dl, 0s) infinite; }
+  @keyframes k-rise { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 0), -230px) rotate(var(--r, 30deg)); } }
+  .k-spark > g { transform-box: fill-box; transform-origin: center; animation: k-spark 2.6s ease-in-out var(--dl, 0s) infinite; }
+  @keyframes k-spark { 0%, 100% { transform: scale(.4); opacity: .3; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+
+  /* лист у капсулу */
+  .kaps-form { margin: clamp(3rem, 7vw, 5rem) auto 0; max-width: 50rem; }
+  .kaps-paper { position: relative; padding: clamp(1.4rem, 4vw, 2.6rem); padding-left: clamp(2.2rem, 6vw, 3.8rem); border-radius: 24px;
+    background: #FFFCF3; color: var(--ink); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55), 0 0 0 1px rgba(27, 37, 89, .06) inset;
+    transform: rotate(-1.2deg); transition: transform .6s var(--ease); display: grid; gap: 1.2rem; }
+  .kaps-paper:focus-within { transform: none; }
+  .kaps-paper::before { content: ""; position: absolute; top: 0; bottom: 0; left: clamp(1.3rem, 4vw, 2.4rem); width: 2px; background: rgba(255, 92, 138, .35); }
+  .kaps-paper.sent { animation: k-sent .9s var(--ease); }
+  @keyframes k-sent { 35% { transform: scale(.96) rotate(1.5deg); } }
+  .kaps-stamp { position: absolute; top: -1.6rem; right: 1.6rem; width: 5.6rem; padding: .55rem .5rem .45rem; background: var(--cobalt); color: #fff; text-align: center; transform: rotate(6deg);
+    border-radius: 6px; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .45); outline: 2px dashed rgba(255, 255, 255, .55); outline-offset: -6px; }
+  .kaps-stamp svg { width: 2.4rem; height: 2.4rem; display: block; margin: .2rem auto .25rem; }
+  .kaps-stamp small { display: block; font-family: var(--display); font-size: .7rem; letter-spacing: .06em; }
+  .kaps-to { margin: 0; padding-right: 6rem; font-size: .95rem; color: #5A6290; }
+  .kaps-to b { color: var(--ink); }
+  .kaps-paper .chips span { background: #fff; }
+  .kaps-write { display: grid; gap: .3rem; font-weight: 600; }
+  .kaps-write textarea { font-family: "Caveat", "Segoe Print", cursive; font-size: 1.65rem; line-height: 2.2rem; color: #22307A; min-height: 11rem; resize: vertical; width: 100%;
+    border: 0; padding: .2rem .2rem; background: transparent repeating-linear-gradient(180deg, transparent 0 calc(2.2rem - 1px), rgba(43, 63, 214, .2) calc(2.2rem - 1px) 2.2rem);
+    background-attachment: local; outline: none; }
+  .kaps-write textarea::placeholder { color: rgba(34, 48, 122, .38); }
+  .kaps-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .kaps-row .field { font-size: .95rem; }
+  .kaps-check { display: flex; align-items: flex-start; gap: .7rem; font-size: .95rem; cursor: pointer; }
+  .kaps-check input { width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--cobalt); flex: none; }
+  .kaps-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
+  .kaps-btn { background: var(--cobalt); color: #fff; display: inline-flex; align-items: center; gap: .6rem; }
+  .kaps-btn:hover { color: var(--ink); }
+  .kaps-btn svg { width: 1.2rem; height: 1.2rem; }
+  .kaps-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .kaps-note { margin: 0; font-size: .88rem; color: #5A6290; }
+  .kaps-closed { margin: clamp(3rem, 7vw, 4.5rem) auto 0; max-width: 46rem; text-align: center; opacity: .85; }
+  .kaps-flyer { position: fixed; z-index: 96; width: 3.4rem; height: 2.3rem; margin: -1.15rem 0 0 -1.7rem; border-radius: 6px; pointer-events: none;
+    background: var(--c, #fff); box-shadow: 0 14px 30px rgba(0, 0, 0, .4); overflow: hidden; }
+  .kaps-flyer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 60%; background: rgba(0, 0, 0, .12); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+  /* ваші листи */
+  .kaps-mine { margin: clamp(3rem, 6vw, 4rem) auto 0; max-width: 60rem; }
+  .kaps-mine h3, .kaps-open h3 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); margin-bottom: 1.4rem; }
+  .kaps-envs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.2rem; }
+  .kaps-env { position: relative; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: 14px; padding: 0 1.1rem 1rem; cursor: pointer; overflow: hidden; text-align: left;
+    background: var(--c, #fff); color: var(--ink); font: inherit; display: flex; flex-direction: column; justify-content: flex-end;
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .6); transition: transform .4s var(--ease); }
+  .kaps-env::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 58%; background: rgba(0, 0, 0, .1); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .kaps-env::after { content: ""; position: absolute; left: 50%; top: 58%; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFB3A2, #E0563C 70%); box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
+  .kaps-env:hover { transform: translateY(-6px) rotate(-1.5deg); }
+  .kaps-env.shake { animation: k-shake .5s ease; }
+  @keyframes k-shake { 20%, 60% { transform: translateX(-6px) rotate(-2deg); } 40%, 80% { transform: translateX(6px) rotate(2deg); } }
+  .kaps-env small { position: relative; z-index: 1; font-weight: 600; font-size: .8rem; }
+  .kaps-env span { position: relative; z-index: 1; font-size: .85rem; opacity: .8; }
+
+  /* відкрита капсула */
+  .kaps-open { margin: clamp(3rem, 7vw, 5rem) auto 0; }
+  .kaps-filter { margin-bottom: 1.8rem; }
+  .kaps-filter span { border-color: rgba(255, 255, 255, .7) !important; }
+  .kaps-filter input:checked + span { background: var(--lime) !important; color: var(--ink) !important; border-color: var(--lime) !important; }
+  .kaps-demo { margin: -0.6rem 0 1.4rem; font-size: .9rem; opacity: .75; }
+  .kaps-letters { list-style: none; margin: 0; padding: 0; columns: 3 17rem; column-gap: 1.4rem; }
+  .kaps-letter { break-inside: avoid; margin: 0 0 1.4rem; position: relative; padding: 1.4rem 1.4rem 1.2rem; border-radius: 18px; background: #FFFCF3; color: var(--ink);
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .6); transform-origin: 50% 0; animation: k-unfold .9s var(--ease) both; animation-delay: var(--dl, 0s); }
+  .kaps-letter:nth-child(3n+2) { transform: rotate(.8deg); }
+  .kaps-letter:nth-child(3n) { transform: rotate(-.8deg); }
+  @keyframes k-unfold { from { opacity: 0; transform: perspective(800px) rotateX(-75deg) translateY(-1rem); } }
+  .kaps-letter small { display: inline-block; padding: .2rem .7rem; border-radius: 999px; background: var(--c, var(--sun)); font-size: .78rem; font-weight: 600; }
+  .kaps-letter p { margin: .8rem 0 .6rem; font-family: "Caveat", "Segoe Print", cursive; font-size: 1.55rem; line-height: 1.25; color: #22307A; white-space: pre-line; }
+  .kaps-letter cite { font-style: normal; font-size: .9rem; color: #5A6290; }
+  .kaps-seal { position: absolute; top: .9rem; right: .9rem; padding: .25rem .6rem; border: 2px solid currentColor; border-radius: 8px; font-family: var(--display); font-size: .68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .04em; transform: rotate(8deg); }
+  .kaps-seal.yes { color: #4E8A12; background: rgba(218, 247, 103, .45); }
+  .kaps-seal.part { color: #A86A00; background: rgba(255, 201, 60, .3); }
+  .kaps-seal.no { color: #8A8FA8; }
+  .kaps-empty { opacity: .8; }
+
+  @media (max-width: 900px) {
+    .kaps-grid { grid-template-columns: 1fr; }
+    .kaps-stage { order: -1; padding-top: 3.5rem; }
+    .kaps-svg { width: min(78vw, 20rem); }
+    .kaps-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .kaps-timer { gap: .4rem; }
+    .kaps-timer > div { border-radius: 14px; padding: .9rem .2rem .7rem; }
+    .kaps-timer small { font-size: .62rem; letter-spacing: .04em; }
+    .kaps-to { padding-right: 4.5rem; }
+    .kaps-stamp { width: 4.4rem; right: 1rem; }
+  }
+  html.calm { --night: #5A4842; }
+  html.calm body[data-theme="night"] { --fg: #FBF4EA; }
+  html.calm .kaps-sky { display: none; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -807,6 +1006,7 @@
     <a href="#komanda">Команда</a>
     <a href="#pravyla">Правила</a>
     <a href="#ankety">Анкети</a>
+    <a href="#kapsula">Капсула</a>
     <a href="#kontakty">Контакти</a>
   </nav>
   <button class="calm-btn" id="calm" type="button" aria-pressed="false" title="Вмикає теплі спокійні кольори та вимикає анімації"><i aria-hidden="true"></i>Спокійний режим</button>
@@ -1013,6 +1213,166 @@
     </div>
   </section>
 
+  <section class="block kaps" id="kapsula" data-theme="night" data-stan="zbir">
+    <div class="kaps-sky" aria-hidden="true"></div>
+    <div class="wrap kaps-grid">
+      <div class="kaps-text">
+        <p class="kaps-kicker" data-r="up"><i aria-hidden="true"></i><span id="k-stan">Капсула відкрита для листів</span></p>
+        <h2 data-r="wipe">Капсула <em>часу</em></h2>
+        <p class="kaps-lead" id="k-lead" data-r="up">Напишіть, про що мрієте і що плануєте зробити за рік. Ми запечатаємо капсулу, а через рік відкриємо її разом і перевіримо, що збулося.</p>
+        <div data-r="up" style="--d:.1s">
+          <p class="kaps-label" id="k-label">До запечатування капсули</p>
+          <div class="kaps-timer" id="k-timer" role="timer" aria-live="off">
+            <div><b data-u="d"><i>0</i><i>0</i></b><small id="k-dw">днів</small></div>
+            <div><b data-u="h"><i>0</i><i>0</i></b><small>годин</small></div>
+            <div><b data-u="m"><i>0</i><i>0</i></b><small>хвилин</small></div>
+            <div><b data-u="s"><i>0</i><i>0</i></b><small>секунд</small></div>
+          </div>
+          <div class="kaps-stats" id="k-stats">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="48"/><circle class="fg" cx="60" cy="60" r="48"/></svg>
+            <div><b id="k-done">0 з 0</b><span id="k-done-t">мрій і планів уже збулося</span></div>
+          </div>
+          <div class="kaps-line" id="k-line">
+            <div class="kaps-track"><i class="kaps-fill"></i><span class="kaps-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 3a2 2 0 0 0-2 2v3h12V8a2 2 0 0 0-2-2z"/></svg></span></div>
+            <div class="kaps-ends"><span><small>Запечатуємо</small><b id="k-from">—</b></span><span><small>Відкриваємо</small><b id="k-to">—</b></span></div>
+            <p class="kaps-pct" id="k-pct"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="kaps-stage" data-r="pop" style="--d:.2s">
+        <svg class="kaps-svg" id="k-svg" viewBox="0 0 400 600" role="img" aria-labelledby="k-svg-t">
+          <title id="k-svg-t">Капсула часу молодіжного простору</title>
+          <defs>
+            <linearGradient id="kg-glass" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".16" stop-color="#fff" stop-opacity=".07"/>
+              <stop offset=".62" stop-color="#fff" stop-opacity=".03"/><stop offset=".86" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".36"/>
+            </linearGradient>
+            <radialGradient id="kg-core" cx="200" cy="430" r="140" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#DAF767" stop-opacity=".8"/><stop offset=".45" stop-color="#FF8870" stop-opacity=".3"/><stop offset="1" stop-color="#2B3FD6" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="kg-lid" x1="0" x2="1">
+              <stop offset="0" stop-color="#121B6A"/><stop offset=".3" stop-color="#2B3FD6"/><stop offset=".5" stop-color="#8496FF"/><stop offset=".7" stop-color="#2B3FD6"/><stop offset="1" stop-color="#101863"/>
+            </linearGradient>
+            <linearGradient id="kg-band" x1="0" x2="1">
+              <stop offset="0" stop-color="#8FAA25"/><stop offset=".35" stop-color="#DAF767"/><stop offset=".5" stop-color="#F6FFC9"/><stop offset=".65" stop-color="#DAF767"/><stop offset="1" stop-color="#8FAA25"/>
+            </linearGradient>
+            <linearGradient id="kg-rim" x1="0" x2="1">
+              <stop offset="0" stop-color="#C9563F"/><stop offset=".5" stop-color="#FFB8A8"/><stop offset="1" stop-color="#C9563F"/>
+            </linearGradient>
+            <linearGradient id="kg-beam" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#F6FFC9" stop-opacity=".95"/><stop offset=".6" stop-color="#DAF767" stop-opacity=".25"/><stop offset="1" stop-color="#DAF767" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="kf-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+            <clipPath id="kc-body"><path d="M112 252V420a88 88 0 0 0 176 0V252z"/></clipPath>
+            <clipPath id="kc-back"><rect x="-20" y="-20" width="440" height="400"/></clipPath>
+            <clipPath id="kc-front"><rect x="-20" y="380" width="440" height="240"/></clipPath>
+            <path id="kp-mark" d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z"/>
+            <path id="kp-spark" d="M0-11L2.6-2.6 11 0 2.6 2.6 0 11-2.6 2.6-11 0-2.6-2.6z"/>
+          </defs>
+          <ellipse cx="200" cy="566" rx="118" ry="13" fill="#000" opacity=".4" filter="url(#kf-blur)"/>
+          <g transform="rotate(-14 200 380)"><ellipse class="k-orbit k-orbit-back" cx="200" cy="380" rx="184" ry="46" clip-path="url(#kc-back)"/></g>
+          <polygon class="k-beam" points="114,252 286,252 390,-60 10,-60" fill="url(#kg-beam)"/>
+          <g class="k-cap">
+            <path d="M110 250V420a90 90 0 0 0 180 0V250z" fill="#141C6E" fill-opacity=".6"/>
+            <ellipse class="k-core" cx="200" cy="430" rx="120" ry="120" fill="url(#kg-core)" clip-path="url(#kc-body)"/>
+            <g id="k-notes" clip-path="url(#kc-body)"></g>
+            <path d="M110 250V420a90 90 0 0 0 180 0V250z" fill="url(#kg-glass)" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+            <rect x="126" y="270" width="12" height="190" rx="6" fill="#fff" opacity=".35"/>
+            <rect x="146" y="274" width="5" height="120" rx="2.5" fill="#fff" opacity=".2"/>
+            <rect x="102" y="236" width="196" height="28" rx="9" fill="url(#kg-band)"/>
+            <rect x="106" y="242" width="188" height="3" rx="1.5" fill="#fff" opacity=".55"/>
+            <g class="k-lid"><g class="k-lid-in">
+              <path d="M110 230V172a90 90 0 0 1 180 0V230z" fill="url(#kg-lid)"/>
+              <path d="M136 122a76 76 0 0 1 38-32" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <rect x="102" y="220" width="196" height="16" rx="7" fill="url(#kg-rim)"/>
+              <g transform="translate(172 136) scale(.56)">
+                <use href="#kp-mark" fill="#DAF767"/>
+                <use href="#kp-mark" fill="#FF8870" transform="rotate(90 50 50)"/>
+                <use href="#kp-mark" fill="#DAF767" transform="rotate(180 50 50)"/>
+                <use href="#kp-mark" fill="#DAF767" transform="rotate(270 50 50)"/>
+              </g>
+            </g></g>
+            <g transform="translate(200 250)"><g class="k-lock-in">
+              <circle class="k-pulse" r="25" fill="none" stroke="#FF8870" stroke-width="3"/>
+              <circle r="25" fill="#FF8870" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+              <path d="M-7-3v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="-11" y="-4" width="22" height="16" rx="4" fill="#fff"/>
+              <circle cy="3.5" r="2.6" fill="#FF8870"/>
+            </g></g>
+          </g>
+          <g transform="rotate(-14 200 380)"><ellipse class="k-orbit" cx="200" cy="380" rx="184" ry="46" clip-path="url(#kc-front)"/></g>
+          <g class="k-fly" id="k-fly"></g>
+          <g class="k-spark">
+            <g style="--dl:0s"><use href="#kp-spark" x="58" y="140" fill="#fff"/></g>
+            <g style="--dl:.7s"><use href="#kp-spark" x="348" y="250" fill="#DAF767"/></g>
+            <g style="--dl:1.3s"><use href="#kp-spark" x="338" y="480" fill="#FF8870"/></g>
+            <g style="--dl:1.9s"><use href="#kp-spark" x="60" y="440" fill="#FFC93C"/></g>
+            <g style="--dl:2.3s"><use href="#kp-spark" x="250" y="40" fill="#fff"/></g>
+          </g>
+        </svg>
+        <p class="kaps-in" id="k-in"><b id="k-num">0</b> <span id="k-num-t">листів у капсулі</span></p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <form class="kaps-form" id="k-form" data-r="up" novalidate>
+        <div class="kaps-paper" id="k-paper">
+          <div class="kaps-stamp" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><use href="#kp-mark" fill="#DAF767"/><use href="#kp-mark" fill="#FF8870" transform="rotate(90 50 50)"/><use href="#kp-mark" fill="#DAF767" transform="rotate(180 50 50)"/><use href="#kp-mark" fill="#DAF767" transform="rotate(270 50 50)"/></svg>
+            <small id="k-stamp-y">2027</small>
+          </div>
+          <p class="kaps-to">Кому: <b>нам через рік</b>. Відкрити не раніше <b id="k-to2">—</b></p>
+          <fieldset class="chips">
+            <legend>Що кладете в капсулу?</legend>
+            <label><input type="radio" name="typ" value="Мрія" checked><span>Мрія</span></label>
+            <label><input type="radio" name="typ" value="План"><span>План</span></label>
+            <label><input type="radio" name="typ" value="Лист собі"><span>Лист собі</span></label>
+            <label><input type="radio" name="typ" value="Для простору"><span>Для простору</span></label>
+          </fieldset>
+          <label class="kaps-write"><span>Ваш лист у майбутнє</span>
+            <textarea name="tekst" required maxlength="1500" placeholder="Через рік я хочу…"></textarea>
+          </label>
+          <div class="kaps-row">
+            <label class="field">Підпис (необов'язково)
+              <input type="text" name="imia" autocomplete="name" maxlength="80" placeholder="Ім'я або псевдонім">
+            </label>
+            <label class="field">Куди надіслати лист через рік (необов'язково)
+              <input type="text" name="kontakt" maxlength="150" placeholder="Пошта або телефон">
+            </label>
+          </div>
+          <label class="kaps-check"><input type="checkbox" name="taiemno"><span>Лише для мене: не показувати цей лист на сайті, коли капсулу відкриють</span></label>
+          <label class="hp" aria-hidden="true">Не заповнюйте це поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+          <div class="kaps-actions">
+            <button class="btn kaps-btn" type="submit" id="k-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>Покласти в капсулу</button>
+            <p class="fb-status" id="k-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="kaps-note">Лист отримує лише команда простору. У день відкриття листи покажемо на сайті, крім тих, що позначені «лише для мене».</p>
+        </div>
+      </form>
+      <p class="kaps-closed" id="k-closed" hidden></p>
+
+      <div class="kaps-open" id="k-open" hidden>
+        <h3>Що ми написали рік тому</h3>
+        <fieldset class="chips kaps-filter" id="k-filter">
+          <legend class="hp">Показати</legend>
+          <label><input type="radio" name="kf" value="" checked><span>Усі</span></label>
+          <label><input type="radio" name="kf" value="Мрія"><span>Мрії</span></label>
+          <label><input type="radio" name="kf" value="План"><span>Плани</span></label>
+          <label><input type="radio" name="kf" value="Лист собі"><span>Листи собі</span></label>
+          <label><input type="radio" name="kf" value="Для простору"><span>Для простору</span></label>
+        </fieldset>
+        <p class="kaps-demo" id="k-demo" hidden>Це приклад: так виглядатимуть листи в день відкриття.</p>
+        <ul class="kaps-letters" id="k-letters"></ul>
+      </div>
+
+      <div class="kaps-mine" id="k-mine" hidden>
+        <h3 id="k-mine-h">Ваші листи в капсулі</h3>
+        <ul class="kaps-envs" id="k-envs"></ul>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="vidhuky" data-theme="mint">
     <div class="wrap split">
       <div>
@@ -1086,7 +1446,7 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261214a"></script>
+<script src="dani.js?v=20261214b"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -1943,6 +2303,379 @@
       b.addEventListener("pointerleave", function () { b.style.transform = ""; });
     });
   }
+
+  /* ----- Капсула часу ----- */
+  (function () {
+    var sec = document.getElementById("kapsula");
+    if (!sec) return;
+    var K = D.kapsula || {};
+    var NS = "http://www.w3.org/2000/svg";
+    var $ = function (id) { return document.getElementById(id); };
+    var COLORS = { "Мрія": "#FFC93C", "План": "#8FE0C6", "Лист собі": "#FFB3C8", "Для простору": "#DAF767" };
+    var NOTE_COLORS = ["#FFFFFF", "#FFC93C", "#8FE0C6", "#FF8870", "#DAF767", "#FFB3C8"];
+
+    // Дата з dani.js у київському часі
+    function when(s) {
+      s = String(s || "").trim();
+      if (!s) return NaN;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) s += "T00:00";
+      if (/T\d{2}:\d{2}$/.test(s)) s += ":00";
+      if (!/(Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+        var mo = +s.slice(5, 7);
+        s += (mo >= 4 && mo <= 10) ? "+03:00" : "+02:00";
+      }
+      return new Date(s).getTime();
+    }
+    var seal = when(K.zakryttia);
+    var open = when(K.vidkryttia);
+    if (isNaN(seal)) seal = Date.now() + 864e5 * 14;
+    if (isNaN(open)) { var od = new Date(seal); od.setFullYear(od.getFullYear() + 1); open = od.getTime(); }
+    function fmt(t) {
+      return new Date(t).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Kyiv" });
+    }
+    function fmtShort(t) {
+      return new Date(t).toLocaleDateString("uk-UA", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Kyiv" });
+    }
+    function pl(n, a, b, c) {
+      var m10 = n % 10, m100 = n % 100;
+      return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c);
+    }
+
+    // ?kapsula=zbir|zakryto|vidkryto: подивитися, як виглядатиме капсула (лише показ, справжні листи до дати не відкриваються)
+    var preview = (new URLSearchParams(location.search).get("kapsula") || "").toLowerCase();
+    if (!/^(zbir|zakryto|vidkryto)$/.test(preview)) preview = "";
+    function realStage(now) { return now < seal ? "zbir" : (now < open ? "zakryto" : "vidkryto"); }
+    function stageAt(now) { return preview || realStage(now); }
+
+    // Листи цього відвідувача (зберігаються лише в його браузері)
+    var KEY = "kapsula-lysty";
+    function mine() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+    function saveMine(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+
+    var lysty = Array.isArray(K.lysty) ? K.lysty.filter(function (l) { return l && String(l.tekst || "").trim(); }) : [];
+    var base = Math.max(+K.lystiv || 0, lysty.length);
+    function total() {
+      // листи, надіслані після останнього оновлення лічильника, додаємо зверху
+      return base + mine().filter(function (l) { return (l.base || 0) >= base; }).length;
+    }
+
+    /* Записки всередині капсули */
+    var SLOTS = [[160, 470, -12], [235, 474, 10], [198, 440, 4], [148, 420, 16], [252, 424, -18], [200, 392, -6],
+                 [152, 365, 8], [248, 368, 14], [200, 340, -14], [158, 305, -4], [242, 310, 9], [200, 285, 3]];
+    var notesG = $("k-notes");
+    function svgEl(tag, attrs) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
+    function note(i, color) {
+      var s = SLOTS[i];
+      var g = svgEl("g", { "class": "k-note", transform: "translate(" + s[0] + " " + s[1] + ") rotate(" + s[2] + ")" });
+      var inner = svgEl("g", {});
+      inner.style.setProperty("--t", (4 + (i % 4) * .7) + "s");
+      inner.style.setProperty("--dl", (-i * .6) + "s");
+      inner.appendChild(svgEl("rect", { x: -22, y: -15, width: 44, height: 30, rx: 4, fill: color }));
+      inner.appendChild(svgEl("path", { d: "M-22-15L0 3 22-15", fill: "none", stroke: "#1B2559", "stroke-opacity": ".25", "stroke-width": 2, "stroke-linejoin": "round" }));
+      g.appendChild(inner);
+      return g;
+    }
+    function drawNotes(n, fresh) {
+      n = Math.min(n, SLOTS.length);
+      while (notesG.childNodes.length > n) notesG.removeChild(notesG.lastChild);
+      for (var i = notesG.childNodes.length; i < n; i++) {
+        var g = note(i, NOTE_COLORS[i % NOTE_COLORS.length]);
+        if (fresh) g.classList.add("new");
+        notesG.appendChild(g);
+      }
+    }
+    // Листи, що вилітають із відкритої капсули
+    (function () {
+      var fly = $("k-fly");
+      for (var i = 0; i < 6; i++) {
+        var outer = svgEl("g", { transform: "translate(" + (170 + (i % 3) * 30) + " 250)" });
+        var g = svgEl("g", {});
+        g.style.setProperty("--dl", (i * .9) + "s");
+        g.style.setProperty("--dx", ((i % 2 ? 1 : -1) * (40 + i * 22)) + "px");
+        g.style.setProperty("--r", ((i % 2 ? 1 : -1) * (20 + i * 9)) + "deg");
+        g.appendChild(svgEl("rect", { x: -18, y: -12, width: 36, height: 24, rx: 3, fill: NOTE_COLORS[i % NOTE_COLORS.length] }));
+        g.appendChild(svgEl("path", { d: "M-18-12L0 2 18-12", fill: "none", stroke: "#1B2559", "stroke-opacity": ".25", "stroke-width": 2 }));
+        outer.appendChild(g); fly.appendChild(outer);
+      }
+    })();
+
+    function setCount(pop) {
+      var n = total();
+      var b = $("k-num");
+      b.textContent = n;
+      $("k-num-t").textContent = pl(n, "лист", "листи", "листів") + " у капсулі";
+      b.style.display = n ? "" : "none";
+      if (!n) $("k-num-t").textContent = stage === "zbir" ? "Капсула чекає на перший лист" : "Мрії та плани всередині";
+      if (stage === "vidkryto") $("k-num-t").textContent = n ? pl(n, "лист пролежав", "листи пролежали", "листів пролежали") + " у капсулі рік" : "Капсула пролетіла рік";
+      if (pop && b.animate) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+      return n;
+    }
+
+    /* Тексти й стан */
+    var stage = "";
+    var form = $("k-form");
+    function applyStage(st, animate) {
+      stage = st;
+      sec.setAttribute("data-stan", st);
+      var n = setCount(false);
+      drawNotes(st === "vidkryto" ? Math.min(n, 4) : n, false);
+      $("k-from").textContent = fmtShort(seal);
+      $("k-to").textContent = fmtShort(open);
+      $("k-to2").textContent = fmt(open);
+      $("k-stamp-y").textContent = new Date(open).getFullYear();
+      var lead = $("k-lead");
+      if (st === "zbir") {
+        $("k-stan").textContent = "Капсула відкрита для листів";
+        $("k-label").textContent = "До запечатування капсули";
+        lead.innerHTML = "";
+        lead.append("Напишіть, про що мрієте і що плануєте зробити за рік: для себе, для простору, для громади. ");
+        lead.appendChild(el("b", "", fmt(seal)));
+        lead.append(" ми запечатаємо капсулу, а через рік відкриємо її разом і перевіримо, що збулося.");
+      } else if (st === "zakryto") {
+        $("k-stan").textContent = "Капсулу запечатано";
+        $("k-label").textContent = "До відкриття капсули";
+        lead.innerHTML = "";
+        lead.append(n ? "Усередині " + n + " " + pl(n, "лист", "листи", "листів") + " з мріями й планами. Ніхто не прочитає їх до " : "Наші мрії й плани надійно зачинено. Ніхто не прочитає їх до ");
+        lead.appendChild(el("b", "", fmt(open)));
+        lead.append(": того дня ми відкриємо капсулу разом і побачимо, що вже збулося.");
+      } else {
+        $("k-stan").textContent = "Капсулу відкрито";
+        lead.innerHTML = "";
+        lead.append("Рік минув. Ось що ми написали ");
+        lead.appendChild(el("b", "", fmt(seal)));
+        lead.append(". Читайте, згадуйте і перевіряйте, що вдалося втілити.");
+      }
+      form.hidden = st !== "zbir";
+      var closed = $("k-closed");
+      closed.hidden = st !== "zakryto";
+      closed.textContent = "Капсулу запечатано, нові листи вже не приймаються. Наступну капсулу закладемо разом: стежте за анонсами простору.";
+      renderOpen(st === "vidkryto");
+      renderMine();
+      tick();
+      if (animate && !calm()) { sec.classList.remove("gulp"); void sec.offsetWidth; sec.classList.add("gulp"); setTimeout(function () { sec.classList.remove("gulp"); }, 950); }
+    }
+
+    /* Відлік */
+    var units = { d: $("k-timer").querySelector('[data-u="d"]'), h: $("k-timer").querySelector('[data-u="h"]'), m: $("k-timer").querySelector('[data-u="m"]'), s: $("k-timer").querySelector('[data-u="s"]') };
+    var prev = {};
+    function setUnit(u, str) {
+      var b = units[u], old = prev[u] || "";
+      if (old === str) return;
+      var anim = old && !calm();
+      b.innerHTML = "";
+      for (var i = 0; i < str.length; i++) {
+        var c = el("i", "", str[i]);
+        if (anim && (old.length !== str.length || old[i] !== str[i])) c.className = "flip";
+        b.appendChild(c);
+      }
+      prev[u] = str;
+    }
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    function tick() {
+      var now = Date.now();
+      if (!preview && realStage(now) !== stage) { applyStage(realStage(now), true); return; }
+      var target = stage === "zbir" ? seal : open;
+      var left = Math.max(0, target - now);
+      if (preview === "zakryto" && now < seal) left = open - seal;
+      if (preview === "zbir" && now >= seal) left = 0;
+      var s = Math.floor(left / 1000);
+      var d = Math.floor(s / 86400);
+      setUnit("d", pad(d)); setUnit("h", pad(Math.floor(s / 3600) % 24)); setUnit("m", pad(Math.floor(s / 60) % 60)); setUnit("s", pad(s % 60));
+      $("k-dw").textContent = pl(d, "день", "дні", "днів");
+      var p = stage === "zbir" ? 0 : stage === "vidkryto" ? 1 : Math.min(1, Math.max(0, (now - seal) / (open - seal)));
+      if (preview === "zakryto" && now < seal) p = 0;
+      $("k-line").style.setProperty("--p", p.toFixed(4));
+      $("k-pct").textContent = stage === "zbir" ? "Подорож у майбутнє почнеться, щойно капсулу запечатають"
+        : stage === "vidkryto" ? "Капсула пролетіла весь рік" : "Капсула пролетіла " + Math.floor(p * 100) + "% шляху";
+    }
+
+    /* Відкриті листи */
+    var DEMO = [
+      { typ: "Мрія", tekst: "Щоб у просторі з'явився свій кінозал, і ми дивилися фільми всією командою.", vid: "Приклад", zbulosia: "так" },
+      { typ: "План", tekst: "Провести турнір з настільних ігор для всієї громади.", vid: "Приклад", zbulosia: "частково" },
+      { typ: "Лист собі", tekst: "Привіт, я з минулого року! Сподіваюся, ти не злякався і виступив на сцені.", vid: "Приклад", zbulosia: "" }
+    ];
+    var filter = "";
+    function renderOpen(on) {
+      var box = $("k-open");
+      box.hidden = !on;
+      if (!on) return;
+      var realOpen = Date.now() >= open;
+      var list = realOpen ? lysty : [];
+      var demo = !list.length && preview === "vidkryto";
+      if (demo) list = DEMO;
+      $("k-demo").hidden = !demo;
+      var ul = $("k-letters");
+      ul.innerHTML = "";
+      var shown = list.filter(function (l) { return !filter || l.typ === filter; });
+      shown.forEach(function (l, i) {
+        var li = el("li", "kaps-letter");
+        li.style.setProperty("--dl", Math.min(i, 12) * .08 + "s");
+        li.style.setProperty("--c", COLORS[l.typ] || "#FFC93C");
+        li.appendChild(el("small", "", l.typ || "Лист"));
+        var z = String(l.zbulosia || "").toLowerCase();
+        if (z === "так") li.appendChild(el("span", "kaps-seal yes", "Збулося"));
+        else if (z === "частково") li.appendChild(el("span", "kaps-seal part", "Частково"));
+        else if (z === "ні") li.appendChild(el("span", "kaps-seal no", "Ще ні"));
+        li.appendChild(el("p", "", l.tekst));
+        if (l.vid) li.appendChild(el("cite", "", "— " + l.vid));
+        ul.appendChild(li);
+      });
+      if (!shown.length) ul.appendChild(el("li", "kaps-empty", list.length ? "У цій категорії листів немає." : "Команда простору ось-ось викладе листи з капсули. Загляньте трохи згодом!"));
+      var done = list.filter(function (l) { return String(l.zbulosia || "").toLowerCase() === "так"; }).length;
+      var part = list.filter(function (l) { return String(l.zbulosia || "").toLowerCase() === "частково"; }).length;
+      $("k-done").textContent = done + " з " + list.length;
+      $("k-done-t").textContent = list.length ? "мрій і планів уже збулося" + (part ? ", ще " + part + " частково" : "") : "листи ось-ось з'являться";
+      $("k-stats").style.setProperty("--p", list.length ? ((done + part * .5) / list.length).toFixed(3) : 0);
+    }
+    $("k-filter").addEventListener("change", function (e) { filter = e.target.value; renderOpen(true); });
+
+    /* Ваші листи */
+    function renderMine() {
+      var list = mine();
+      var box = $("k-mine");
+      box.hidden = !list.length;
+      if (!list.length) return;
+      var opened = stage === "vidkryto" && (Date.now() >= open || preview === "vidkryto");
+      $("k-mine-h").textContent = opened ? "Ваші листи з капсули" : "Ваші листи в капсулі";
+      var ul = $("k-envs");
+      ul.innerHTML = "";
+      list.forEach(function (l, i) {
+        var li = el("li");
+        if (opened) {
+          var card = el("div", "kaps-letter");
+          card.style.setProperty("--c", COLORS[l.typ] || "#FFC93C");
+          card.style.setProperty("--dl", i * .08 + "s");
+          card.appendChild(el("small", "", l.typ));
+          card.appendChild(el("p", "", l.tekst));
+          card.appendChild(el("cite", "", "Ви написали " + fmtShort(l.koly)));
+          li.appendChild(card);
+        } else {
+          var b = el("button", "kaps-env");
+          b.type = "button";
+          b.style.setProperty("--c", COLORS[l.typ] || "#fff");
+          var cap = el("span", "", "Запечатано " + fmtShort(l.koly));
+          b.appendChild(el("small", "", l.typ));
+          b.appendChild(cap);
+          b.addEventListener("click", function () {
+            var days = Math.max(1, Math.ceil((open - Date.now()) / 864e5));
+            cap.textContent = "Ще рано! До відкриття " + days + " " + pl(days, "день", "дні", "днів");
+            b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+            clearTimeout(b._t); b._t = setTimeout(function () { cap.textContent = "Запечатано " + fmtShort(l.koly); }, 2600);
+          });
+          li.appendChild(b);
+        }
+        ul.appendChild(li);
+      });
+    }
+
+    /* Лист летить у капсулу */
+    var svg = $("k-svg");
+    function flyIn(color, from, done) {
+      if (calm() || !document.body.animate) { done(); return; }
+      var go = function () {
+        var r = svg.getBoundingClientRect();
+        var tx = r.left + r.width / 2, ty = r.top + r.height * (250 / 600);
+        var f = from.getBoundingClientRect();
+        var sx = f.left + f.width / 2, sy = f.top + f.height / 2;
+        if (sy > innerHeight || sy < 0) { sx = innerWidth / 2; sy = innerHeight + 40; }
+        var env = el("span", "kaps-flyer");
+        env.style.setProperty("--c", color);
+        env.style.left = sx + "px"; env.style.top = sy + "px";
+        document.body.appendChild(env);
+        var dx = tx - sx, dy = ty - sy;
+        env.animate([
+          { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 },
+          { transform: "translate(" + dx * .45 + "px," + (dy * .55 - 140) + "px) scale(1.25) rotate(-14deg)", opacity: 1, offset: .55 },
+          { transform: "translate(" + dx + "px," + dy + "px) scale(.3) rotate(10deg)", opacity: .7 }
+        ], { duration: 1200, easing: "cubic-bezier(.5,0,.35,1)" }).onfinish = function () { env.remove(); done(); };
+      };
+      var r = svg.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) { svg.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(go, 800); }
+      else go();
+    }
+    function burst() {
+      if (calm() || !document.body.animate) return;
+      var r = svg.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height * (250 / 600);
+      var colors = ["#DAF767", "#FF8870", "#FFC93C", "#8FE0C6", "#FFFFFF"];
+      for (var i = 0; i < 40; i++) {
+        var b = el("span", "bit");
+        b.style.left = cx + "px"; b.style.top = cy + "px";
+        b.style.background = colors[i % colors.length];
+        document.body.appendChild(b);
+        var a = -Math.PI / 2 + (Math.random() - .5) * 2.4, d = 120 + Math.random() * 220;
+        b.animate([
+          { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+          { transform: "translate(" + Math.cos(a) * d + "px," + Math.sin(a) * d + "px) rotate(" + (Math.random() * 720 - 360) + "deg)", opacity: 1, offset: .65 },
+          { transform: "translate(" + Math.cos(a) * d * 1.15 + "px," + (Math.sin(a) * d + 200) + "px) rotate(720deg)", opacity: 0 }
+        ], { duration: 1500 + Math.random() * 700, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = (function (n) { return function () { n.remove(); }; })(b);
+      }
+    }
+
+    /* Надсилання листа */
+    var kSend = $("k-send"), kStatus = $("k-status");
+    if (!mailOk && !tableOk) { kSend.disabled = true; kStatus.textContent = "Капсула запрацює, щойно ми додамо електронну адресу простору."; }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (stage !== "zbir" || (!mailOk && !tableOk) || form._honey.value) return;
+      if (preview === "zbir" && Date.now() >= seal) { kStatus.textContent = "Це лише попередній перегляд: капсулу вже запечатано."; return; }
+      var text = form.tekst.value.trim();
+      if (text.length < 5) { kStatus.textContent = "Напишіть хоча б кілька слів своєму майбутньому."; form.tekst.focus(); return; }
+      var typ = form.typ.value, imia = form.imia.value.trim(), kontakt = form.kontakt.value.trim(), taiemno = form.taiemno.checked;
+      var data = {
+        _subject: "Капсула часу: " + typ, _template: "table", _captcha: "false",
+        "Що": typ, "Лист": text,
+        "Підпис": imia || "не вказано",
+        "Куди надіслати через рік": kontakt || "не вказано",
+        "Показати на сайті": taiemno ? "ні, лише для автора" : "так"
+      };
+      kSend.disabled = true; kStatus.textContent = "Кладемо лист у капсулу…";
+      deliver("kapsula", data, [["Що", typ], ["Лист", text], ["Підпис", imia], ["Куди надіслати через рік", kontakt], ["Показати на сайті", taiemno ? "ні" : "так"]]).then(function (j) {
+        if (!(j && (j.success === true || j.success === "true"))) { var er = new Error("fail"); er.info = (j && j.message) || ""; throw er; }
+        var list = mine();
+        list.push({ typ: typ, tekst: text, koly: Date.now(), base: base });
+        saveMine(list);
+        form.reset();
+        var p = $("k-paper"); p.classList.remove("sent"); void p.offsetWidth; p.classList.add("sent");
+        flyIn(COLORS[typ] || "#fff", kSend, function () {
+          var n = setCount(true);
+          drawNotes(n, true);
+          if (!calm()) { sec.classList.remove("gulp"); void sec.offsetWidth; sec.classList.add("gulp"); setTimeout(function () { sec.classList.remove("gulp"); }, 950); }
+          renderMine();
+          kStatus.textContent = "Ваш лист у капсулі! Прочитаємо його " + fmt(open);
+        });
+      }).catch(function (er) {
+        var info = (er && er.info) || "";
+        if (/activ/i.test(info)) { kStatus.textContent = "Форму ще не підтверджено. На пошту простору надійшов лист від FormSubmit: відкрийте його, натисніть «Activate Form» і надішліть лист ще раз."; return; }
+        kStatus.textContent = "Не вдалося надіслати. " + (info ? "Відповідь сервісу: " + info + " " : "");
+        var a = el("a", "", "Надішліть лист поштою");
+        a.href = "mailto:" + mail + "?subject=" + encodeURIComponent(data._subject) + "&body=" + encodeURIComponent(text);
+        kStatus.appendChild(a);
+      }).then(function () { kSend.disabled = false; });
+    });
+
+    /* Нахил капсули за курсором */
+    var stageBox = sec.querySelector(".kaps-stage");
+    stageBox.addEventListener("pointermove", function (e) {
+      if (calm() || e.pointerType !== "mouse") return;
+      var r = stageBox.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      svg.style.transform = "perspective(900px) rotateY(" + x * 14 + "deg) rotateX(" + -y * 10 + "deg)";
+    });
+    stageBox.addEventListener("pointerleave", function () { svg.style.transform = ""; });
+
+    applyStage(stageAt(Date.now()), false);
+    setInterval(tick, 1000);
+
+    // Святковий феєрверк, коли вперше бачимо відкриту капсулу
+    if (stage === "vidkryto" && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { io.disconnect(); setTimeout(burst, 600); }
+      }, { threshold: .5 });
+      io.observe(svg);
+    }
+  })();
 
   /* ----- Поява блоків, зміна кольору фону, активний пункт меню ----- */
   if ("IntersectionObserver" in window) {
