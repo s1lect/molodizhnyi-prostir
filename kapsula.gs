@@ -264,7 +264,7 @@ function dos_() {
 // Зберігаємо лише логін, ім'я на сайті і хеш пароля (із сіллю). Пошти й телефона не просимо.
 function hex_(bytes) { return bytes.map(function (b) { return ("0" + (b & 255).toString(16)).slice(-2); }).join(""); }
 function sha_(s) { return hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
-function hashParol_(sil, parol) { var h = sil + "|" + parol; for (var i = 0; i < 300; i++) h = sha_(h + sil); return h; }
+function hashParol_(sil, parol) { var h = sil + "|" + parol; for (var i = 0; i < 40; i++) h = sha_(h + sil); return h; }
 function akRow_(r, i) {
   var progres = {}; try { progres = JSON.parse(r[7] || "{}"); } catch (x) {}
   var tokeny = []; try { tokeny = JSON.parse(r[9] || "[]"); } catch (x) {}
