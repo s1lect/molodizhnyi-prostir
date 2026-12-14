@@ -14,6 +14,7 @@
 */
 
 var PAROL = "";                                   // пароль адміна, наприклад "zirka-2027-kapsula"
+var TABLYTSIA = "";                               // id таблиці, якщо скрипт створено окремо від неї (з адреси .../spreadsheets/d/ЦЕ/edit)
 var ZAKRYTTIA = "2026-12-31T23:59:00+02:00";      // коли капсулу запечатують (має збігатися з dani.js)
 var VIDKRYTTIA = "2027-12-31T23:59:00+02:00";     // коли відкривають
 var POSHTA = "";                                  // куди слати сповіщення про нові листи; "" = власнику таблиці
@@ -26,7 +27,7 @@ var STATUSY = ["очікує", "схвалено", "відхилено"];
 var ZBULOSIA = ["", "так", "частково", "ні"];
 
 function arkush_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = TABLYTSIA ? SpreadsheetApp.openById(TABLYTSIA) : SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(ARKUSH);
   if (!sh) {
     sh = ss.insertSheet(ARKUSH);
