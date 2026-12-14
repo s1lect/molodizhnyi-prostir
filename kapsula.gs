@@ -119,11 +119,42 @@ function novyi_(d) {
   try {
     arkush_().appendRow([id, new Date(), typ, klitynka_(tekst, 1500), klitynka_(d.imia, 80), klitynka_(d.kontakt, 150), d.publichno === false ? "ні" : "так", "очікує", "", ""]);
   } finally { lock.releaseLock(); }
-  try {
-    MailApp.sendEmail(POSHTA || Session.getEffectiveUser().getEmail(), "Капсула часу: новий лист чекає перевірки",
-      typ + ":\n\n" + tekst + "\n\nПідпис: " + (d.imia || "без підпису") + "\n\nСхвалити або відхилити: " + ADMIN);
-  } catch (x) {}
+  try { lystNaPoshtu_(id, typ, tekst, d.imia, d.kontakt, d.publichno !== false); } catch (x) {}
   return { ok: true, id: id };
+}
+
+// Лист-сповіщення адміну: текст листа, кнопки «Додати» і «Відхилити», посилання на адмінку й пароль
+function lystNaPoshtu_(id, typ, tekst, imia, kontakt, publichno) {
+  var vhid = ADMIN + "#parol=" + encodeURIComponent(PAROL);
+  var dia = function (d) { return vhid + "&lyst=" + encodeURIComponent(id) + "&dia=" + d; };
+  var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var kolir = { "Мрія": "#FFC93C", "План": "#8FE0C6", "Лист собі": "#FFB3C8", "Для простору": "#DAF767" }[typ] || "#FFC93C";
+  var knopka = function (href, text, bg, fg) {
+    return '<a href="' + href + '" style="display:inline-block;background:' + bg + ';color:' + fg + ';text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:99px;margin:6px 8px 0 0">' + text + '</a>';
+  };
+  var html =
+    '<div style="background:#E9ECF8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">' +
+    '<div style="max-width:560px;margin:0 auto;background:#0D1446;border-radius:22px;padding:28px 26px;color:#ffffff">' +
+    '<p style="margin:0 0 6px;color:#DAF767;font-weight:bold;letter-spacing:1px;font-size:12px;text-transform:uppercase">Капсула часу · новий лист</p>' +
+    '<h2 style="margin:0 0 18px;font-size:22px;line-height:1.3;color:#ffffff">Чекає на вашу перевірку</h2>' +
+    '<div style="background:#FFFCF3;color:#1B2559;border-radius:16px;padding:18px 20px">' +
+    '<span style="display:inline-block;background:' + kolir + ';color:#1B2559;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:bold">' + esc(typ) + '</span>' +
+    '<p style="font-size:18px;line-height:1.45;margin:12px 0;color:#22307A;white-space:pre-line">' + esc(tekst) + '</p>' +
+    '<p style="margin:0;color:#5A6290;font-size:13px">Підпис: <b style="color:#1B2559">' + esc(imia || "без підпису") + '</b>' +
+    (kontakt ? ' · ' + esc(kontakt) : '') + (publichno ? '' : ' · <b>лише для автора</b>') + '</p></div>' +
+    '<div style="margin-top:18px">' + knopka(dia("ok"), "✓ Додати в капсулу", "#DAF767", "#1B2559") + knopka(dia("no"), "✕ Відхилити", "#FF8870", "#1B2559") + '</div>' +
+    '<p style="margin:22px 0 4px;font-size:13px;color:#C9CEF0">Усі листи: <a href="' + vhid + '" style="color:#DAF767">відкрити адмінку</a> (вхід без пароля)</p>' +
+    '<p style="margin:0;font-size:13px;color:#C9CEF0">Пароль адміна: <b style="color:#ffffff">' + esc(PAROL) + '</b></p>' +
+    '</div></div>';
+  var tekstLysta = typ + ":\n\n" + tekst + "\n\nПідпис: " + (imia || "без підпису") +
+    "\n\nДодати в капсулу: " + dia("ok") + "\nВідхилити: " + dia("no") +
+    "\n\nАдмінка: " + vhid + "\nПароль адміна: " + PAROL;
+  MailApp.sendEmail({ to: POSHTA || Session.getEffectiveUser().getEmail(), subject: "Капсула часу: новий лист чекає перевірки", body: tekstLysta, htmlBody: html, name: "Капсула часу" });
+}
+
+// Надсилає тестове сповіщення, щоб подивитися, як виглядає лист (у таблицю нічого не додає)
+function testoveSpovishchennia() {
+  lystNaPoshtu_("test-lyst", "Мрія", "Це тестове сповіщення: так виглядатиме лист, коли хтось напише в капсулу.", "Капсула", "", true);
 }
 
 // Додає тестові листи зі статусом «очікує», щоб спробувати перевірку
