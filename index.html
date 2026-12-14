@@ -933,20 +933,7 @@
   .kaps-flyer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 60%; background: rgba(0, 0, 0, .12); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 
   /* ваші листи */
-  .kaps-mine { margin: clamp(3rem, 6vw, 4rem) auto 0; max-width: 60rem; }
-  .kaps-mine h3, .kaps-open h3 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); margin-bottom: 1.4rem; }
-  .kaps-envs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.2rem; }
-  .kaps-env { position: relative; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: 14px; padding: 0 1.1rem 1rem; cursor: pointer; overflow: hidden; text-align: left;
-    background: var(--c, #fff); color: var(--ink); font: inherit; display: flex; flex-direction: column; justify-content: flex-end;
-    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .6); transition: transform .4s var(--ease); }
-  .kaps-env::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 58%; background: rgba(0, 0, 0, .1); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-  .kaps-env::after { content: ""; position: absolute; left: 50%; top: 58%; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #FFB3A2, #E0563C 70%); box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
-  .kaps-env:hover { transform: translateY(-6px) rotate(-1.5deg); }
-  .kaps-env.shake { animation: k-shake .5s ease; }
-  @keyframes k-shake { 20%, 60% { transform: translateX(-6px) rotate(-2deg); } 40%, 80% { transform: translateX(6px) rotate(2deg); } }
-  .kaps-env small { position: relative; z-index: 1; font-weight: 600; font-size: .8rem; }
-  .kaps-env span { position: relative; z-index: 1; font-size: .85rem; opacity: .8; }
+  .kaps-open h3 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); margin-bottom: 1.4rem; }
 
   /* відкрита капсула */
   .kaps-open { margin: clamp(3rem, 7vw, 5rem) auto 0; }
@@ -1023,9 +1010,6 @@
   .kaps-legend li.wait::before { background: none; border: 2px dashed rgba(255, 255, 255, .6); box-shadow: none; width: .65rem; height: .65rem; }
   .kaps-f-note { margin: 1rem 0 0; font-size: .9rem; opacity: .75; }
   .kaps-f-note b { color: var(--lime); font-weight: 600; }
-  .kaps-env.wait::after { background: none; border: 3px dashed rgba(27, 37, 89, .4); box-shadow: none; }
-  .kaps-env.no { opacity: .5; }
-  .kaps-env.no::after { background: radial-gradient(circle at 35% 30%, #ccc, #8A8FA8 70%); }
   @media (max-width: 480px) { .kaps-orb { width: 2.7rem; height: 2.7rem; } .kaps-orbs { gap: .7rem; } }
   .kaps-orbs.many { gap: .6rem; }
   .kaps-orbs.many .kaps-orb { width: 2.3rem; height: 2.3rem; }
@@ -1442,10 +1426,6 @@
         <ul class="kaps-letters" id="k-letters"></ul>
       </div>
 
-      <div class="kaps-mine" id="k-mine" hidden>
-        <h3 id="k-mine-h">Ваші листи в капсулі</h3>
-        <ul class="kaps-envs" id="k-envs"></ul>
-      </div>
     </div>
   </section>
 
@@ -2547,7 +2527,6 @@
       closed.textContent = "Капсулу запечатано, нові листи вже не приймаються. Наступну капсулу закладемо разом: стежте за анонсами простору.";
       renderField();
       renderOpen(st === "vidkryto");
-      renderMine();
       heroText();
       tick();
       if (animate) gulp();
@@ -2700,54 +2679,6 @@
     }
     $("k-filter").addEventListener("change", function (e) { filter = e.target.value; renderOpen(true); });
 
-    /* Ваші листи */
-    function myStatus(l) {
-      if (!srv || !l.id) return "";
-      var has = function (arr) { return arr.some(function (x) { return String(x.id) === String(l.id); }); };
-      return has(srv.lysty) ? "ok" : has(srv.ochikuiut) ? "wait" : "no";
-    }
-    function envText(l, st) {
-      return st === "wait" ? "Чекає на перевірку адміном" : st === "no" ? "Не пройшов перевірку" : "Запечатано " + fmtShort(l.koly);
-    }
-    function renderMine() {
-      var list = mine();
-      var box = $("k-mine");
-      box.hidden = !list.length;
-      if (!list.length) return;
-      var opened = stage === "vidkryto" && (Date.now() >= open || preview === "vidkryto");
-      $("k-mine-h").textContent = opened ? "Ваші листи з капсули" : "Ваші листи";
-      var ul = $("k-envs");
-      ul.innerHTML = "";
-      list.forEach(function (l, i) {
-        var li = el("li");
-        var st = myStatus(l);
-        if (opened && st !== "no") {
-          var card = el("div", "kaps-letter");
-          card.style.setProperty("--c", COLORS[l.typ] || "#FFC93C");
-          card.style.setProperty("--dl", i * .08 + "s");
-          card.appendChild(el("small", "", l.typ));
-          card.appendChild(el("p", "", l.tekst));
-          card.appendChild(el("cite", "", "Ви написали " + fmtShort(l.koly)));
-          li.appendChild(card);
-        } else {
-          var b = el("button", "kaps-env" + (st ? " " + st : ""));
-          b.type = "button";
-          b.style.setProperty("--c", COLORS[l.typ] || "#fff");
-          var cap = el("span", "", envText(l, st));
-          b.appendChild(el("small", "", l.typ + (st === "ok" ? " · у капсулі" : "")));
-          b.appendChild(cap);
-          b.addEventListener("click", function () {
-            var days = Math.max(1, Math.ceil((open - Date.now()) / 864e5));
-            cap.textContent = st === "no" ? "Адмін не додав цей лист до капсули" : st === "wait" ? "Щойно адмін перевірить, лист стане кружечком у капсулі" : "Ще рано! До відкриття " + days + " " + pl(days, "день", "дні", "днів");
-            b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
-            clearTimeout(b._t); b._t = setTimeout(function () { cap.textContent = envText(l, st); }, 2800);
-          });
-          li.appendChild(b);
-        }
-        ul.appendChild(li);
-      });
-    }
-
     /* Дані з сервера (або показові) */
     function demoData() {
       var now = Date.now(), L = [];
@@ -2778,7 +2709,6 @@
       if (grew) gulp();
       writeLead();
       renderField();
-      renderMine();
       if (stage === "vidkryto") renderOpen(true);
     }
     var loading = false;
@@ -2879,7 +2809,7 @@
             gulp(); onData(); load();
             kStatus.textContent = "Лист надіслано! Щойно адмін його перевірить, він засвітиться кружечком у капсулі.";
           } else {
-            var grew = setCount(); drawNotes(total(), grew); gulp(); renderMine();
+            var grew = setCount(); drawNotes(total(), grew); gulp();
             kStatus.textContent = "Ваш лист у капсулі! Прочитаємо його " + fmt(open);
           }
         });
