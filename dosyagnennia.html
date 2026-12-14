@@ -123,6 +123,9 @@
   .med::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #26307A, var(--night2) 70%); }
   .med svg { position: relative; width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--a); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px var(--g)); }
   .med img { position: relative; width: 78%; height: 78%; object-fit: contain; border-radius: 50%; }
+  .med.img { background: none; border-radius: 24%; box-shadow: 0 10px 26px -10px var(--g); }
+  .med.img::before { display: none; }
+  .med.img img { width: 100%; height: 100%; border-radius: 24%; object-fit: cover; }
   .med.leg { background: conic-gradient(from var(--r, 0deg), #DAF767, #FFC93C, #FF8870, #8496FF, #8FE0C6, #DAF767); animation: spin 6s linear infinite; }
   .med.leg svg, .med.leg img { animation: spin 6s linear infinite reverse; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -149,6 +152,90 @@
   .meta .you { color: var(--lime); font-weight: 600; opacity: 1; }
   .meta .rar { color: #FFC4D4; }
   .empty { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; opacity: .7; }
+
+  .hdr-r { display: flex; align-items: center; gap: .6rem; }
+  .since { display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1rem .4rem; font-size: .9rem; font-weight: 500; opacity: .9; }
+  .since i { width: .6rem; height: .6rem; border-radius: 50%; background: #2EE07A; box-shadow: 0 0 0 0 rgba(46, 224, 122, .7); animation: ping 1.8s ease-out infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 .55rem rgba(46, 224, 122, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 224, 122, 0); } }
+  .since b { color: var(--lime); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .views { display: flex; gap: .4rem; padding: .35rem; margin: 0 0 2.2rem; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); width: max-content; max-width: 100%; overflow-x: auto; }
+  .views button { display: inline-flex; align-items: center; gap: .5rem; border: 0; border-radius: 999px; padding: .7rem 1.2rem; font: inherit; font-weight: 600; font-size: .95rem; color: #fff; background: none; cursor: pointer; white-space: nowrap; transition: background .3s, color .3s; }
+  .views button svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .views button[aria-selected="true"] { background: var(--lime); color: var(--ink); }
+  .views button:not([aria-selected="true"]):hover { background: rgba(255, 255, 255, .1); }
+  .view { animation: inn .5s var(--ease); }
+
+  /* профіль */
+  .cta { position: relative; overflow: hidden; text-align: center; padding: clamp(2rem, 6vw, 3.5rem) 1.5rem; border-radius: 30px; background: radial-gradient(30rem 18rem at 50% 0%, rgba(43, 63, 214, .7), transparent 70%), linear-gradient(170deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02)); border: 1px solid rgba(255, 255, 255, .16); }
+  .cta svg.lg { width: 4rem; height: 4rem; margin-bottom: 1rem; }
+  .cta h2 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+  .cta p { max-width: 46ch; margin: .8rem auto 1.6rem; opacity: .85; }
+  .cta .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+  .bt { border: 0; border-radius: 999px; padding: .9rem 1.5rem; font: inherit; font-weight: 700; cursor: pointer; background: var(--lime); color: var(--ink); transition: transform .2s; }
+  .bt:hover { transform: translateY(-2px); }
+  .bt.ghost { background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .25); }
+  .cta .perks { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.4rem; margin: 1.8rem 0 0; padding: 0; list-style: none; font-size: .9rem; opacity: .8; }
+  .cta .perks li::before { content: "✦ "; color: var(--lime); }
+  .prof { display: grid; grid-template-columns: auto 1fr; gap: 1.6rem 2rem; align-items: center; padding: clamp(1.3rem, 4vw, 2rem); border-radius: 30px; margin-bottom: 1.6rem;
+    background: radial-gradient(34rem 20rem at 100% 0%, rgba(43, 63, 214, .65), transparent 70%), linear-gradient(170deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02)); border: 1px solid rgba(255, 255, 255, .16); }
+  .ring { position: relative; width: 8.5rem; height: 8.5rem; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--lime) calc(var(--p) * 1turn), rgba(255, 255, 255, .12) 0); }
+  .ring .acc-av { width: 7.3rem; height: 7.3rem; font-size: 2.2rem; box-shadow: 0 0 0 5px var(--night); }
+  .ring .lvl { position: absolute; bottom: -.3rem; left: 50%; transform: translateX(-50%); padding: .25rem .75rem; border-radius: 999px; background: var(--lime); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: .78rem; white-space: nowrap; box-shadow: 0 0 0 3px var(--night); }
+  .prof h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+  .prof .lg-n { opacity: .65; margin: .25rem 0 0; }
+  .prof .tm { display: inline-flex; align-items: center; gap: .4rem; margin-top: .6rem; padding: .3rem .8rem; border-radius: 999px; background: rgba(218, 247, 103, .16); color: var(--lime); font-size: .82rem; font-weight: 700; }
+  .pstats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
+  .pstats div { padding: .9rem 1rem; border-radius: 18px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .1); }
+  .pstats b { display: block; font-family: var(--display); font-size: 1.5rem; line-height: 1.1; }
+  .pstats span { font-size: .8rem; opacity: .75; }
+  .pstats .big b { color: var(--sun); }
+  .nxt { grid-column: 1 / -1; width: 100%; justify-self: stretch; text-align: left; }
+  .nxt .bar-t { gap: .8rem; }
+  .nxt .bar { margin: .2rem 0 .4rem; }
+
+  /* рейтинг */
+  .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 1rem; align-items: end; margin-bottom: 1.6rem; }
+  .pod { position: relative; text-align: center; padding: 1.4rem 1rem 1.2rem; border-radius: 26px; background: linear-gradient(170deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03)); border: 1px solid rgba(255, 255, 255, .16); }
+  .pod.p1 { padding-top: 2rem; border-color: rgba(255, 216, 77, .6); box-shadow: 0 0 50px -14px rgba(255, 216, 77, .6); }
+  .pod .acc-av { width: 4.6rem; height: 4.6rem; font-size: 1.4rem; }
+  .pod.p1 .acc-av { width: 5.6rem; height: 5.6rem; font-size: 1.7rem; }
+  .pod .pl { position: absolute; top: -.9rem; left: 50%; transform: translateX(-50%); width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 900; color: var(--ink); box-shadow: 0 0 0 4px var(--night); }
+  .pod b { display: block; margin-top: .7rem; font-family: var(--display); font-size: 1rem; overflow-wrap: anywhere; }
+  .pod .sub2 { display: block; font-size: .85rem; opacity: .75; }
+  .pod .avw { display: inline-block; }
+  .pod .avw .dot { width: 1rem; height: 1rem; right: .2rem; bottom: .2rem; }
+  .pod strong { display: block; margin-top: .5rem; font-family: var(--display); font-size: 1.4rem; color: var(--sun); }
+  .lb { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .lb li { display: grid; grid-template-columns: 2.4rem auto 1fr auto; gap: .9rem; align-items: center; padding: .7rem 1rem; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
+  .lb li.me { border-color: var(--lime); background: rgba(218, 247, 103, .1); }
+  .lb .n { font-family: var(--display); font-weight: 700; opacity: .7; text-align: center; }
+  .lb .acc-av { width: 2.8rem; height: 2.8rem; font-size: .9rem; }
+  .avw { position: relative; display: inline-block; }
+  .avw .dot { position: absolute; right: 0; bottom: 0; width: .85rem; height: .85rem; border-radius: 50%; background: #2EE07A; box-shadow: 0 0 0 3px var(--night); }
+  .lb b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  .lb small { display: block; font-size: .8rem; opacity: .7; }
+  .lb small .t { color: var(--lime); opacity: 1; font-weight: 600; }
+  .lb .pt { text-align: right; font-family: var(--display); font-weight: 700; color: var(--sun); }
+  .lb .pt span { display: block; font-family: var(--body); font-weight: 500; font-size: .75rem; color: #fff; opacity: .65; }
+  .lb-note { margin: 1.2rem 0 0; font-size: .88rem; opacity: .7; }
+  .loading { padding: 3rem 1rem; text-align: center; opacity: .7; }
+  @media (max-width: 700px) {
+    .prof { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .pstats { grid-template-columns: 1fr 1fr; }
+    .podium { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+    .pod { padding: 1.3rem .35rem .8rem; border-radius: 18px; }
+    .pod.p1 { padding-top: 1.5rem; }
+    .pod .acc-av { width: 3rem; height: 3rem; font-size: .95rem; }
+    .pod.p1 .acc-av { width: 3.7rem; height: 3.7rem; font-size: 1.1rem; }
+    .pod b { font-size: .8rem; margin-top: .45rem; }
+    .pod .sub2 { display: none; }
+    .pod strong { font-size: 1.05rem; margin-top: .25rem; }
+    .pod .pl { width: 1.8rem; height: 1.8rem; font-size: .8rem; top: -.8rem; }
+    .bk-t { display: none; }
+    .views { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; }
+    .views button { justify-content: center; padding: .65rem .3rem; font-size: .8rem; white-space: normal; text-align: center; line-height: 1.2; }
+    .views button svg { display: none; }
+  }
 
   footer { margin-top: 4rem; padding: 2.5rem 0 3rem; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .9rem; opacity: .75; }
   footer p { margin: 0 0 .5rem; max-width: 70ch; }
@@ -181,13 +268,14 @@
       <svg viewBox="-14 -14 128 128" aria-hidden="true"><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg>
       <span><b>Повір у себе</b><small>молодіжний простір</small></span>
     </a>
-    <a class="back" href="index.html"><span aria-hidden="true">←</span> На головну</a>
+    <div class="hdr-r"><span id="acc-slot"></span><a class="back" href="index.html"><span aria-hidden="true">←</span> <span class="bk-t">На головну</span></a></div>
   </header>
 
   <section class="hero">
     <div>
       <p class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Зала слави</p>
       <h1>Досягнення <em>простору</em></h1>
+      <p class="since" id="since" hidden><i aria-hidden="true"></i><span id="since-t"></span></p>
       <p class="lead">Усе, що ми вже зробили разом, і все, що ще попереду. Кожне досягнення приносить простору бали: чим складніше, тим більше. А на сайті сховані <b>пасхалки</b>: варто комусь одному знайти пасхалку, і вона відкривається для всіх.</p>
     </div>
     <div class="score">
@@ -208,6 +296,16 @@
 
   <div class="tiers" id="tiers" aria-label="Рівні складності"></div>
 
+  <nav class="views" id="views" role="tablist" aria-label="Розділи сторінки">
+    <button type="button" role="tab" data-v="prostir" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Досягнення простору</button>
+    <button type="button" role="tab" data-v="profil" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Мій профіль</button>
+    <button type="button" role="tab" data-v="reityng" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21V11H3v10zM15 21V4H9v17zM21 21v-7h-5v7z"/></svg>Рейтинг</button>
+  </nav>
+
+  <section id="v-profil" class="view" hidden></section>
+  <section id="v-reityng" class="view" hidden></section>
+
+  <div id="v-prostir" class="view">
   <section class="rare" id="rare" hidden>
     <h2>Найрідкісніші знахідки</h2>
     <p class="sub">Пасхалки, які знайшли найменше відвідувачів. Ви серед них?</p>
@@ -239,6 +337,7 @@
     </div>
     <div id="list"></div>
   </section>
+  </div>
 
   <footer>
     <p>Досягнення простору відкриває команда, коли справа зроблена. Пасхалки сайту відкриваються самі: досить, щоб їх знайшла одна людина. Знахідки рахуються анонімно, без реєстрації: ваш браузер отримує випадковий код, тож одна людина з одного пристрою рахується один раз.</p>
@@ -246,10 +345,11 @@
   </footer>
 </div>
 
-<script src="dani.js?v=20261214f"></script>
-<script src="dosyagnennia.js?v=20261214f"></script>
-<script src="dosyagnennia-znaky.js?v=20261214f"></script>
-<script src="pashalky.js?v=20261214f"></script>
+<script src="dani.js?v=20261214g"></script>
+<script src="dosyagnennia.js?v=20261214g"></script>
+<script src="dosyagnennia-znaky.js?v=20261214g"></script>
+<script src="pashalky.js?v=20261214g"></script>
+<script src="akaunt.js?v=20261214g"></script>
 <script>
 (function () {
   var D = window.DANI || {}, A = window.DOSYAGNENNIA, Z = window.ZNAKY || {};
@@ -282,7 +382,10 @@
   /* Стан кожного досягнення */
   function state(a) {
     var src = a.dzherelo || "admin", tsil = a.tsil || 1, v = 0, date = 0, extra = {};
+    var start = new Date(String(D.prostir_z || "").replace(/^(\d{4}-\d{2}-\d{2})$/, "$1T00:00") + (/[zZ]|[+-]\d\d:?\d\d$/.test(D.prostir_z || "") ? "" : ":00+02:00")).getTime();
     if (src === "sait") v = 1;
+    else if (src === "vidkryttia") { v = start && Date.now() >= start ? 1 : 0; date = start; }
+    else if (src === "dni") { v = start ? Math.max(0, Math.floor((Date.now() - start) / 864e5)) : 0; if (v >= tsil) date = start + tsil * 864e5; }
     else if (src === "komanda") { tsil = +D.mistsia || 14; v = (D.komanda || []).length + (D.koordynator ? 1 : 0); }
     else if (!data) v = 0;
     else if (src === "admin") { var p = data.progres[a.id]; if (p) { v = p.znach; date = p.vidkryto; } }
@@ -300,8 +403,8 @@
 
   function medal(a, s, big) {
     var c = TIERS[a.ryven] || TIERS.bronza;
-    var m = el("div", "med" + (a.ryven === "legenda" ? " leg" : ""));
     var showSecret = a.sekret && !s.got;
+    var m = el("div", "med" + (a.ikonka && !showSecret ? " img" : a.ryven === "legenda" ? " leg" : ""));
     if (a.ikonka && !showSecret) { var img = el("img"); img.src = a.ikonka; img.alt = ""; m.appendChild(img); }
     else m.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true">' + (showSecret ? Z.lock : (Z[a.znak] || Z.trophy)) + "</svg>");
     if (s.got) m.insertAdjacentHTML("beforeend", '<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>');
@@ -317,8 +420,8 @@
     return (pct < 1 ? "менше 1" : Math.round(pct)) + "% гостей";
   }
 
-  function card(a, i, prev) {
-    var s = state(a), r = A.ryvni[a.ryven] || {};
+  function card(a, i, prev, sOv) {
+    var s = sOv || state(a), r = A.ryvni[a.ryven] || {};
     var li = el("li", "ach " + (s.got ? "got" : "lock"));
     li.id = a.id;
     li.style.setProperty("--dl", Math.min(i, 14) * .03 + "s");
@@ -334,7 +437,7 @@
     else body.appendChild(el("p", "", a.opys));
     var pts = el("div", "pts"); pts.appendChild(el("b", "", "+" + r.baly)); pts.appendChild(el("span", "", r.nazva));
     head.appendChild(pts);
-    if (a.tsil || a.dzherelo === "komanda") {
+    if (a.tsil || (a.dzherelo === "komanda" && !s.osobyste)) {
       var pr = el("div", "prog"), bar = el("div", "bar"), bi = el("i");
       bar.appendChild(bi); bi.style.setProperty("--p", s.p.toFixed(3)); pr.appendChild(bar);
       var u = a.odynytsi || ["", "", ""];
@@ -342,7 +445,10 @@
       pr.appendChild(sm); body.appendChild(pr);
     }
     var meta = el("div", "meta");
-    if (a.dzherelo === "pashalka") {
+    if (s.osobyste) {
+      if (s.got && s.date) meta.appendChild(el("span", "you", "✓ Отримано " + day(s.date)));
+      else if (s.got) meta.appendChild(el("span", "you", "✓ Отримано"));
+    } else if (a.dzherelo === "pashalka") {
       if (s.got) {
         meta.appendChild(el("span", "", found(s.n)));
         var rr = rarity(s); if (rr) meta.appendChild(el("span", "rar", rr));
@@ -447,6 +553,144 @@
       jump();
     }).catch(function () {});
   }
+  /* Скільки працює простір */
+  (function () {
+    var z = String(D.prostir_z || "");
+    if (!z) return;
+    var start = new Date(z.replace(/^(\d{4}-\d{2}-\d{2})$/, "$1T00:00") + (/[zZ]|[+-]\d\d:?\d\d$/.test(z) ? "" : ":00+02:00")).getTime();
+    if (!start) return;
+    var box = $("since"), t = $("since-t");
+    function tick() {
+      var ms = Date.now() - start;
+      if (ms < 0) { box.hidden = true; return; }
+      var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+      t.innerHTML = "";
+      t.appendChild(document.createTextNode("Працюємо з " + new Date(start).toLocaleDateString("uk-UA", { day: "numeric", month: "long", timeZone: "Europe/Kyiv" }) + " · вже "));
+      t.appendChild(el("b", "", d + " " + pl(d, "день", "дні", "днів") + " " + h + " год " + m + " хв"));
+      box.hidden = false;
+    }
+    tick(); setInterval(tick, 30000);
+  })();
+
+  /* Вкладки: простір, профіль, рейтинг */
+  var view = "prostir";
+  function showView(v, scroll) {
+    if (["prostir", "profil", "reityng"].indexOf(v) < 0) v = "prostir";
+    view = v;
+    $("views").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.v === v)); });
+    $("v-prostir").hidden = v !== "prostir"; $("v-profil").hidden = v !== "profil"; $("v-reityng").hidden = v !== "reityng";
+    if (v === "profil") renderProfil();
+    if (v === "reityng") loadReityng();
+    if (scroll) $("views").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("views").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    history.replaceState(null, "", b.dataset.v === "prostir" ? location.pathname : "#" + b.dataset.v);
+    showView(b.dataset.v, false);
+  });
+  window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (h === "profil" || h === "reityng") showView(h, true); });
+  var AK = window.AKAUNT;
+  var LG = '<svg class="lg" viewBox="-14 -14 128 128" aria-hidden="true"><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg>';
+  var rankCache = null;
+  function renderProfil() {
+    var box = $("v-profil"); box.innerHTML = "";
+    var u = AK && AK.ya();
+    if (!AK || !AK.apiOk) { box.appendChild(el("p", "loading", "Акаунти ще не підключені.")); return; }
+    if (!u) {
+      var c = el("div", "cta"); c.insertAdjacentHTML("beforeend", LG);
+      c.appendChild(el("h2", "", "Ваші особисті досягнення"));
+      c.appendChild(el("p", "", "Створіть акаунт, щоб збирати особисті досягнення, бали й рівні. Пасхалки, які ви вже знайшли на цьому пристрої, одразу зарахуються вам."));
+      var bs = el("div", "btns");
+      var r = el("button", "bt", "Створити акаунт"); r.type = "button"; r.addEventListener("click", function () { AK.open("reiestratsiia"); });
+      var l = el("button", "bt ghost", "У мене вже є акаунт"); l.type = "button"; l.addEventListener("click", function () { AK.open("vhid"); });
+      bs.appendChild(r); bs.appendChild(l); c.appendChild(bs);
+      var pk = el("ul", "perks"); ["Особисті бали й рівні", A.osobysti.length + " особистих досягнень", "22 пасхалки на сайті", "Місце в рейтингу простору"].forEach(function (t) { pk.appendChild(el("li", "", t)); });
+      c.appendChild(pk);
+      box.appendChild(c);
+      return;
+    }
+    if (!rankCache && apiOk && !renderProfil._r) {
+      renderProfil._r = 1;
+      fetch(API + "?a=reityng&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) { renderReityng(j.spysok || []); if (view === "profil") renderProfil(); } }).catch(function () {});
+    }
+    var st = AK.stanOsoby(u);
+    var pr = el("div", "prof");
+    var ring = el("div", "ring"); ring.style.setProperty("--p", st.p.toFixed(3));
+    ring.appendChild(AK.avatar(u)); ring.appendChild(el("span", "lvl", "Рівень " + st.riven));
+    pr.appendChild(ring);
+    var t = el("div"); t.appendChild(el("h2", "", u.imia)); t.appendChild(el("p", "lg-n", "@" + u.login + (u.stvoreno ? " · з нами з " + day(u.stvoreno) : "")));
+    if (u.komanda) t.appendChild(el("span", "tm", "✓ Команда простору · " + u.komanda));
+    pr.appendChild(t);
+    var mine = st.spysok.filter(function (x) { return x.a.dzherelo === "pashalka" && x.s.got; }).length;
+    var ps = el("div", "pstats");
+    [["big", num(st.baly), pl(st.baly, "бал", "бали", "балів")], ["", st.got + " / " + st.vsogo, "досягнень"], ["", mine + " / 22", "пасхалок знайдено"], ["", rankCache && rankCache[u.id] ? "#" + rankCache[u.id] : "—", "місце в рейтингу"]].forEach(function (x) {
+      var d = el("div", x[0]); d.appendChild(el("b", "", x[1])); d.appendChild(el("span", "", x[2])); ps.appendChild(d);
+    });
+    pr.appendChild(ps);
+    var nx = el("div", "nxt"), bar = el("div", "bar"), bi = el("i"); bi.style.setProperty("--p", st.p.toFixed(3)); bar.appendChild(bi); nx.appendChild(bar);
+    var bt = el("div", "bar-t"); bt.appendChild(el("span", "", "Рівень " + st.riven)); bt.appendChild(el("span", "", st.do ? "до рівня " + (st.riven + 1) + ": ще " + (st.do - st.baly) + " " + pl(st.do - st.baly, "бал", "бали", "балів") : "Максимальний рівень!"));
+    nx.appendChild(bt); pr.appendChild(nx);
+    box.appendChild(pr);
+    [["Особисті досягнення", st.spysok.filter(function (x) { return x.a.dzherelo !== "pashalka"; })], ["Пасхалки, знайдені вами", st.spysok.filter(function (x) { return x.a.dzherelo === "pashalka"; })]].forEach(function (g) {
+      var h = el("h3", "cat-title", g[0] + " "); h.appendChild(el("span", "", g[1].filter(function (x) { return x.s.got; }).length + " з " + g[1].length)); box.appendChild(h);
+      var ul = el("ul", "grid");
+      g[1].sort(function (p, q) { return (q.s.got - p.s.got) || (ORDER.indexOf(p.a.ryven) - ORDER.indexOf(q.a.ryven)); }).forEach(function (x, i) { ul.appendChild(card(x.a, i, null, x.s)); });
+      box.appendChild(ul);
+    });
+  }
+  function loadReityng() {
+    var box = $("v-reityng");
+    if (!box.childNodes.length) box.appendChild(el("p", "loading", "Завантажуємо рейтинг…"));
+    if (!apiOk) return;
+    fetch(API + "?a=reityng&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) return;
+      renderReityng(j.spysok || []);
+    }).catch(function () { box.innerHTML = ""; box.appendChild(el("p", "loading", "Не вдалося завантажити рейтинг. Перевірте інтернет.")); });
+  }
+  var MED = { 1: ["#FFD84D", "#C9900E"], 2: ["#E6EBF5", "#8F9BB3"], 3: ["#E9A46A", "#8A4E24"] };
+  function renderReityng(list) {
+    var me = AK && AK.ya();
+    var rows = list.map(function (u) { var st = AK.stanOsoby(u); return { u: u, st: st }; })
+      .sort(function (p, q) { return q.st.baly - p.st.baly || q.st.got - p.st.got || p.u.stvoreno - q.u.stvoreno; });
+    rankCache = {}; rows.forEach(function (r, i) { rankCache[r.u.id] = i + 1; });
+    var box = $("v-reityng"); box.innerHTML = "";
+    if (!rows.length) {
+      var c = el("div", "cta"); c.insertAdjacentHTML("beforeend", LG); c.appendChild(el("h2", "", "Рейтинг ще порожній"));
+      c.appendChild(el("p", "", "Створіть акаунт першим, і ваше ім'я відкриє рейтинг простору!"));
+      if (AK && !me) { var b = el("button", "bt", "Створити акаунт"); b.type = "button"; b.addEventListener("click", function () { AK.open("reiestratsiia"); }); c.appendChild(b); }
+      box.appendChild(c); return;
+    }
+    function av(u) { var w = el("span", "avw"); w.appendChild(AK.avatar(u)); if (u.onlain) { var d = el("span", "dot"); d.title = "Зараз на сайті"; w.appendChild(d); } return w; }
+    var pod = el("div", "podium");
+    [1, 0, 2].forEach(function (k) {
+      var r = rows[k]; if (!r) { pod.appendChild(el("div")); return; }
+      var p = el("div", "pod p" + (k + 1)); var c = MED[k + 1];
+      var plc = el("span", "pl", String(k + 1)); plc.style.background = "linear-gradient(150deg," + c[0] + "," + c[1] + ")"; p.appendChild(plc);
+      p.appendChild(av(r.u)); p.appendChild(el("b", "", r.u.imia));
+      p.appendChild(el("span", "sub2", "Рівень " + r.st.riven + " · " + r.st.got + " " + pl(r.st.got, "досягнення", "досягнення", "досягнень")));
+      p.appendChild(el("strong", "", num(r.st.baly)));
+      pod.appendChild(p);
+    });
+    box.appendChild(pod);
+    var ul = el("ul", "lb");
+    rows.forEach(function (r, i) {
+      var li = el("li", me && me.id === r.u.id ? "me" : "");
+      li.appendChild(el("span", "n", String(i + 1)));
+      li.appendChild(av(r.u));
+      var t = el("div"); t.appendChild(el("b", "", r.u.imia + (me && me.id === r.u.id ? " (ви)" : "")));
+      var sm = el("small", "", "Рівень " + r.st.riven + " · " + r.st.got + " з " + r.st.vsogo + " досягнень");
+      if (r.u.komanda) { sm.appendChild(document.createTextNode(" · ")); sm.appendChild(el("span", "t", "команда: " + r.u.komanda)); }
+      t.appendChild(sm); li.appendChild(t);
+      var pt = el("div", "pt", num(r.st.baly)); pt.appendChild(el("span", "", pl(r.st.baly, "бал", "бали", "балів"))); li.appendChild(pt);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    box.appendChild(el("p", "lb-note", "Зелена крапка — людина зараз на сайті. Рейтинг оновлюється кожні пів хвилини."));
+  }
+  if (AK) AK.onChange(function () { if (view === "profil") renderProfil(); if (view === "reityng") loadReityng(); });
+  setInterval(function () { if (!document.hidden && view === "reityng") loadReityng(); }, 30000);
+  (function () { var h = location.hash.slice(1); if (h === "profil" || h === "reityng") showView(h, true); })();
+
   render();
   load();
   setInterval(function () { if (!document.hidden) load(); }, 20000);

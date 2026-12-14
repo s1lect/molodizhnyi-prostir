@@ -33,6 +33,9 @@ var PASHALKY = ["dzen", "snizhnyi-vykhor", "do-dna", "myslyvets", "soniachnyi-ud
 var ARK_VIDVIDUVACHI = "Відвідувачі";
 var ARK_ZNAKHIDKY = "Знахідки";
 var ARK_PROGRES = "Прогрес досягнень";
+var ARK_AKAUNTY = "Акаунти";
+var ARK_OS_ZNAKHIDKY = "Особисті знахідки";
+var AK_KOLONKY = ["id", "Логін", "Ім'я", "Сіль", "Хеш", "Створено", "Команда", "Особисті досягнення", "Останній вхід", "Токени", "Заблоковано"];
 
 function tablytsia_() {
   return TABLYTSIA ? SpreadsheetApp.openById(TABLYTSIA) : SpreadsheetApp.getActiveSpreadsheet();
@@ -87,7 +90,10 @@ function klitynka_(s, max) {
 
 // Публічний стан: скільки листів і якого типу. Тексти видно тільки після відкриття.
 function doGet(e) {
-  if (e && e.parameter && e.parameter.a === "dos") return json_(dos_());
+  var a = e && e.parameter && e.parameter.a;
+  if (a === "dos") return json_(dos_());
+  if (a === "onlain") return json_(onlain_());
+  if (a === "reityng") return json_(reityng_());
   var vidkryto = Date.now() >= new Date(VIDKRYTTIA).getTime();
   var all = riadky_();
   return json_({
@@ -106,7 +112,13 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false, message: "Неправильний запит" }); }
   if (d.a === "lyst") return json_(novyi_(d));
   if (d.a === "vizyt") return json_(vizyt_(d.prystrii));
-  if (d.a === "znahidka") return json_(znahidka_(d.prystrii, d.id));
+  if (d.a === "znahidka") { var zr = znahidka_(d.prystrii, d.id); if (zr.ok && d.token) { var ua = poTokenu_(d.token); if (ua) osZnahidky_(ua.id, [d.id]); } return json_(zr); }
+  if (d.a === "reiestratsiia") return json_(reiestratsiia_(d));
+  if (d.a === "vhid") return json_(vhid_(d.login, d.parol2));
+  if (d.a === "ya") return json_(ya_(d.token));
+  if (d.a === "vyhid") return json_(vyhid_(d.token));
+  if (d.a === "puls") return json_(puls_(d.token));
+  if (d.a === "syncznahidky") { var us = poTokenu_(d.token); if (!us) return json_({ ok: false, message: "Увійдіть ще раз" }); osZnahidky_(us.id, d.ids || []); return json_(ya_(d.token)); }
   if (!PAROL || String(d.parol || "") !== PAROL) { Utilities.sleep(1000); return json_({ ok: false, message: PAROL ? "Неправильний пароль" : "Пароль адміна ще не задано в Apps Script" }); }
   if (d.a === "admin") {
     return json_({ ok: true, zakryttia: ZAKRYTTIA, vidkryttia: VIDKRYTTIA, lysty: riadky_().map(function (l) { delete l.row; return l; }) });
@@ -114,6 +126,11 @@ function doPost(e) {
   if (d.a === "status" && STATUSY.indexOf(d.status) >= 0) return json_(zminyty_(d.id, 8, d.status));
   if (d.a === "zbulosia" && ZBULOSIA.indexOf(d.zbulosia) >= 0) return json_(zminyty_(d.id, 9, d.zbulosia));
   if (d.a === "progres") return json_(progres_(d.id, d.znach, d.vidkryto));
+  if (d.a === "akaunty") return json_(akauntyAdmin_());
+  if (d.a === "zviazaty") return json_(zminytyAk_(d.acc, 7, String(d.komanda || "").slice(0, 60)));
+  if (d.a === "osobyste") return json_(osobyste_(d.acc, d.id, d.znach));
+  if (d.a === "novyiparol") return json_(novyiParol_(d.acc, d.novyi));
+  if (d.a === "blok") return json_(zminytyAk_(d.acc, 11, d.blok ? "так" : ""));
   return json_({ ok: false, message: "Невідома дія" });
 }
 
@@ -146,7 +163,10 @@ function novyi_(d) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    arkush_().appendRow([id, new Date(), typ, klitynka_(tekst, 1500), klitynka_(d.imia, 80), klitynka_(d.kontakt, 150), d.publichno === false ? "ні" : "так", "очікує", "", ""]);
+    var avtor = d.token ? poTokenu_(d.token) : null;
+    var ksh = arkush_();
+    if (ksh.getRange(1, 11).getValue() !== "Акаунт") ksh.getRange(1, 11).setValue("Акаунт").setFontWeight("bold");
+    ksh.appendRow([id, new Date(), typ, klitynka_(tekst, 1500), klitynka_(d.imia, 80), klitynka_(d.kontakt, 150), d.publichno === false ? "ні" : "так", "очікує", "", "", avtor ? avtor.id : ""]);
   } finally { lock.releaseLock(); }
   try { lystNaPoshtu_(id, typ, tekst, d.imia, d.kontakt, d.publichno !== false); } catch (x) {}
   return { ok: true, id: id };
@@ -238,6 +258,203 @@ function dos_() {
   };
   cache.put("dos", JSON.stringify(o), 20);
   return o;
+}
+
+// ---------- АКАУНТИ ----------
+// Зберігаємо лише логін, ім'я на сайті і хеш пароля (із сіллю). Пошти й телефона не просимо.
+function hex_(bytes) { return bytes.map(function (b) { return ("0" + (b & 255).toString(16)).slice(-2); }).join(""); }
+function sha_(s) { return hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
+function hashParol_(sil, parol) { var h = sil + "|" + parol; for (var i = 0; i < 300; i++) h = sha_(h + sil); return h; }
+function akRow_(r, i) {
+  var progres = {}; try { progres = JSON.parse(r[7] || "{}"); } catch (x) {}
+  var tokeny = []; try { tokeny = JSON.parse(r[9] || "[]"); } catch (x) {}
+  return { row: i + 2, id: String(r[0]), login: String(r[1]), imia: String(r[2]), sil: String(r[3]), hesh: String(r[4]),
+    stvoreno: r[5] instanceof Date ? r[5].getTime() : 0, komanda: String(r[6] || ""), progres: progres,
+    ostannii: r[8] instanceof Date ? r[8].getTime() : 0, tokeny: tokeny, blok: String(r[10]) === "так" };
+}
+function akaunty_() {
+  var sh = ark_(ARK_AKAUNTY, AK_KOLONKY);
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, AK_KOLONKY.length).getValues().map(akRow_).filter(function (a) { return a.id; });
+}
+function poTokenu_(token) {
+  token = String(token || "");
+  if (token.length < 30) return null;
+  var h = sha_(token);
+  var sh = ark_(ARK_AKAUNTY, AK_KOLONKY);
+  var f = sh.getRange("J:J").createTextFinder(h).findNext();
+  if (!f) return null;
+  var a = akRow_(sh.getRange(f.getRow(), 1, 1, AK_KOLONKY.length).getValues()[0], f.getRow() - 2);
+  return a.blok || a.tokeny.indexOf(h) < 0 ? null : a;
+}
+function publichnyi_(a) {
+  return { id: a.id, login: a.login, imia: a.imia, komanda: a.komanda, stvoreno: a.stvoreno, progres: a.progres };
+}
+function novyiToken_(a) {
+  var t = Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "");
+  var tokeny = [sha_(t)].concat(a.tokeny).slice(0, 6);
+  var sh = ark_(ARK_AKAUNTY, AK_KOLONKY);
+  sh.getRange(a.row, 9, 1, 2).setValues([[new Date(), JSON.stringify(tokeny)]]);
+  return t;
+}
+function reiestratsiia_(d) {
+  var login = String(d.login || "").trim().toLowerCase(), imia = String(d.imia || "").trim().replace(/\s+/g, " ");
+  var parol = String(d.parol2 || "");
+  if (!/^[a-z0-9_.]{3,20}$/.test(login)) return { ok: false, message: "Логін: 3–20 латинських літер, цифр, крапок чи «_»" };
+  if (imia.length < 2 || imia.length > 30) return { ok: false, message: "Ім'я на сайті: від 2 до 30 символів" };
+  if (parol.length < 6) return { ok: false, message: "Пароль має бути не коротшим за 6 символів" };
+  var cache = CacheService.getScriptCache(), n = +(cache.get("reg") || 0);
+  if (n > 30) return { ok: false, message: "Забагато реєстрацій, спробуйте за кілька хвилин" };
+  cache.put("reg", String(n + 1), 600);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_AKAUNTY, AK_KOLONKY);
+    if (sh.getLastRow() > 1 && sh.getRange(2, 2, sh.getLastRow() - 1, 1).createTextFinder(login).matchEntireCell(true).findNext()) return { ok: false, message: "Такий логін уже зайнятий" };
+    var id = Utilities.getUuid().replace(/-/g, "").slice(0, 10), sil = Utilities.getUuid().replace(/-/g, "");
+    sh.appendRow([id, login, klitynka_(imia, 30), sil, hashParol_(sil, parol), new Date(), "", "{}", "", "[]", ""]);
+    var a = akRow_(sh.getRange(sh.getLastRow(), 1, 1, AK_KOLONKY.length).getValues()[0], sh.getLastRow() - 2);
+    var t = novyiToken_(a);
+    if (d.ids) osZnahidky_(id, d.ids);
+    cache.remove("reityng");
+    return { ok: true, token: t, ya: yaDani_(a) };
+  } finally { lock.releaseLock(); }
+}
+function vhid_(login, parol) {
+  login = String(login || "").trim().toLowerCase();
+  var cache = CacheService.getScriptCache(), k = "l_" + login, n = +(cache.get(k) || 0);
+  if (n >= 8) return { ok: false, message: "Забагато спроб. Зачекайте 10 хвилин" };
+  var a = akaunty_().filter(function (x) { return x.login === login; })[0];
+  if (!a || a.hesh !== hashParol_(a.sil, String(parol || ""))) { cache.put(k, String(n + 1), 600); Utilities.sleep(700); return { ok: false, message: "Неправильний логін або пароль" }; }
+  if (a.blok) return { ok: false, message: "Акаунт заблоковано. Зверніться до команди простору" };
+  cache.remove(k);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try { return { ok: true, token: novyiToken_(a), ya: yaDani_(a) }; } finally { lock.releaseLock(); }
+}
+function yaDani_(a) {
+  var o = publichnyi_(a);
+  o.znahidky = osZnahidkyAk_(a.id);
+  o.lyst = arkush_().getRange("K:K").createTextFinder(a.id).matchEntireCell(true).findAll().some(function (c) { return arkush_().getRange(c.getRow(), 8).getValue() === "схвалено"; });
+  return o;
+}
+function ya_(token) {
+  var a = poTokenu_(token);
+  if (!a) return { ok: false, message: "Увійдіть ще раз" };
+  return { ok: true, ya: yaDani_(a) };
+}
+function vyhid_(token) {
+  var a = poTokenu_(token);
+  if (!a) return { ok: true };
+  var h = sha_(String(token));
+  ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 10).setValue(JSON.stringify(a.tokeny.filter(function (x) { return x !== h; })));
+  CacheService.getScriptCache().remove("on_" + a.id);
+  return { ok: true };
+}
+function puls_(token) {
+  var a = poTokenu_(token);
+  if (!a) return { ok: false, message: "Увійдіть ще раз" };
+  var cache = CacheService.getScriptCache();
+  cache.put("on_" + a.id, String(Date.now()), 150);
+  if (!cache.get("seen_" + a.id)) { cache.put("seen_" + a.id, "1", 900); ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 9).setValue(new Date()); }
+  return { ok: true };
+}
+function osZnahidky_(acc, ids) {
+  ids = (ids || []).filter(function (id) { return PASHALKY.indexOf(id) >= 0; }).slice(0, 30);
+  if (!ids.length) return;
+  var sh = ark_(ARK_OS_ZNAKHIDKY, ["Ключ", "Акаунт", "Пасхалка", "Коли"]);
+  ids.forEach(function (id) {
+    var k = acc + "|" + id;
+    if (!ie_(sh, k)) sh.appendRow([k, acc, id, new Date()]);
+  });
+  CacheService.getScriptCache().remove("reityng");
+}
+function osZnahidkyAk_(acc) {
+  var sh = ark_(ARK_OS_ZNAKHIDKY, ["Ключ", "Акаунт", "Пасхалка", "Коли"]);
+  return sh.getRange("B:B").createTextFinder(acc).matchEntireCell(true).findAll().map(function (c) { return String(sh.getRange(c.getRow(), 3).getValue()); });
+}
+function onlainIds_(list) {
+  var cache = CacheService.getScriptCache();
+  var got = cache.getAll(list.map(function (a) { return "on_" + a.id; }));
+  return list.filter(function (a) { return got["on_" + a.id]; }).map(function (a) { return a.id; });
+}
+function onlain_() {
+  var cache = CacheService.getScriptCache();
+  var linked = cache.get("linked");
+  linked = linked ? JSON.parse(linked) : null;
+  if (!linked) {
+    linked = akaunty_().filter(function (a) { return a.komanda && !a.blok; }).map(function (a) { return { id: a.id, komanda: a.komanda }; });
+    cache.put("linked", JSON.stringify(linked), 300);
+  }
+  var on = onlainIds_(linked);
+  return { ok: true, onlain: linked.filter(function (a) { return on.indexOf(a.id) >= 0; }).map(function (a) { return a.komanda; }) };
+}
+function reityng_() {
+  var cache = CacheService.getScriptCache();
+  var c = cache.get("reityng"), lysty;
+  var spysok;
+  if (c) spysok = JSON.parse(c);
+  else {
+    var zn = {}, sh = ark_(ARK_OS_ZNAKHIDKY, ["Ключ", "Акаунт", "Пасхалка", "Коли"]);
+    if (sh.getLastRow() > 1) sh.getRange(2, 2, sh.getLastRow() - 1, 2).getValues().forEach(function (r) { (zn[r[0]] = zn[r[0]] || []).push(String(r[1])); });
+    var kap = arkush_(), shvaleni = {};
+    if (kap.getLastRow() > 1 && kap.getLastColumn() >= 11) kap.getRange(2, 8, kap.getLastRow() - 1, 4).getValues().forEach(function (r) { if (r[0] === "схвалено" && r[3]) shvaleni[r[3]] = 1; });
+    spysok = akaunty_().filter(function (a) { return !a.blok; }).map(function (a) {
+      var o = publichnyi_(a); o.znahidky = zn[a.id] || []; o.lyst = !!shvaleni[a.id]; return o;
+    });
+    cache.put("reityng", JSON.stringify(spysok), 30);
+  }
+  var on = onlainIds_(spysok);
+  spysok.forEach(function (a) { a.onlain = on.indexOf(a.id) >= 0; });
+  return { ok: true, spysok: spysok };
+}
+// Адмін
+function akauntyAdmin_() {
+  var list = akaunty_();
+  var on = onlainIds_(list);
+  return { ok: true, spysok: list.map(function (a) {
+    var o = publichnyi_(a); o.ostannii = a.ostannii; o.blok = a.blok; o.onlain = on.indexOf(a.id) >= 0; return o;
+  }) };
+}
+function znaitAk_(acc) { return akaunty_().filter(function (a) { return a.id === String(acc); })[0]; }
+function zminytyAk_(acc, col, value) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var a = znaitAk_(acc);
+    if (!a) return { ok: false, message: "Акаунт не знайдено" };
+    if (col === 7 && value) {
+      // одна людина з команди — один акаунт
+      akaunty_().forEach(function (b) { if (b.komanda === value && b.id !== a.id) ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(b.row, 7).setValue(""); });
+    }
+    ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, col).setValue(value);
+    var cache = CacheService.getScriptCache(); cache.remove("linked"); cache.remove("reityng");
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+function osobyste_(acc, id, znach) {
+  if (!/^[a-z0-9-]{2,40}$/.test(String(id || ""))) return { ok: false, message: "Неправильне досягнення" };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var a = znaitAk_(acc);
+    if (!a) return { ok: false, message: "Акаунт не знайдено" };
+    znach = Math.max(0, Math.min(100000, Math.round(+znach || 0)));
+    if (znach) a.progres[id] = { z: znach, t: (a.progres[id] && a.progres[id].t) || Date.now() }; else delete a.progres[id];
+    ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 8).setValue(JSON.stringify(a.progres));
+    CacheService.getScriptCache().remove("reityng");
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+function novyiParol_(acc, novyi) {
+  novyi = String(novyi || "");
+  if (novyi.length < 6) return { ok: false, message: "Пароль має бути не коротшим за 6 символів" };
+  var a = znaitAk_(acc);
+  if (!a) return { ok: false, message: "Акаунт не знайдено" };
+  var sil = Utilities.getUuid().replace(/-/g, "");
+  ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 4, 1, 2).setValues([[sil, hashParol_(sil, novyi)]]);
+  ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 10).setValue("[]");
+  return { ok: true };
 }
 
 // Лист-сповіщення адміну: текст листа, кнопки «Додати» і «Відхилити», посилання на адмінку й пароль

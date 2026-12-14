@@ -37,7 +37,8 @@
     wait.forEach(function (id) { report(id); });
   })();
   function report(id) {
-    return post({ a: "znahidka", id: id }).then(function (j) {
+    var tk = window.AKAUNT && window.AKAUNT.token ? window.AKAUNT.token() : "";
+    return post({ a: "znahidka", id: id, token: tk || undefined }).then(function (j) {
       if (!j || !j.ok) {
         var w; try { w = JSON.parse(get("prostir-nadislaty")) || []; } catch (e) { w = []; }
         if (w.indexOf(id) < 0) { w.push(id); set("prostir-nadislaty", JSON.stringify(w)); }
@@ -80,7 +81,7 @@
     t.style.setProperty("--a", c[0]); t.style.setProperty("--b", c[1]); t.style.setProperty("--g", c[2]);
     var baly = (A.ryvni[a.ryven] || {}).baly || 0;
     t.innerHTML = '<div class="ach-m"><span><svg viewBox="0 0 24 24">' + (Z[a.znak] || Z.trophy || "") + '</svg></span></div>' +
-      '<div><small>Досягнення розблоковано</small><b></b><i>+' + baly + ' ' + pl(baly, "бал", "бали", "балів") + ' для простору</i></div>';
+      '<div><small>Досягнення розблоковано</small><b></b><i>+' + baly + ' ' + pl(baly, "бал", "бали", "балів") + (window.AKAUNT && window.AKAUNT.ya && window.AKAUNT.ya() ? ' вам і простору' : ' для простору') + '</i></div>';
     t.querySelector("b").textContent = a.nazva;
     box.appendChild(t);
     requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add("on"); }); });
@@ -104,7 +105,8 @@
     try { window.dispatchEvent(new CustomEvent("pashalka", { detail: id })); } catch (e) {}
     if (id !== "vsevydiuche-oko" && list.filter(function (x) { return x !== "vsevydiuche-oko"; }).length >= 10) setTimeout(function () { znaishov("vsevydiuche-oko"); }, 1200);
   }
-  window.PASHALKY = { znaishov: znaishov, mine: mine, prystrii: function () { return dev; } };
+  window.PASHALKY = { znaishov: znaishov, mine: mine, prystrii: function () { return dev; },
+    toast: function (a, text) { var line = toast(a); if (text) line.textContent = text; } };
 
   /* ----- Час і дні ----- */
   var now = new Date(), h = now.getHours();
