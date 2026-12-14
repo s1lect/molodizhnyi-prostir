@@ -260,7 +260,7 @@ window.DANI = {
     // Адреса сервера капсули (Google Apps Script, закінчується на /exec). Як підключити: файл kapsula.gs.
     // Коли адреса вказана, листи спершу йдуть на перевірку адміну (kapsula-admin.html),
     // на сайті наживо видно схвалені листи, а lystiv і lysty нижче вже не потрібні.
-    adresa: "",
+    adresa: "https://script.google.com/macros/s/AKfycbyLtuv6ityMGPEBX8Or5eiHD81cc1b7njMwpzoztvwI7Bei2cqWaHMuJqiXDls7L3YdCw/exec",
     zakryttia: "2026-12-31T23:59",
     vidkryttia: "",
     lystiv: 0,
