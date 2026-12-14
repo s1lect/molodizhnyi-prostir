@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Капсула часу: перевірка листів</title>
+<title>Адмінка простору: капсула й досягнення</title>
 <meta name="theme-color" content="#0D1446">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,6 +88,29 @@
   .toast { visibility: hidden; }
   .toast.on { transform: translate(-50%, 0); visibility: visible; }
   .toast button { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: .4rem .9rem; font-weight: 600; }
+  .switch { display: inline-flex; gap: .3rem; padding: .3rem; margin: 0 0 1.6rem; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); }
+  .switch button { border: 0; border-radius: 999px; padding: .55rem 1.2rem; background: none; color: #fff; font-weight: 600; }
+  .switch button[aria-selected="true"] { background: var(--lime); color: var(--ink); }
+  .dos-intro { max-width: 70ch; opacity: .8; margin: 0 0 1.2rem; font-size: .95rem; }
+  .dos-intro a { color: var(--lime); }
+  .dcat { font-family: var(--display); font-size: 1rem; margin: 2rem 0 .8rem; }
+  .drows { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .drow { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: .85rem 1rem; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); }
+  .drow.got { border-color: rgba(218, 247, 103, .5); background: rgba(218, 247, 103, .08); }
+  .dmed { width: 2.8rem; height: 2.8rem; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(from 210deg, var(--a), var(--b), var(--a)); position: relative; }
+  .dmed::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #141C5C; }
+  .dmed svg { position: relative; width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--a); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .drow b { display: block; font-weight: 600; }
+  .drow small { display: block; opacity: .7; font-size: .85rem; }
+  .drow em { font-style: normal; font-size: .75rem; font-weight: 700; color: var(--a); }
+  .dctl { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
+  .dctl input { width: 5.5rem; font: inherit; text-align: center; padding: .45rem .4rem; border-radius: 12px; border: 2px solid transparent; background: #fff; color: var(--ink); }
+  .dctl input:focus { outline: none; border-color: var(--lime); }
+  .dctl .st { min-width: 5.5rem; font-size: .8rem; opacity: .75; text-align: right; }
+  .step { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .08); color: #fff; font-size: 1.1rem; line-height: 1; }
+  .tog { border: 2px solid rgba(255, 255, 255, .35); background: none; color: #fff; border-radius: 999px; padding: .45rem 1rem; font-weight: 600; }
+  .tog[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+  @media (max-width: 640px) { .drow { grid-template-columns: auto 1fr; } .dctl { grid-column: 1 / -1; justify-content: flex-start; } }
   .foot { margin: 3rem 0 2rem; font-size: .85rem; opacity: .6; }
   .foot a { color: inherit; }
   @media (max-width: 560px) { .stats { gap: .5rem; } .stat { padding: .9rem; } }
@@ -99,7 +122,7 @@
   <header>
     <a class="brand" href="index.html#kapsula">
       <svg viewBox="-14 -14 128 128" aria-hidden="true"><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg>
-      <span><b>Капсула часу</b><small>перевірка листів</small></span>
+      <span><b>Повір у себе</b><small>адмінка простору</small></span>
     </a>
     <button class="ghost" id="logout" type="button" hidden>Вийти</button>
   </header>
@@ -114,6 +137,16 @@
     <button class="btn btn-ok" type="submit" id="go">Увійти</button>
     <p class="err" id="err" role="alert"></p>
   </form>
+
+  <div class="switch" id="switch" role="tablist" hidden>
+    <button type="button" role="tab" data-v="lysty" aria-selected="true">Листи капсули</button>
+    <button type="button" role="tab" data-v="dos" aria-selected="false">Досягнення</button>
+  </div>
+
+  <section id="dos-app" hidden>
+    <p class="dos-intro">Тут ви відмічаєте досягнення простору. Число зберігається само, а досягнення відкривається на сторінці <a href="dosyagnennia.html">«Досягнення»</a>, щойно прогрес дійде до цілі. Досягнення капсули, відвідувачів, команди й пасхалок рахуються автоматично, тож їх тут немає.</p>
+    <div id="dos-list"></div>
+  </section>
 
   <main id="app" hidden>
     <div class="stats">
@@ -136,7 +169,9 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="undo">Скасувати</button></div>
 
-<script src="dani.js?v=20261214e"></script>
+<script src="dani.js?v=20261214f"></script>
+<script src="dosyagnennia.js?v=20261214f"></script>
+<script src="dosyagnennia-znaky.js?v=20261214f"></script>
 <script>
 (function () {
   var K = (window.DANI || {}).kapsula || {};
@@ -187,7 +222,7 @@
   }
 
   function showLogin(msg) {
-    $("login").hidden = false; $("app").hidden = true; $("logout").hidden = true;
+    $("login").hidden = false; $("app").hidden = true; $("logout").hidden = true; $("switch").hidden = true; $("dos-app").hidden = true;
     $("err").textContent = msg || "";
     $("pass").focus();
   }
@@ -198,7 +233,9 @@
       }
       letters = j.lysty || [];
       $("upd").textContent = "Оновлено о " + new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
-      $("login").hidden = true; $("app").hidden = false; $("logout").hidden = demo;
+      $("login").hidden = true; $("logout").hidden = demo;
+      $("switch").hidden = demo;
+      showView(view);
       render(quiet);
       handleFocus();
       return true;
@@ -348,6 +385,78 @@
   $("logout").addEventListener("click", function () {
     savePass(""); pass = ""; $("pass").value = ""; showLogin("");
   });
+  /* ----- Досягнення простору ----- */
+  var view = "lysty", dosLoaded = false;
+  function showView(v) {
+    view = v;
+    $("switch").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.v === v)); });
+    $("app").hidden = v !== "lysty";
+    $("dos-app").hidden = v !== "dos";
+    if (v === "dos" && !dosLoaded) loadDos();
+  }
+  $("switch").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) showView(b.dataset.v); });
+  var AD = window.DOSYAGNENNIA || { spysok: [], ryvni: {}, kategorii: {} }, ZN = window.ZNAKY || {};
+  var TC = { bronza: ["#E9A46A", "#8A4E24"], sriblo: ["#E6EBF5", "#8F9BB3"], zoloto: ["#FFD84D", "#C9900E"], platyna: ["#9FF3E6", "#4A9FD9"], legenda: ["#DAF767", "#FF8870"] };
+  function pl(n, a, b, c) { var m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); }
+  function loadDos() {
+    $("dos-list").textContent = "Завантажую…";
+    fetch(API + "?a=dos&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+      dosLoaded = true; renderDos((j && j.progres) || {});
+    }).catch(function () { $("dos-list").textContent = "Не вдалося завантажити. Перевірте інтернет і натисніть «Досягнення» ще раз."; });
+  }
+  function renderDos(progres) {
+    var box = $("dos-list"); box.innerHTML = "";
+    Object.keys(AD.kategorii).forEach(function (k) {
+      var part = AD.spysok.filter(function (a) { return a.kat === k && (a.dzherelo || "admin") === "admin"; });
+      if (!part.length) return;
+      box.appendChild(el("h3", "dcat", AD.kategorii[k]));
+      var ul = el("ul", "drows");
+      part.forEach(function (a) { ul.appendChild(dosRow(a, progres[a.id] || { znach: 0 })); });
+      box.appendChild(ul);
+    });
+  }
+  function dosRow(a, p) {
+    var li = el("li", "drow"), c = TC[a.ryven] || TC.bronza, tsil = a.tsil || 1;
+    li.style.setProperty("--a", c[0]); li.style.setProperty("--b", c[1]);
+    var m = el("div", "dmed"); m.innerHTML = '<svg viewBox="0 0 24 24">' + (ZN[a.znak] || "") + "</svg>"; li.appendChild(m);
+    var t = el("div"); t.appendChild(el("b", "", a.nazva)); t.appendChild(el("small", "", a.opys));
+    t.appendChild(el("em", "", ((AD.ryvni[a.ryven] || {}).nazva || "") + " · +" + ((AD.ryvni[a.ryven] || {}).baly || 0) + " балів" + (a.sekret ? " · секретне" : "")));
+    li.appendChild(t);
+    var ctl = el("div", "dctl"), st = el("span", "st");
+    var val = +p.znach || 0, timer;
+    function mark() { li.classList.toggle("got", val >= tsil); }
+    function save() {
+      clearTimeout(timer); st.textContent = "…";
+      timer = setTimeout(function () {
+        call({ a: "progres", id: a.id, znach: val, vidkryto: val >= tsil }).then(function (j) {
+          if (!j || !j.ok) throw new Error((j && j.message) || "");
+          st.textContent = val >= tsil ? "Відкрито ✨" : "Збережено ✓";
+        }).catch(function (e) { st.textContent = "Помилка"; toast("Не вдалося зберегти" + (e && e.message ? ": " + e.message : "")); });
+      }, 600);
+    }
+    if (a.tsil) {
+      var minus = el("button", "step", "−"), plus = el("button", "step", "+"), inp = el("input");
+      minus.type = plus.type = "button"; minus.setAttribute("aria-label", "Менше"); plus.setAttribute("aria-label", "Більше");
+      inp.type = "number"; inp.min = "0"; inp.value = val; inp.setAttribute("aria-label", a.nazva);
+      var set = function (v) { val = Math.max(0, Math.round(+v || 0)); inp.value = val; mark(); save(); };
+      minus.addEventListener("click", function () { set(val - 1); });
+      plus.addEventListener("click", function () { set(val + 1); });
+      inp.addEventListener("change", function () { set(inp.value); });
+      var u = a.odynytsi || ["", "", ""];
+      ctl.appendChild(minus); ctl.appendChild(inp); ctl.appendChild(plus);
+      ctl.appendChild(el("span", "st", "з " + tsil + (u[2] ? " " + pl(tsil, u[0], u[1], u[2]) : "")));
+    } else {
+      var tg = el("button", "tog"); tg.type = "button";
+      var paint = function () { tg.setAttribute("aria-pressed", String(val >= 1)); tg.textContent = val >= 1 ? "✓ Відкрито" : "Ще ні"; };
+      tg.addEventListener("click", function () { val = val >= 1 ? 0 : 1; paint(); mark(); save(); });
+      paint(); ctl.appendChild(tg);
+    }
+    ctl.appendChild(st);
+    mark();
+    li.appendChild(ctl);
+    return li;
+  }
+
   $("refresh").addEventListener("click", function () {
     var b = this; b.disabled = true; b.textContent = "Оновлюю…";
     load(true).then(function () { b.disabled = false; b.textContent = "Оновити"; });

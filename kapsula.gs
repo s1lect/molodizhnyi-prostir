@@ -26,8 +26,32 @@ var TYPY = ["Мрія", "План", "Лист собі", "Для простор�
 var STATUSY = ["очікує", "схвалено", "відхилено"];
 var ZBULOSIA = ["", "так", "частково", "ні"];
 
+// ДОСЯГНЕННЯ: пасхалки сайту (мають збігатися з dosyagnennia.js), аркуші для знахідок, відвідувачів і прогресу
+var PASHALKY = ["dzen", "snizhnyi-vykhor", "do-dna", "myslyvets", "soniachnyi-udar", "zlovy-zirku", "kinoman", "znaiu-vsikh",
+  "povir-u-sebe", "ne-terpytsia", "lyst-sobi", "holos-molodi", "konspekt", "taiemne-slovo", "konami", "pikselnyi-detektyv",
+  "spidraner", "nichna-sova", "rannia-ptashka", "svii-u-doshku", "sviatkovyi-hist", "vsevydiuche-oko"];
+var ARK_VIDVIDUVACHI = "Відвідувачі";
+var ARK_ZNAKHIDKY = "Знахідки";
+var ARK_PROGRES = "Прогрес досягнень";
+
+function tablytsia_() {
+  return TABLYTSIA ? SpreadsheetApp.openById(TABLYTSIA) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
+function ark_(nazva, kolonky) {
+  var ss = tablytsia_();
+  var sh = ss.getSheetByName(nazva);
+  if (!sh) {
+    sh = ss.insertSheet(nazva);
+    sh.appendRow(kolonky);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, kolonky.length).setFontWeight("bold");
+  }
+  return sh;
+}
+
 function arkush_() {
-  var ss = TABLYTSIA ? SpreadsheetApp.openById(TABLYTSIA) : SpreadsheetApp.getActiveSpreadsheet();
+  var ss = tablytsia_();
   var sh = ss.getSheetByName(ARKUSH);
   if (!sh) {
     sh = ss.insertSheet(ARKUSH);
@@ -62,7 +86,8 @@ function klitynka_(s, max) {
 }
 
 // Публічний стан: скільки листів і якого типу. Тексти видно тільки після відкриття.
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.a === "dos") return json_(dos_());
   var vidkryto = Date.now() >= new Date(VIDKRYTTIA).getTime();
   var all = riadky_();
   return json_({
@@ -80,12 +105,15 @@ function doPost(e) {
   var d = {};
   try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false, message: "Неправильний запит" }); }
   if (d.a === "lyst") return json_(novyi_(d));
+  if (d.a === "vizyt") return json_(vizyt_(d.prystrii));
+  if (d.a === "znahidka") return json_(znahidka_(d.prystrii, d.id));
   if (!PAROL || String(d.parol || "") !== PAROL) { Utilities.sleep(1000); return json_({ ok: false, message: PAROL ? "Неправильний пароль" : "Пароль адміна ще не задано в Apps Script" }); }
   if (d.a === "admin") {
     return json_({ ok: true, zakryttia: ZAKRYTTIA, vidkryttia: VIDKRYTTIA, lysty: riadky_().map(function (l) { delete l.row; return l; }) });
   }
   if (d.a === "status" && STATUSY.indexOf(d.status) >= 0) return json_(zminyty_(d.id, 8, d.status));
   if (d.a === "zbulosia" && ZBULOSIA.indexOf(d.zbulosia) >= 0) return json_(zminyty_(d.id, 9, d.zbulosia));
+  if (d.a === "progres") return json_(progres_(d.id, d.znach, d.vidkryto));
   return json_({ ok: false, message: "Невідома дія" });
 }
 
@@ -98,6 +126,7 @@ function zminyty_(id, col, value) {
     var sh = arkush_();
     sh.getRange(l.row, col).setValue(value);
     sh.getRange(l.row, 10).setValue(new Date());
+    CacheService.getScriptCache().remove("dos");
     return { ok: true };
   } finally { lock.releaseLock(); }
 }
@@ -121,6 +150,94 @@ function novyi_(d) {
   } finally { lock.releaseLock(); }
   try { lystNaPoshtu_(id, typ, tekst, d.imia, d.kontakt, d.publichno !== false); } catch (x) {}
   return { ok: true, id: id };
+}
+
+// ---------- ДОСЯГНЕННЯ ----------
+// Відвідувачів рахуємо за анонімною міткою пристрою (випадковий код у браузері), без IP і без особистих даних.
+function prystriiOk_(p) { return /^[a-z0-9]{12,40}$/.test(String(p || "")); }
+
+function ie_(sh, tekst) {
+  return !!sh.getRange("A:A").createTextFinder(tekst).matchEntireCell(true).findNext();
+}
+
+function vizyt_(p) {
+  if (!prystriiOk_(p)) return { ok: false, message: "Неправильна мітка" };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_VIDVIDUVACHI, ["Пристрій", "Перший візит"]);
+    if (!ie_(sh, p)) { sh.appendRow([p, new Date()]); CacheService.getScriptCache().remove("dos"); }
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
+function znahidka_(p, id) {
+  if (!prystriiOk_(p) || PASHALKY.indexOf(id) < 0) return { ok: false, message: "Невідома пасхалка" };
+  var cache = CacheService.getScriptCache();
+  var k = "z_" + p, n = +(cache.get(k) || 0);
+  if (n > 40) return { ok: false, message: "Забагато за годину" };
+  cache.put(k, String(n + 1), 3600);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var vid = ark_(ARK_VIDVIDUVACHI, ["Пристрій", "Перший візит"]);
+    if (!ie_(vid, p)) vid.appendRow([p, new Date()]);
+    var sh = ark_(ARK_ZNAKHIDKY, ["Ключ", "Пасхалка", "Пристрій", "Коли"]);
+    var kliuch = p + "|" + id;
+    if (!ie_(sh, kliuch)) sh.appendRow([kliuch, id, p, new Date()]);
+    cache.remove("dos");
+    var vsi = sh.getRange(2, 2, Math.max(sh.getLastRow() - 1, 1), 1).getValues();
+    var skilky = vsi.filter(function (r) { return r[0] === id; }).length;
+    return { ok: true, n: skilky, pershyi: skilky === 1 };
+  } finally { lock.releaseLock(); }
+}
+
+function progres_(id, znach, vidkryto) {
+  if (!/^[a-z0-9-]{2,40}$/.test(String(id || ""))) return { ok: false, message: "Неправильне досягнення" };
+  znach = Math.max(0, Math.min(1e7, Math.round(+znach || 0)));
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_PROGRES, ["Досягнення", "Значення", "Відкрито", "Оновлено"]);
+    var f = sh.getRange("A:A").createTextFinder(id).matchEntireCell(true).findNext();
+    var row = f ? f.getRow() : sh.getLastRow() + 1;
+    var bulo = f ? sh.getRange(row, 3).getValue() : "";
+    sh.getRange(row, 1, 1, 4).setValues([[id, znach, vidkryto ? (bulo || new Date()) : "", new Date()]]);
+    CacheService.getScriptCache().remove("dos");
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+
+function dos_() {
+  var cache = CacheService.getScriptCache();
+  var c = cache.get("dos");
+  if (c) return JSON.parse(c);
+  var ss = tablytsia_();
+  var vid = ss.getSheetByName(ARK_VIDVIDUVACHI), zn = ss.getSheetByName(ARK_ZNAKHIDKY), pr = ss.getSheetByName(ARK_PROGRES);
+  var znakhidky = {};
+  if (zn && zn.getLastRow() > 1) {
+    zn.getRange(2, 2, zn.getLastRow() - 1, 3).getValues().forEach(function (r) {
+      var id = r[0]; if (!id) return;
+      var t = r[2] instanceof Date ? r[2].getTime() : 0;
+      var z = znakhidky[id] || (znakhidky[id] = { n: 0, pershyi: t });
+      z.n++; if (t && t < z.pershyi) z.pershyi = t;
+    });
+  }
+  var progres = {};
+  if (pr && pr.getLastRow() > 1) {
+    pr.getRange(2, 1, pr.getLastRow() - 1, 3).getValues().forEach(function (r) {
+      if (r[0]) progres[r[0]] = { znach: +r[1] || 0, vidkryto: r[2] instanceof Date ? r[2].getTime() : 0 };
+    });
+  }
+  var lysty = riadky_().filter(function (l) { return l.status === "схвалено"; });
+  var o = {
+    ok: true, teper: Date.now(),
+    vidviduvachiv: vid ? Math.max(vid.getLastRow() - 1, 0) : 0,
+    znakhidky: znakhidky, progres: progres,
+    kapsula: { schvaleno: lysty.length, zbulosia: lysty.filter(function (l) { return l.zbulosia === "так"; }).length }
+  };
+  cache.put("dos", JSON.stringify(o), 20);
+  return o;
 }
 
 // Лист-сповіщення адміну: текст листа, кнопки «Додати» і «Відхилити», посилання на адмінку й пароль
