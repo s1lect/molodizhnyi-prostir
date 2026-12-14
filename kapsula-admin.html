@@ -111,6 +111,25 @@
   .tog { border: 2px solid rgba(255, 255, 255, .35); background: none; color: #fff; border-radius: 999px; padding: .45rem 1rem; font-weight: 600; }
   .tog[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
   @media (max-width: 640px) { .drow { grid-template-columns: auto 1fr; } .dctl { grid-column: 1 / -1; justify-content: flex-start; } }
+  .ak-bar { display: flex; gap: .6rem; margin-bottom: 1rem; }
+  .ak-bar input { flex: 1; font: inherit; padding: .65rem 1rem; border-radius: 999px; border: 2px solid transparent; background: #fff; color: var(--ink); }
+  .ak-bar input:focus { outline: none; border-color: var(--lime); }
+  .aks { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .ak { padding: 1rem 1.1rem; border-radius: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); }
+  .ak.on { border-color: rgba(46, 224, 122, .6); }
+  .ak.bl { opacity: .55; }
+  .ak-top { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; }
+  .ak-av { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; color: #0D1446; position: relative; }
+  .ak-av .dot { position: absolute; right: 0; bottom: 0; width: .8rem; height: .8rem; border-radius: 50%; background: #2EE07A; box-shadow: 0 0 0 3px #0D1446; }
+  .ak-top b { display: block; }
+  .ak-top small { display: block; opacity: .7; font-size: .82rem; }
+  .ak-top select { font: inherit; font-size: .9rem; padding: .5rem .8rem; border-radius: 12px; border: 0; background: #fff; color: var(--ink); max-width: 15rem; }
+  .ak-more { margin-top: .7rem; }
+  .ak-more summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--lime); }
+  .ak-more .drows { margin-top: .8rem; }
+  .ak-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed rgba(255, 255, 255, .15); font-size: .88rem; }
+  .ak-tools input { font: inherit; padding: .45rem .8rem; border-radius: 10px; border: 0; width: 11rem; }
+  @media (max-width: 640px) { .ak-top { grid-template-columns: auto 1fr; } .ak-top select { grid-column: 1 / -1; max-width: none; } }
   .foot { margin: 3rem 0 2rem; font-size: .85rem; opacity: .6; }
   .foot a { color: inherit; }
   @media (max-width: 560px) { .stats { gap: .5rem; } .stat { padding: .9rem; } }
@@ -141,7 +160,14 @@
   <div class="switch" id="switch" role="tablist" hidden>
     <button type="button" role="tab" data-v="lysty" aria-selected="true">Листи капсули</button>
     <button type="button" role="tab" data-v="dos" aria-selected="false">Досягнення</button>
+    <button type="button" role="tab" data-v="ak" aria-selected="false">Учасники</button>
   </div>
+
+  <section id="ak-app" hidden>
+    <p class="dos-intro">Усі, хто створив акаунт на сайті. Прив'яжіть акаунт до людини з команди, і коли вона на сайті, її картка в розділі «Команда» світитиметься зеленим з позначкою «онлайн». Тут же можна відмітити особисті досягнення (наприклад, скільки подій людина відвідала), скинути пароль або заблокувати акаунт.</p>
+    <div class="ak-bar"><input type="search" id="ak-q" placeholder="Пошук за ім'ям або логіном" aria-label="Пошук учасника"><button class="ghost" type="button" id="ak-ref">Оновити</button></div>
+    <ul class="aks" id="ak-list"></ul>
+  </section>
 
   <section id="dos-app" hidden>
     <p class="dos-intro">Тут ви відмічаєте досягнення простору. Число зберігається само, а досягнення відкривається на сторінці <a href="dosyagnennia.html">«Досягнення»</a>, щойно прогрес дійде до цілі. Досягнення капсули, відвідувачів, команди й пасхалок рахуються автоматично, тож їх тут немає.</p>
@@ -169,9 +195,9 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="undo">Скасувати</button></div>
 
-<script src="dani.js?v=20261214f"></script>
-<script src="dosyagnennia.js?v=20261214f"></script>
-<script src="dosyagnennia-znaky.js?v=20261214f"></script>
+<script src="dani.js?v=20261214g"></script>
+<script src="dosyagnennia.js?v=20261214g"></script>
+<script src="dosyagnennia-znaky.js?v=20261214g"></script>
 <script>
 (function () {
   var K = (window.DANI || {}).kapsula || {};
@@ -222,7 +248,7 @@
   }
 
   function showLogin(msg) {
-    $("login").hidden = false; $("app").hidden = true; $("logout").hidden = true; $("switch").hidden = true; $("dos-app").hidden = true;
+    $("login").hidden = false; $("app").hidden = true; $("logout").hidden = true; $("switch").hidden = true; $("dos-app").hidden = true; $("ak-app").hidden = true;
     $("err").textContent = msg || "";
     $("pass").focus();
   }
@@ -392,7 +418,9 @@
     $("switch").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.v === v)); });
     $("app").hidden = v !== "lysty";
     $("dos-app").hidden = v !== "dos";
+    $("ak-app").hidden = v !== "ak";
     if (v === "dos" && !dosLoaded) loadDos();
+    if (v === "ak") loadAk();
   }
   $("switch").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) showView(b.dataset.v); });
   var AD = window.DOSYAGNENNIA || { spysok: [], ryvni: {}, kategorii: {} }, ZN = window.ZNAKY || {};
@@ -415,7 +443,7 @@
       box.appendChild(ul);
     });
   }
-  function dosRow(a, p) {
+  function dosRow(a, p, saver) {
     var li = el("li", "drow"), c = TC[a.ryven] || TC.bronza, tsil = a.tsil || 1;
     li.style.setProperty("--a", c[0]); li.style.setProperty("--b", c[1]);
     var m = el("div", "dmed"); m.innerHTML = '<svg viewBox="0 0 24 24">' + (ZN[a.znak] || "") + "</svg>"; li.appendChild(m);
@@ -428,7 +456,7 @@
     function save() {
       clearTimeout(timer); st.textContent = "…";
       timer = setTimeout(function () {
-        call({ a: "progres", id: a.id, znach: val, vidkryto: val >= tsil }).then(function (j) {
+        (saver ? saver(val) : call({ a: "progres", id: a.id, znach: val, vidkryto: val >= tsil })).then(function (j) {
           if (!j || !j.ok) throw new Error((j && j.message) || "");
           st.textContent = val >= tsil ? "Відкрито ✨" : "Збережено ✓";
         }).catch(function (e) { st.textContent = "Помилка"; toast("Не вдалося зберегти" + (e && e.message ? ": " + e.message : "")); });
@@ -454,6 +482,92 @@
     ctl.appendChild(st);
     mark();
     li.appendChild(ctl);
+    return li;
+  }
+
+  /* ----- Учасники (акаунти) ----- */
+  var akList = [], akQ = "";
+  var DD = window.DANI || {};
+  var TEAM = [].concat(DD.koordynator && DD.koordynator.imia ? [[DD.koordynator.imia, DD.koordynator.rol || "Координатор"]] : [],
+    (DD.komanda || []).filter(function (x) { return x && x.imia; }).map(function (x) { return [x.imia, x.rol || "Команда простору"]; }),
+    (DD.uchasnyky || []).filter(function (x) { return x && x.imia; }).map(function (x) { return [x.imia, "Команда простору"]; }));
+  var GR = [["#DAF767", "#2B3FD6"], ["#FF8870", "#FFC93C"], ["#8FE0C6", "#2B3FD6"], ["#FFC93C", "#FF5C8A"], ["#8496FF", "#DAF767"], ["#FF5C8A", "#8496FF"]];
+  function akAv(u) {
+    var s = el("span", "ak-av"), h = 0;
+    for (var i = 0; i < u.id.length; i++) h = (h * 31 + u.id.charCodeAt(i)) >>> 0;
+    var g = GR[h % GR.length]; s.style.background = "linear-gradient(135deg," + g[0] + "," + g[1] + ")";
+    s.textContent = (u.imia || u.login).trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+    if (u.onlain) s.appendChild(el("span", "dot"));
+    return s;
+  }
+  function koly(t) { return t ? new Date(t).toLocaleString("uk-UA", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Kyiv" }) : "ще не заходив(-ла)"; }
+  function loadAk() {
+    if (demo) { $("ak-list").innerHTML = ""; $("ak-list").appendChild(el("li", "empty", "Учасники з'являться, коли підключено сервер.")); return; }
+    $("ak-list").innerHTML = ""; $("ak-list").appendChild(el("li", "empty", "Завантажую…"));
+    call({ a: "akaunty" }).then(function (j) { akList = (j && j.spysok) || []; renderAk(); }).catch(function () { $("ak-list").innerHTML = ""; $("ak-list").appendChild(el("li", "empty", "Не вдалося завантажити учасників.")); });
+  }
+  $("ak-ref").addEventListener("click", loadAk);
+  $("ak-q").addEventListener("input", function () { akQ = this.value.trim().toLowerCase(); renderAk(); });
+  function renderAk() {
+    var ul = $("ak-list"); ul.innerHTML = "";
+    var list = akList.filter(function (u) { return !akQ || (u.imia + " " + u.login + " " + u.komanda).toLowerCase().indexOf(akQ) >= 0; })
+      .sort(function (p, q) { return (q.onlain - p.onlain) || (!!q.komanda - !!p.komanda) || q.stvoreno - p.stvoreno; });
+    if (!list.length) { var e = el("li", "empty"); e.appendChild(el("b", "", akList.length ? "Нікого не знайдено" : "Ще ніхто не зареєструвався")); e.appendChild(document.createTextNode(akList.length ? "" : "Акаунти з'являться тут, щойно учасники створять їх на сайті (кнопка «Увійти» вгорі).")); ul.appendChild(e); return; }
+    list.forEach(function (u) { ul.appendChild(akCard(u)); });
+  }
+  function akCard(u) {
+    var li = el("li", "ak" + (u.onlain ? " on" : "") + (u.blok ? " bl" : ""));
+    var top = el("div", "ak-top");
+    top.appendChild(akAv(u));
+    var t = el("div"); t.appendChild(el("b", "", u.imia + (u.blok ? " · заблоковано" : "")));
+    t.appendChild(el("small", "", "@" + u.login + " · зареєструвався(-лась) " + koly(u.stvoreno)));
+    t.appendChild(el("small", "", u.onlain ? "🟢 Зараз на сайті" : "Востаннє на сайті: " + koly(u.ostannii)));
+    top.appendChild(t);
+    var sel = el("select"); sel.setAttribute("aria-label", "Хто це з команди");
+    var o0 = el("option", "", "Не в команді"); o0.value = ""; sel.appendChild(o0);
+    TEAM.forEach(function (m) { var o = el("option", "", m[0] + " — " + m[1]); o.value = m[0]; if (u.komanda === m[0]) o.selected = true; sel.appendChild(o); });
+    if (u.komanda && !TEAM.some(function (m) { return m[0] === u.komanda; })) { var ox = el("option", "", u.komanda); ox.value = u.komanda; ox.selected = true; sel.appendChild(ox); }
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      call({ a: "zviazaty", acc: u.id, komanda: v }).then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.message) || "");
+        akList.forEach(function (x) { if (v && x.komanda === v && x.id !== u.id) x.komanda = ""; });
+        u.komanda = v; renderAk();
+        toast(v ? u.imia + " тепер у команді як " + v + " ✨" : u.imia + " більше не прив'язаний(-а) до команди");
+      }).catch(function (e) { toast("Не вдалося зберегти" + (e && e.message ? ": " + e.message : "")); sel.value = u.komanda; });
+    });
+    top.appendChild(sel);
+    li.appendChild(top);
+    var det = el("details", "ak-more");
+    var personal = (AD.osobysti || []).filter(function (a) { return (a.dzherelo || "admin") === "admin"; });
+    var got = personal.filter(function (a) { var p = u.progres[a.id]; return p && p.z >= (a.tsil || 1); }).length;
+    det.appendChild(el("summary", "", "Особисті досягнення (" + got + " з " + personal.length + ") і керування акаунтом"));
+    var rows = el("ul", "drows");
+    personal.forEach(function (a) {
+      var p = u.progres[a.id];
+      rows.appendChild(dosRow(a, { znach: p ? p.z : 0 }, function (val) {
+        return call({ a: "osobyste", acc: u.id, id: a.id, znach: val }).then(function (j) { if (j && j.ok) { if (val) u.progres[a.id] = { z: val, t: (p && p.t) || Date.now() }; else delete u.progres[a.id]; } return j; });
+      }));
+    });
+    det.appendChild(rows);
+    var tools = el("div", "ak-tools");
+    var np = el("input"); np.type = "text"; np.placeholder = "Новий пароль (від 6 символів)"; np.setAttribute("aria-label", "Новий пароль для " + u.imia);
+    var npb = el("button", "ghost", "Скинути пароль"); npb.type = "button";
+    npb.addEventListener("click", function () {
+      if (np.value.length < 6) { toast("Пароль має бути не коротшим за 6 символів"); np.focus(); return; }
+      call({ a: "novyiparol", acc: u.id, novyi: np.value }).then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.message) || "");
+        toast("Новий пароль для " + u.imia + " збережено. Передайте його особисто"); np.value = "";
+      }).catch(function (e) { toast("Не вдалося" + (e && e.message ? ": " + e.message : "")); });
+    });
+    var bl = el("button", "ghost", u.blok ? "Розблокувати" : "Заблокувати"); bl.type = "button";
+    bl.addEventListener("click", function () {
+      call({ a: "blok", acc: u.id, blok: !u.blok }).then(function (j) { if (!j || !j.ok) throw 0; u.blok = !u.blok; renderAk(); toast(u.blok ? "Акаунт заблоковано" : "Акаунт розблоковано"); })
+        .catch(function () { toast("Не вдалося зберегти"); });
+    });
+    tools.appendChild(np); tools.appendChild(npb); tools.appendChild(bl);
+    det.appendChild(tools);
+    li.appendChild(det);
     return li;
   }
 

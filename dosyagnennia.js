@@ -17,6 +17,8 @@
                   "komanda"    скільки людей у команді (з dani.js)
                   "pashalky"   скільки різних пасхалок уже знайшли
                   "sait"       відкрито відтоді, як працює сайт
+                  "vidkryttia" відкрито з дня відкриття простору (dani.js → prostir_z)
+                  "dni"        скільки днів працює простір (від prostir_z)
                   "pashalka"   пасхалка на сайті: відкривається, щойно її знайде перша людина
     sekret      true — назву й опис не видно, поки досягнення закрите
     pidkazka    необов'язкова підказка для закритих пасхалок
@@ -42,6 +44,41 @@ window.DOSYAGNENNIA = {
     sait:       "Сайт",
     pashalky:   "Пасхалки сайту"
   },
+  // Рівні учасника: скільки балів треба набрати для кожного
+  rivni: [0, 30, 80, 150, 250, 400, 600, 850, 1150, 1500, 2000, 2600, 3300, 4100, 5000],
+
+  // ОСОБИСТІ ДОСЯГНЕННЯ: рахуються для кожного, хто має акаунт на сайті.
+  // Пасхалки сайту теж рахуються особисто: кожен, хто їх знайшов, отримує бали.
+  //   dzherelo:
+  //     "reiestratsiia"  є акаунт
+  //     "komanda"        адмін прив'язав акаунт до людини з команди
+  //     "lyst"           лист людини пройшов перевірку й лежить у капсулі
+  //     "dni-akaunta"    скільки днів людина з нами (від реєстрації)
+  //     "moi-pashalky"   скільки пасхалок людина знайшла сама
+  //     "admin"          (типово) адмін відмічає в адмінці → «Учасники»
+  osobysti: [
+    { id: "novachok", nazva: "Новачок", opys: "Створити акаунт на сайті простору.", ryven: "bronza", dzherelo: "reiestratsiia", znak: "user-plus" },
+    { id: "u-komandi", nazva: "Свій у команді", opys: "Стати частиною команди простору.", ryven: "zoloto", dzherelo: "komanda", znak: "shield-check" },
+    { id: "miy-lyst", nazva: "Мій лист у капсулі", opys: "Написати лист у капсулу часу, увійшовши в акаунт, і пройти перевірку.", ryven: "sriblo", dzherelo: "lyst", znak: "mail" },
+    { id: "tyzhden-z-namy", nazva: "Тиждень з нами", opys: "7 днів з акаунтом на сайті.", ryven: "bronza", dzherelo: "dni-akaunta", tsil: 7, odynytsi: ["день", "дні", "днів"], znak: "calendar-heart" },
+    { id: "starozhyl", nazva: "Старожил", opys: "100 днів з акаунтом на сайті.", ryven: "zoloto", dzherelo: "dni-akaunta", tsil: 100, odynytsi: ["день", "дні", "днів"], znak: "hourglass" },
+    { id: "shukach", nazva: "Шукач", opys: "Самому знайти 5 пасхалок сайту.", ryven: "sriblo", dzherelo: "moi-pashalky", tsil: 5, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "search" },
+    { id: "slidopyt", nazva: "Слідопит", opys: "Самому знайти 11 пасхалок сайту.", ryven: "zoloto", dzherelo: "moi-pashalky", tsil: 11, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "scan-search" },
+    { id: "absolut", nazva: "Абсолют", opys: "Самому знайти всі 22 пасхалки сайту.", ryven: "legenda", dzherelo: "moi-pashalky", tsil: 22, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "crown" },
+    { id: "persha-podiia", nazva: "Перша подія", opys: "Прийти на першу подію простору.", ryven: "bronza", znak: "footprints" },
+    { id: "chastyi-hist", nazva: "Частий гість", opys: "Відвідати 5 подій простору.", ryven: "sriblo", tsil: 5, odynytsi: ["подія", "події", "подій"], znak: "calendar-days" },
+    { id: "zavsidnyk", nazva: "Завсідник", opys: "Відвідати 20 подій простору.", ryven: "zoloto", tsil: 20, odynytsi: ["подія", "події", "подій"], znak: "flame" },
+    { id: "lehenda-prostoru", nazva: "Легенда простору", opys: "Відвідати 50 подій простору.", ryven: "legenda", tsil: 50, odynytsi: ["подія", "події", "подій"], znak: "trophy" },
+    { id: "volonter", nazva: "Волонтер", opys: "Взяти участь у волонтерській акції простору.", ryven: "sriblo", znak: "hand-helping" },
+    { id: "orhanizator", nazva: "Організатор", opys: "Самому організувати подію в просторі.", ryven: "zoloto", znak: "party-popper" },
+    { id: "spiker", nazva: "Спікер", opys: "Провести майстер-клас, лекцію чи виступ для інших.", ryven: "zoloto", znak: "mic" },
+    { id: "ideia-vtilena", nazva: "Ідея втілена", opys: "Ваша ідея стала справжньою подією чи проєктом простору.", ryven: "platyna", znak: "rocket" },
+    { id: "nastavnyk", nazva: "Наставник", opys: "Привести в простір 3 друзів.", ryven: "sriblo", tsil: 3, odynytsi: ["друг", "друзі", "друзів"], znak: "users" },
+    { id: "mediazirka", nazva: "Медіазірка", opys: "Ваше фото, відео чи допис з'явилися в соцмережах простору.", ryven: "bronza", znak: "camera" },
+    { id: "pomichnyk", nazva: "Права рука", opys: "Допомогти команді підготувати 3 події.", ryven: "sriblo", tsil: 3, odynytsi: ["подія", "події", "подій"], znak: "hand-heart" },
+    { id: "heroi-roku", nazva: "Герой року", opys: "Найактивніша людина року за рішенням команди простору.", ryven: "legenda", sekret: true, znak: "award" }
+  ],
+
   spysok: [
     // ---------- ПОДІЇ ----------
     { id: "pershyi-krok", nazva: "Перший крок", opys: "Провести першу подію в просторі.", ryven: "bronza", kat: "podii", znak: "footprints" },
@@ -98,13 +135,14 @@ window.DOSYAGNENNIA = {
 
     // ---------- ПРОСТІР ----------
     { id: "onlain", nazva: "Онлайн", opys: "Запустити власний сайт простору.", ryven: "bronza", kat: "prostir", dzherelo: "sait", znak: "globe" },
-    { id: "dveri-vidchyneno", nazva: "Двері відчинено", opys: "Офіційно відкрити молодіжний простір.", ryven: "bronza", kat: "prostir", znak: "door-open" },
+    { id: "dveri-vidchyneno", nazva: "Двері відчинено", opys: "Офіційно відкрити молодіжний простір.", ryven: "bronza", kat: "prostir", dzherelo: "vidkryttia", znak: "door-open" },
+    { id: "pershyi-tyzhden", nazva: "Перший тиждень", opys: "Простір працює вже 7 днів.", ryven: "bronza", kat: "prostir", dzherelo: "dni", tsil: 7, odynytsi: ["день", "дні", "днів"], znak: "calendar-check" },
     { id: "svoimy-rukamy", nazva: "Своїми руками", opys: "Облаштувати простір власними силами: пофарбувати, змайструвати, прикрасити.", ryven: "zoloto", kat: "prostir", znak: "hammer" },
     { id: "ukomplektovani", nazva: "Укомплектовані", opys: "Мати проєктор, колонку й ноутбук для заходів.", ryven: "sriblo", kat: "prostir", znak: "projector" },
-    { id: "yak-vdoma", nazva: "Як удома", opys: "Простір працював 100 годин.", ryven: "sriblo", kat: "prostir", tsil: 100, odynytsi: ["година", "години", "годин"], znak: "armchair" },
-    { id: "tysiacha-hodyn", nazva: "Тисяча годин", opys: "Простір працював 1000 годин.", ryven: "legenda", kat: "prostir", tsil: 1000, odynytsi: ["година", "години", "годин"], znak: "hourglass" },
+    { id: "yak-vdoma", nazva: "Як удома", opys: "Простір працює вже 100 днів.", ryven: "sriblo", kat: "prostir", dzherelo: "dni", tsil: 100, odynytsi: ["день", "дні", "днів"], znak: "armchair" },
+    { id: "tysiacha-dniv", nazva: "Тисяча днів", opys: "Простір працює вже 1000 днів.", ryven: "legenda", kat: "prostir", dzherelo: "dni", tsil: 1000, odynytsi: ["день", "дні", "днів"], znak: "hourglass" },
     { id: "nashi-pravyla", nazva: "Наші правила", opys: "Ухвалити правила простору разом з молоддю.", ryven: "bronza", kat: "prostir", znak: "scroll" },
-    { id: "rik-prostoru", nazva: "З днем народження!", opys: "Простору виповнився рік.", ryven: "zoloto", kat: "prostir", sekret: true, znak: "cake" },
+    { id: "rik-prostoru", nazva: "З днем народження!", opys: "Простору виповнився рік.", ryven: "zoloto", kat: "prostir", dzherelo: "dni", tsil: 365, odynytsi: ["день", "дні", "днів"], sekret: true, znak: "cake" },
 
     // ---------- КАПСУЛА ЧАСУ ----------
     { id: "lyst-u-maibutnie", nazva: "Лист у майбутнє", opys: "Покласти в капсулу часу перший лист.", ryven: "bronza", kat: "kapsula", dzherelo: "kapsula", znak: "mail" },
