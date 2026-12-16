@@ -144,6 +144,22 @@
   var tyshaT = setInterval(function () { if (document.hidden) { tysha = Date.now(); return; } if (Date.now() - tysha >= 60000) { clearInterval(tyshaT); znaishov("kamiana-vytrymka"); } }, 2000);
 
   /* ----- Клавіатура: таємне слово і Konami ----- */
+  // Таємні слова: з клавіатури або з поля «Таємне слово» в налаштуваннях (так можна й на телефоні)
+  function slovo(t) {
+    t = String(t || "").toLowerCase().replace(/[\s.!,«»"']/g, "");
+    var id = t === "повір" || t === "povir" ? "taiemne-slovo" : t === "щедрик" || t === "shchedryk" ? "shchedryk" : "";
+    if (!id) return "";
+    var bulo = mine().indexOf(id) >= 0; znaishov(id); return bulo ? "bulo" : "ok";
+  }
+  window.PASHALKY.slovo = slovo;
+  // Код Konami пальцем: ↑ ↑ ↓ ↓ ← → ← → і два дотики
+  var ruky = [], RK = "UUDDLRLRtt", t0 = null;
+  document.addEventListener("touchstart", function (e) { t0 = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY, Date.now()] : null; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (!t0) return; var c = e.changedTouches[0], x = c.clientX - t0[0], y = c.clientY - t0[1], ax = Math.abs(x), ay = Math.abs(y); t0 = null;
+    ruky.push(Math.max(ax, ay) < 14 ? "t" : Math.max(ax, ay) < 28 ? "?" : ax > ay ? (x < 0 ? "L" : "R") : (y < 0 ? "U" : "D")); ruky = ruky.slice(-10);
+    if (ruky.join("") === RK) znaishov("konami");
+  }, { passive: true });
   var typed = "", kon = [], KON = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "KeyB", "KeyA"];
   document.addEventListener("keydown", function (e) {
     var tg = e.target && e.target.tagName;
@@ -194,7 +210,8 @@
       if (inside(star, x, y, 6)) znaishov("zlovy-zirku");
       if (inside(giant, x, y) && streak("giant", 3, 3000)) znaishov("povir-u-sebe");
       if (inside(capsule, x, y) && streak("kaps", 5, 5000)) znaishov("ne-terpytsia");
-      if (snow && snow.classList.contains("on") && ++snowClicks >= 30) znaishov("snizhnyi-vykhor");
+      var sn2 = document.getElementById("tm-c"); // сніг на інших сторінках
+      if (((snow && snow.classList.contains("on")) || (sn2 && sn2.classList.contains("on") && root.getAttribute("data-tema") === "rizdvo")) && ++snowClicks >= 30) znaishov("snizhnyi-vykhor");
     }, true);
 
     // Кіноман: трейлер дограв до кінця без «Пропустити»

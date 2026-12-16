@@ -167,8 +167,8 @@ window.DOSYAGNENNIA = {
     { id: "vse-znaideno", nazva: "Нічого не сховається", opys: "Відвідувачі знайшли 22 різні пасхалки сайту.", ryven: "legenda", kat: "sait", dzherelo: "pashalky", tsil: 22, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "crown" },
 
     // ---------- ПАСХАЛКИ (шукайте на сайті) ----------
-    { id: "dzen", nazva: "Дзен", opys: "Увімкнути спокійний режим.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Іноді хочеться тиші.", de: "index.html", znak: "leaf" },
-    { id: "snizhnyi-vykhor", nazva: "Сніговий вихор", opys: "Увімкнути Різдво і 30 разів розкидати сніг клацаннями.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Зима любить, коли з нею граються.", de: "index.html", znak: "snowflake" },
+    { id: "dzen", nazva: "Дзен", opys: "Увімкнути спокійний режим у налаштуваннях.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Іноді хочеться тиші.", de: "index.html", znak: "leaf" },
+    { id: "snizhnyi-vykhor", nazva: "Сніговий вихор", opys: "Увімкнути Різдво в налаштуваннях і 30 разів торкнутися снігу.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Зима любить, коли з нею граються.", de: "index.html", znak: "snowflake" },
     { id: "do-dna", nazva: "До самого дна", opys: "Догортати сайт до самого низу.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Що там, у самому низу?", znak: "arrow-down-to-line" },
     { id: "myslyvets", nazva: "Мисливець за досягненнями", opys: "Відкрити сторінку досягнень.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Ви вже майже тут.", znak: "medal" },
     { id: "soniachnyi-udar", nazva: "Сонячний удар", opys: "Клацнути по великому сонцю на головній 7 разів поспіль.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Сонце любить увагу.", znak: "sun" },
@@ -180,8 +180,8 @@ window.DOSYAGNENNIA = {
     { id: "lyst-sobi", nazva: "Лист собі", opys: "Надіслати лист у капсулу часу.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Майбутнє чекає на ваш лист.", de: "index.html#kapsula", znak: "send" },
     { id: "holos-molodi", nazva: "Голос молоді", opys: "Надіслати відгук через форму на сайті.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Скажіть, що думаєте.", de: "index.html#vidhuky", znak: "message-square-heart" },
     { id: "konspekt", nazva: "Конспект", opys: "Скопіювати текст із сайту.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Щось варто записати.", znak: "clipboard-copy" },
-    { id: "taiemne-slovo", nazva: "Таємне слово", opys: "Набрати на клавіатурі слово «повір».", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Головне слово простору можна просто набрати.", znak: "key-round" },
-    { id: "konami", nazva: "Старий геймер", opys: "Ввести код Konami: ↑ ↑ ↓ ↓ ← → ← → B A.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Класика відеоігор.", znak: "gamepad-2" },
+    { id: "taiemne-slovo", nazva: "Таємне слово", opys: "Набрати таємне слово «повір».", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Головне слово простору. Впишіть його в налаштуваннях (шестерня вгорі) або просто наберіть на клавіатурі.", znak: "key-round" },
+    { id: "konami", nazva: "Старий геймер", opys: "Ввести код Konami: ↑ ↑ ↓ ↓ ← → ← → B A або провести пальцем так само і двічі торкнутися.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Класика відеоігор: вгору, вгору, вниз, вниз… На телефоні ведіть пальцем, а в кінці двічі торкніться.", znak: "gamepad-2" },
     { id: "pikselnyi-detektyv", nazva: "Піксельний детектив", opys: "Знайти й клацнути крихітну зірочку, заховану внизу сайту.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Придивіться до найменших деталей.", znak: "scan-search" },
     { id: "spidraner", nazva: "Спідранер", opys: "Догортати від початку до самого низу менш ніж за 4 секунди.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Швидше, ще швидше!", znak: "timer" },
     { id: "nichna-sova", nazva: "Нічна сова", opys: "Зайти на сайт між північчю і четвертою ранку.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Не все видно вдень.", znak: "moon" },
@@ -209,7 +209,7 @@ window.DOSYAGNENNIA = {
     { id: "u-maibutnie", nazva: "Мандрівник у часі", opys: "Перегорнути календар подій на рік уперед.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "А що буде за рік?", znak: "hourglass" },
     { id: "dvanadtsiat", nazva: "12:12", opys: "Бути на сайті рівно о 12:12.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Загадайте бажання, коли цифри збіжаться.", znak: "timer" },
     { id: "kamiana-vytrymka", nazva: "Кам'яна витримка", opys: "Цілу хвилину нічого не чіпати.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Іноді найкраща дія — нічого не робити.", znak: "hourglass" },
-    { id: "shchedryk", nazva: "Щедрик, щедрик", opys: "Набрати на клавіатурі слово «щедрик».", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Леонтович знає це слово.", znak: "music" }
+    { id: "shchedryk", nazva: "Щедрик, щедрик", opys: "Набрати таємне слово «щедрик».", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Леонтович знає це слово. Впишіть його в налаштуваннях.", znak: "music" }
   ]
 };
 
