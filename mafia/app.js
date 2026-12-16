@@ -185,7 +185,7 @@
       if (!t) { t = G.tiles[p.id] = el("div", "pl", '<div class="av"><b></b><small></small></div><video playsinline autoplay></video><div class="ai"></div><div class="nm"><i></i><span></span><em hidden></em></div>'); t.dataset.id = p.id; t.vid = $("video", t); t.vid.muted = true; t.onclick = function () { klats(p.id); }; t.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); klats(p.id); } }; sit.appendChild(t); t.style.setProperty("--fon", FON[(parseInt(p.id.slice(1, 5), 16) || 0) % 6]); }
       t.p = p; var s = ya ? G.md.stream : G.streams[p.peer];
       if (ya) { if (t.tr !== G.md.v) { t.tr = G.md.v; t.vid.srcObject = new MediaStream([G.md.v]); hrai(t.vid); } } else if (t.s !== s) { t.s = s; t.vid.srcObject = s || null; if (s) hrai(t.vid); }
-      var m = ya || !s || !p.talk || !p.mic; if (t.vid.muted !== m) { t.vid.muted = m; if (!m) hrai(t.vid); }
+      var m = ya || !s || !p.talk || !p.mic || !!G.tysha; if (t.vid.muted !== m) { t.vid.muted = m; if (!m) hrai(t.vid); }
       var camOk = (ya ? G.md.cam : p.cam) && (ya || (s && p.on)), can = act && act.k.indexOf(p.id) >= 0 && !zakryto(act), so = act && (G.so === p.id && G.soS === v.step ? p.id : act.soft) === p.id && !(act.done && act.done === p.id), ok = act && act.done === p.id;
       t.className = "pl" + (camOk ? " v" : "") + (ya ? " ya" : "") + (p.host ? " hst0" : "") + (p.alive ? "" : " dead") + (can ? " can" : act && !ok && !p.host ? " ne" : "") + (so && can ? " so" : "") + (ok ? " ok" : "");
       if (can) { t.tabIndex = 0; t.setAttribute("role", "button"); t.setAttribute("aria-label", T.confirm + ": " + p.name); } else { t.removeAttribute("tabindex"); t.removeAttribute("role"); t.removeAttribute("aria-label"); }
@@ -208,7 +208,14 @@
     G.por = L.map(function (p) { return p.id; }); for (i = 0; i < pust; i++) G.por.push("e" + i); rozklad();
   }
   function imia(id) { var p = G.v.players.filter(function (x) { return x.id === id; })[0]; return p ? p.name : ""; }
-  function hrai(v) { var p = v.play(); if (p && p.catch) p.catch(function (e) { if (e.name === "NotAllowedError" && !$(".dii.sn")) { var b = el("div", "dii sn", "<span>" + T.soundAsk + '</span><button class="btn" type="button">OK</button>'); b.style.setProperty("--k", "#FFC93C"); $(".stil").appendChild(b); $("button", b).onclick = function () { b.remove(); root.querySelectorAll("video").forEach(function (x) { x.play().catch(function () {}); }); G.md.ac.resume(); }; } }); }
+  // Браузер не пускає звук до першого дотику: показуємо відео без звуку й просимо натиснути «OK»
+  function hrai(v) {
+    var p = v.play(); if (p && p.catch) p.catch(function (e) {
+      if (e.name !== "NotAllowedError" || v.muted) return; v.muted = true; v.play().catch(function () {}); if (G.tysha) return; G.tysha = true;
+      var b = el("div", "dii sn", "<span>" + T.soundAsk + '</span><button class="btn" type="button">OK</button>'); b.style.setProperty("--k", "#FFC93C"); $(".stil").appendChild(b);
+      document.addEventListener("click", function ok() { document.removeEventListener("click", ok, true); G.tysha = false; b.remove(); G.md.ac.resume(); plytky(); dija(); }, true); dija();
+    });
+  }
   // Найбільші можливі вікна 16:9. Хто має слово, отримує велике вікно
   function sitka(n, W, H, g) { var b = { w: 0 }; for (var c = 1; c <= n; c++) { var r = Math.ceil(n / c), w = Math.min((W - g * (c - 1)) / c, ((H - g * (r - 1)) / r) * 16 / 9); if (w > b.w) b = { w: w, c: c, r: r }; } return b; }
   function rozklad() {
