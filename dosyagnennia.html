@@ -200,6 +200,7 @@
     background: radial-gradient(34rem 20rem at 100% 0%, rgba(43, 63, 214, .65), transparent 70%), linear-gradient(170deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02)); border: 1px solid rgba(255, 255, 255, .16); }
   .ring { position: relative; width: 8.5rem; height: 8.5rem; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--lime) calc(var(--p) * 1turn), rgba(255, 255, 255, .12) 0); }
   .ring .acc-av { width: 7.3rem; height: 7.3rem; font-size: 2.2rem; box-shadow: 0 0 0 5px var(--night); }
+  .ring .acc-av.f1, .ring .acc-av.f3 { width: 5.6rem; height: 5.6rem; font-size: 1.8rem; box-shadow: none; }
   .ring .lvl { position: absolute; bottom: -.3rem; left: 50%; transform: translateX(-50%); padding: .25rem .75rem; border-radius: 999px; background: var(--lime); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: .78rem; white-space: nowrap; box-shadow: 0 0 0 3px var(--night); }
   .prof h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
   .prof .lg-n { opacity: .65; margin: .25rem 0 0; }
@@ -373,13 +374,13 @@
   </footer>
 </div>
 
-<script src="dani.js?v=20261215t10"></script>
-<script src="dosyagnennia.js?v=20261215t10"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
-<script src="pashalky.js?v=20261215t10"></script>
-<script src="akaunt.js?v=20261215t10"></script>
-<script src="menu.js?v=20261215t10"></script>
-<script src="lichylnyk.js?v=20261215t10"></script>
+<script src="dani.js?v=20261215t11"></script>
+<script src="dosyagnennia.js?v=20261215t11"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t11"></script>
+<script src="pashalky.js?v=20261215t11"></script>
+<script src="akaunt.js?v=20261215t11"></script>
+<script src="menu.js?v=20261215t11"></script>
+<script src="lichylnyk.js?v=20261215t11"></script>
 <script>
 (function () {
   var D = window.DANI || {}, A = window.DOSYAGNENNIA, Z = window.ZNAKY || {};
@@ -633,7 +634,7 @@
     ring.appendChild(AK.avatar(u)); ring.appendChild(el("span", "lvl", "Рівень " + st.riven + " · " + AK.zvannia(st.riven)));
     pr.appendChild(ring);
     var t = el("div"); t.appendChild(el("h2", "", u.imia)); t.appendChild(el("p", "lg-n", "@" + u.login + (u.stvoreno ? " · з нами з " + day(u.stvoreno) : "")));
-    if (u.komanda) t.appendChild(el("span", "tm", "✓ Команда простору · " + u.komanda));
+    if (u.komanda) t.appendChild(el("span", "tm", "✓ " + AK.posada(u)));
     var cha = el("button", "ch-av", "🎨 Змінити аватарку"); cha.type = "button"; cha.addEventListener("click", function () { AK.zminytyAvatar(); }); t.appendChild(cha);
     pr.appendChild(t);
     var mine = st.spysok.filter(function (x) { return x.a.dzherelo === "pashalka" && x.s.got; }).length;
@@ -703,7 +704,7 @@
       li.appendChild(av(r.u));
       var t = el("div"); t.appendChild(el("b", "", r.u.imia + (me && me.id === r.u.id ? " (ви)" : "")));
       var sm = el("small", "", AK.zvannia(r.st.riven) + " · рівень " + r.st.riven + " · " + r.st.got + " з " + r.st.vsogo + " досягнень");
-      if (r.u.komanda) { sm.appendChild(document.createTextNode(" · ")); sm.appendChild(el("span", "t", "команда: " + r.u.komanda)); }
+      if (r.u.komanda) { sm.appendChild(document.createTextNode(" · ")); sm.appendChild(el("span", "t", AK.posada(r.u))); }
       t.appendChild(sm); li.appendChild(t);
       var pt = el("div", "pt", num(r.st.baly)); pt.appendChild(el("span", "", pl(r.st.baly, "бал", "бали", "балів"))); li.appendChild(pt);
       ul.appendChild(li);

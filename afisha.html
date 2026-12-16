@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261215t10">
+<link rel="stylesheet" href="storinka.css?v=20261215t11">
 <style>
   body { --bg: #2B3FD6; }
 
@@ -26,9 +26,29 @@
   .shapka { background: rgba(43, 63, 214, .82); border-bottom-color: rgba(255, 255, 255, .12); }
   .hero h1 em { color: var(--sun); }
   .kicker { background: #fff; color: var(--ink); }
-  .af-info { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
-  .af-info span { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .14); font-size: .9rem; font-weight: 500; }
-  .af-info svg { width: 1.05rem; height: 1.05rem; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+  .hero h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); line-height: 1; }
+  .hero h1 em { display: block; }
+  /* віяло квитків */
+  .fan { position: relative; height: 25rem; list-style: none; margin: 0; padding: 0; }
+  .fan li { --x: calc((var(--n) - 1.5) * 7.1rem); --a: calc((var(--n) - 1.5) * 8deg); position: absolute; left: 50%; top: 2.4rem; width: 9.8rem; height: 18.4rem; margin-left: -4.9rem; padding: .8rem; display: flex; flex-direction: column; align-items: center; gap: .9rem; border-radius: 20px; background: var(--c); color: var(--ink); text-align: center;
+    transform: translateX(var(--x)) translateY(calc(var(--y, 0) * 1rem)) rotate(var(--a)); transform-origin: 50% 120%; box-shadow: 0 30px 40px -24px rgba(13, 20, 70, .75); transition: transform .55s cubic-bezier(.3, 1.5, .5, 1); animation: deal .9s cubic-bezier(.2, 1.2, .4, 1) backwards; animation-delay: calc(.35s + var(--n) * .11s);
+    -webkit-mask: radial-gradient(circle at 0 12.4rem, transparent 10px, #000 10.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 12.4rem, transparent 10px, #000 10.5px) right / 51% 100% no-repeat; mask: radial-gradient(circle at 0 12.4rem, transparent 10px, #000 10.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 12.4rem, transparent 10px, #000 10.5px) right / 51% 100% no-repeat; }
+  .fan li:hover { transform: translateX(var(--x)) translateY(-1.8rem) rotate(calc(var(--a) * .35)) scale(1.05); z-index: 3; }
+  .fan img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 13px; display: block; }
+  .fan b { font-family: var(--display); font-size: .7rem; line-height: 1.2; min-height: 2.4em; display: grid; place-items: center; }
+  .fan i { align-self: stretch; margin-top: auto; height: 3.2rem; border-top: 3px dashed rgba(27, 37, 89, .35); padding-top: .9rem; background: repeating-linear-gradient(90deg, #1B2559 0 2px, transparent 2px 5px, #1B2559 5px 6px, transparent 6px 8px, #1B2559 8px 12px, transparent 12px 14px) content-box; }
+  @keyframes deal { from { opacity: 0; transform: translateX(0) translateY(9rem) rotate(0) scale(.8); } }
+  /* як це працює */
+  .how { margin-top: clamp(3.5rem, 8vw, 6rem); }
+  .how h2 { font-size: clamp(1.5rem, 3.6vw, 2.4rem); margin-bottom: 1.8rem; }
+  .how ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem; counter-reset: k; }
+  .how li { counter-increment: k; border-top: 3px dashed rgba(255, 255, 255, .4); padding-top: 1.2rem; }
+  .how li::before { content: counter(k); display: block; font-family: var(--display); font-weight: 900; font-size: 3.2rem; line-height: 1; color: var(--c); margin-bottom: .7rem; }
+  .how b { display: block; font-family: var(--display); font-size: 1.1rem; margin-bottom: .35rem; }
+  .how span { opacity: .88; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .fan { height: 19rem; } .fan li { scale: .85; top: -1.6rem; } .how ol { grid-template-columns: 1fr; gap: 1.6rem; } }
+  @media (max-width: 480px) { .fan { height: 14rem; } .fan li { --x: calc((var(--n) - 1.5) * 7rem); scale: .64; top: -6.6rem; } }
   .tk-past-h { color: #fff; }
   .loading { color: #fff; }
 
@@ -45,12 +65,26 @@
 <main>
 
 <section class="hero"><div class="wrap">
-  <p class="kicker rv"><i style="--k:var(--sun)"></i>Афіша</p>
-  <h1 data-split>Події <em>простору</em></h1>
-  <p class="lead rv" style="--d:.1s">Обирайте подію, тисніть «Я прийду» і відривайте свій квиток. Так ми знатимемо, скільки чаю заварювати і скільки стільців ставити 🙂</p>
-  <div class="af-info rv" style="--d:.15s"><span id="i1"></span><span id="i2"></span><span id="i3"></span></div>
+  <div>
+    <h1 data-split>Афіша <em>подій</em></h1>
+    <p class="lead rv" style="--d:.1s">Обирайте подію, тисніть «Я прийду» і відривайте свій квиток. Так ми знатимемо, скільки чаю заварювати і скільки стільців ставити 🙂</p>
+  </div>
+  <ul class="fan" aria-label="Які події можуть бути в просторі">
+    <li style="--n:0;--c:#FFC93C;--y:1"><img src="img/dosyagnennia/maister-klasy.webp" alt=""><b>Майстер-класи</b><i></i></li>
+    <li style="--n:1;--c:#FF8FB0;--y:0"><img src="img/dosyagnennia/kinovechir.webp" alt=""><b>Кіновечори</b><i></i></li>
+    <li style="--n:2;--c:#DAF767;--y:0"><img src="img/dosyagnennia/konspekt.webp" alt=""><b>Лекції</b><i></i></li>
+    <li style="--n:3;--c:#8FE0C6;--y:1"><img src="img/dosyagnennia/kvartyrnyk.webp" alt=""><b>Квартирники</b><i></i></li>
+  </ul>
 </div></section>
 <section><div class="wrap"><div data-afisha="vsi"></div></div></section>
+<section class="how"><div class="wrap">
+  <h2>Як потрапити на подію</h2>
+  <ol>
+    <li style="--c:#FFC93C"><b>Оберіть подію</b><span>Запис безкоштовний. Подію можна одразу додати в календар.</span></li>
+    <li style="--c:#FF8FB0"><b>Відірвіть квиток</b><span>Натисніть «Я прийду». Якщо плани зміняться, запис легко скасувати.</span></li>
+    <li style="--c:#DAF767"><b>Приходьте з друзями</b><span>За першу подію команда поставить штамп у ваш паспорт.</span></li>
+  </ol>
+</div></section>
 
 </main>
 <footer class="pidval">
@@ -59,24 +93,14 @@
     <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
   </div>
 </footer>
-<script src="dani.js?v=20261215t10"></script>
-<script src="dosyagnennia.js?v=20261215t10"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
-<script src="pashalky.js?v=20261215t10"></script>
-<script src="akaunt.js?v=20261215t10"></script>
-<script src="menu.js?v=20261215t10"></script>
-<script src="ruh.js?v=20261215t10"></script>
-<script src="spilne.js?v=20261215t10"></script>
-<script src="afisha.js?v=20261215t10"></script>
-<script>
-(function () {
-
-  var ic = S.ic;
-  document.getElementById("i1").innerHTML = ic("ticket") + "Запис безкоштовний";
-  document.getElementById("i2").innerHTML = ic("calendar") + "Можна додати в календар";
-  document.getElementById("i3").innerHTML = ic("heart") + "Приходьте з друзями";
-
-})();
-</script>
+<script src="dani.js?v=20261215t11"></script>
+<script src="dosyagnennia.js?v=20261215t11"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t11"></script>
+<script src="pashalky.js?v=20261215t11"></script>
+<script src="akaunt.js?v=20261215t11"></script>
+<script src="menu.js?v=20261215t11"></script>
+<script src="ruh.js?v=20261215t11"></script>
+<script src="spilne.js?v=20261215t11"></script>
+<script src="afisha.js?v=20261215t11"></script>
 </body>
 </html>

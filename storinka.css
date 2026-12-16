@@ -95,7 +95,7 @@ img { max-width: 100%; }
 .shapka { view-transition-name: shapka; }
 
 /* заголовок слово за словом */
-.ruh [data-split] .sw { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.ruh [data-split] .sw { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .16em .06em .1em; margin: -.16em -.06em -.1em; }
 .ruh [data-split] .sw > span { display: inline-block; transform: translateY(105%) rotate(8deg); transform-origin: 0 100%; animation: sw .9s cubic-bezier(.2, .9, .2, 1) forwards; animation-delay: calc(.15s + var(--i) * .07s); }
 @keyframes sw { to { transform: none; } }
 

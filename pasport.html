@@ -18,75 +18,136 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261215t10">
+<link rel="stylesheet" href="storinka.css?v=20261215t11">
 <style>
   body { --bg: #0D1446; }
 
   body { background: radial-gradient(50rem 30rem at 85% -5%, rgba(43, 63, 214, .55), transparent 60%), radial-gradient(40rem 26rem at 0% 100%, rgba(255, 92, 138, .22), transparent 60%), #0D1446; color: #fff; }
   .shapka { background: rgba(13, 20, 70, .82); border-bottom-color: rgba(255, 255, 255, .1); }
   .shapka .brand { color: #fff; }
-  #ps { padding: clamp(1.5rem, 5vw, 3.5rem) 1.25rem 4rem; }
-  .ps-head { text-align: center; margin-bottom: 2rem; }
-  .ps-head h1 { font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 900; }
+  #ps { padding: clamp(1.5rem, 4vw, 2.6rem) 1.25rem 4rem; }
+  .ps-head { text-align: center; margin-bottom: 1.8rem; }
+  .ps-head h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); font-weight: 900; }
   .ps-head h1 em { font-style: normal; color: var(--lime); }
-  .ps-head p { opacity: .75; max-width: 46ch; margin: .8rem auto 0; }
-  .book { position: relative; max-width: 62rem; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; border-radius: 28px; overflow: hidden;
-    box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .08); animation: open 1s var(--ease) both; perspective: 1600px; }
-  @keyframes open { from { opacity: 0; transform: translateY(30px) scale(.96); } }
-  .pg { position: relative; padding: clamp(1.2rem, 3.5vw, 2.4rem); background: #FBF8EE; color: var(--ink); min-height: 34rem; }
-  .pg::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-    background: repeating-linear-gradient(135deg, rgba(43, 63, 214, .05) 0 2px, transparent 2px 10px), radial-gradient(40rem 20rem at 50% 50%, rgba(255, 201, 60, .12), transparent 70%); }
+  .ps-head p { opacity: .8; max-width: 46ch; margin: .7rem auto 0; }
+
+  /* книжечка */
+  .stage { position: relative; max-width: 64rem; margin: 0 auto; perspective: 2400px; touch-action: pan-y; }
+  .spread { display: grid; grid-template-columns: 1fr 1fr; min-height: 43rem; filter: drop-shadow(0 46px 46px rgba(0, 0, 0, .5)); }
+  .slot { position: relative; display: grid; min-width: 0; }
+  .pg { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(1.2rem, 3vw, 2.1rem); background: #FBF8EE; color: var(--ink); overflow: hidden; }
   .pg > * { position: relative; }
-  .pg.l { border-right: 2px dashed rgba(27, 37, 89, .18); }
-  .pg.l::after { content: ""; position: absolute; top: 0; bottom: 0; right: -14px; width: 26px; background: linear-gradient(90deg, transparent, rgba(27, 37, 89, .12), transparent); }
-  .pg-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cobalt); }
-  .pg-top svg { width: 2.2rem; height: 2.2rem; }
-  .ps-id { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: start; }
-  .ps-photo { position: relative; width: 8.5rem; aspect-ratio: 3 / 4; border-radius: 14px; background: linear-gradient(160deg, #DCE3FB, #fff); display: grid; place-items: center; box-shadow: inset 0 0 0 2px rgba(27, 37, 89, .15); overflow: hidden; }
-  .ps-photo .acc-av { width: 6.2rem; height: 6.2rem; font-size: 2.2rem; }
-  .ps-photo .acc-av.emo { font-size: 3.4rem; }
-  .ps-holo { position: absolute; right: -.6rem; bottom: -.6rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: conic-gradient(from var(--r, 0deg), #DAF767, #8FE0C6, #8496FF, #FF8FB0, #FFC93C, #DAF767); opacity: .85; mix-blend-mode: multiply; animation: holo 5s linear infinite; }
+  .pg > .ros { position: absolute; pointer-events: none; }
+  .left > .pg { border-radius: 26px 4px 4px 26px; box-shadow: inset -34px 0 34px -30px rgba(27, 37, 89, .4); }
+  .right > .pg { border-radius: 4px 26px 26px 4px; box-shadow: inset 34px 0 34px -30px rgba(27, 37, 89, .4); }
+  .leaf { position: absolute; z-index: 5; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; will-change: transform; }
+  .leaf.fw { left: 50%; transform-origin: 0 50%; }
+  .leaf.bk { left: 0; transform-origin: 100% 50%; }
+  .leaf .face { position: absolute; inset: 0; display: grid; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .leaf .face.b { transform: rotateY(180deg); }
+  .leaf .face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(13, 20, 70, .28), transparent 60%); pointer-events: none; }
+  .pg-n { margin-top: auto; padding-top: 1rem; display: flex; justify-content: space-between; font-size: .8rem; font-weight: 600; opacity: .55; }
+
+  /* сторінка з даними */
+  .pg-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.3rem; font-family: var(--display); font-size: .86rem; font-weight: 700; line-height: 1.35; color: var(--cobalt); }
+  .pg-top svg { width: 2.7rem; height: 2.7rem; flex: none; }
+  .ps-id { display: grid; grid-template-columns: 11rem 1fr; gap: 1.4rem; align-items: start; }
+  .ps-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 12px; background: linear-gradient(160deg, #C9D3FA, #EEF1FA); display: grid; place-items: center; overflow: hidden; box-shadow: 0 0 0 4px #fff, 0 0 0 5px rgba(27, 37, 89, .18), 0 18px 26px -16px rgba(27, 37, 89, .7); }
+  .ps-photo > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ps-photo .acc-av { width: 7.4rem; height: 7.4rem; font-size: 2.4rem; }
+  .ps-photo .acc-av.emo { font-size: 3.8rem; }
+  .ps-holo { position: absolute; right: -.7rem; bottom: -.7rem; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: conic-gradient(from var(--r, 0deg), #DAF767, #8FE0C6, #8496FF, #FF8FB0, #FFC93C, #DAF767); opacity: .8; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .5); animation: holo 6s linear infinite; }
   @property --r { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
   @keyframes holo { to { --r: 360deg; } }
-  .f { margin: 0 0 .7rem; }
-  .f small { display: block; font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .55; }
-  .f b { display: block; font-family: var(--display); font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
-  .f.big b { font-size: clamp(1.3rem, 3vw, 1.7rem); }
-  .ps-rank { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .7rem; border-radius: 999px; background: var(--ink); color: var(--sun); font-weight: 800; font-size: .85rem; }
-  .ps-lv { margin: 1.2rem 0 0; padding: 1rem; border-radius: 16px; background: rgba(43, 63, 214, .07); }
-  .ps-lv .row { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; }
-  .ps-bar { height: .6rem; border-radius: 999px; background: rgba(27, 37, 89, .12); margin: .5rem 0; overflow: hidden; }
-  .ps-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--lime), var(--sun), var(--coral)); }
-  .ps-lv small { font-size: .8rem; opacity: .7; }
-  .ps-type { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; padding: .8rem; border-radius: 16px; background: #fff; box-shadow: 0 10px 24px -18px rgba(27, 37, 89, .6); text-decoration: none; }
-  .ps-type img { width: 3.2rem; height: 3.2rem; border-radius: 12px; object-fit: cover; }
-  .ps-type span { font-size: .85rem; }
-  .ps-type b { display: block; font-family: var(--display); }
-  .mrz { margin-top: 1.4rem; padding-top: .9rem; border-top: 1px dashed rgba(27, 37, 89, .25); font-family: "Courier New", monospace; font-size: clamp(.62rem, 1.4vw, .8rem); letter-spacing: .14em; line-height: 1.5; opacity: .6; word-break: break-all; }
+  .f { margin: 0 0 .75rem; }
+  .f small { display: block; font-size: .8rem; font-weight: 500; opacity: .65; }
+  .f b { display: block; font-family: var(--display); font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .f.big b { font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 900; }
+  .f.rol b { display: inline-block; margin-top: .15rem; padding: .3rem .75rem; border-radius: 8px; background: var(--cobalt); color: #fff; font-size: .9rem; overflow-wrap: normal; }
+  .ps-rank { display: inline-flex; align-items: center; gap: .4rem; margin-top: .15rem; padding: .3rem .8rem; border-radius: 999px; background: var(--ink); color: var(--sun); font-weight: 700; font-size: .88rem; }
+  .ps-gh { position: absolute !important; right: 1.2rem; bottom: 5.2rem; width: 6.6rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 50%; filter: grayscale(1) contrast(1.1); opacity: .2; mix-blend-mode: multiply; -webkit-mask: radial-gradient(closest-side, #000 60%, transparent); mask: radial-gradient(closest-side, #000 60%, transparent); }
+  .ps-lv { margin: 1.3rem 0 0; padding: 1rem 1.1rem; border-radius: 14px; background: rgba(43, 63, 214, .08); }
+  .ps-lv .row { display: flex; justify-content: space-between; font-size: .92rem; font-weight: 700; }
+  .ps-bar { height: .7rem; border-radius: 999px; background: rgba(27, 37, 89, .13); margin: .5rem 0; overflow: hidden; }
+  .ps-bar i { display: block; height: 100%; min-width: .7rem; border-radius: inherit; background: linear-gradient(90deg, #FFC93C, #FF8870, #FF5C8A); }
+  .ps-lv small { font-size: .84rem; opacity: .75; }
+  .ps-type { display: flex; align-items: center; gap: .8rem; width: fit-content; margin-top: 1rem; text-decoration: none; }
+  .ps-type img { width: 3.4rem; height: 3.4rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 4px rgba(27, 37, 89, .16); }
+  .ps-type > span { font-size: .85rem; }
+  .ps-type b { display: block; font-family: var(--display); font-size: .98rem; }
+  .mrz { margin: auto -2.1rem -2.1rem; padding: .9rem 2.1rem 1.1rem; background: #fff; font-family: "Courier New", monospace; font-weight: 700; font-size: clamp(.66rem, 1.15vw, .84rem); letter-spacing: .08em; line-height: 1.55; color: rgba(27, 37, 89, .72); white-space: pre; overflow: hidden; }
+
   /* штампи */
-  .st-h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .st-h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.3rem; }
   .st-h h2 { font-size: 1.15rem; }
-  .st-h span { font-weight: 800; color: var(--cobalt); font-size: .9rem; }
-  .stamps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
-  .stamp { position: relative; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; transform: rotate(var(--rot)); }
-  .stamp.on { padding: 5px; background: conic-gradient(from 210deg, var(--a), var(--b), var(--a)); box-shadow: 0 8px 18px -10px var(--a); animation: thump .5s var(--ease) both; animation-delay: var(--d); }
-  @keyframes thump { 0% { opacity: 0; transform: rotate(var(--rot)) scale(1.8); } 70% { transform: rotate(var(--rot)) scale(.92); } 100% { opacity: 1; } }
-  .stamp.on img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-  .stamp.off { border: 2px dashed rgba(27, 37, 89, .2); color: rgba(27, 37, 89, .25); font-size: 1.2rem; font-weight: 800; }
-  .stamp .tip { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%) rotate(calc(-1 * var(--rot))); white-space: nowrap; padding: .3rem .6rem; border-radius: 8px; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 2; }
-  .stamp:hover .tip, .stamp:focus .tip { opacity: 1; }
-  .ps-more { margin-top: 1rem; font-size: .85rem; text-align: center; opacity: .7; }
-  .ps-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin: 2rem auto 0; max-width: 62rem; }
+  .st-h span { font-weight: 700; color: var(--cobalt); font-size: .95rem; white-space: nowrap; }
+  .stamps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem .6rem; }
+  .sp { display: grid; justify-items: center; align-content: start; gap: .45rem; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: center; border-radius: 12px; }
+  .sp:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+  .stamp { position: relative; width: min(5.5rem, 100%); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; transform: rotate(var(--rot)); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .sp:hover .stamp, .sp[aria-pressed="true"] .stamp { transform: rotate(0) scale(1.08); }
+  .stamp.on { padding: 5px; background: conic-gradient(from 210deg, var(--a), var(--b), var(--a)); box-shadow: 0 10px 18px -10px var(--b); }
+  .fresh .stamp.on { animation: thump .5s var(--ease) backwards; animation-delay: var(--d); }
+  @keyframes thump { 0% { opacity: 0; transform: rotate(var(--rot)) scale(1.9); } 70% { opacity: 1; transform: rotate(var(--rot)) scale(.92); } }
+  .stamp.on img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .stamp.off { border: 2px dashed rgba(27, 37, 89, .25); color: rgba(27, 37, 89, .35); font-family: var(--display); font-size: 1.2rem; font-weight: 700; }
+  .sp > span:last-child { max-width: 100%; font-size: .78rem; line-height: 1.2; font-weight: 600; min-height: 2.4em; overflow-wrap: anywhere; }
+  .sp.off > span:last-child { opacity: .55; font-weight: 500; }
+  .st-i { margin-top: .9rem; min-height: 4.6rem; padding: .75rem 1rem; border-radius: 12px; background: rgba(43, 63, 214, .08); font-size: .86rem; line-height: 1.4; }
+  .st-i b { display: block; font-size: .95rem; }
+
+  /* остання сторінка */
+  .pg.end { background: radial-gradient(26rem 20rem at 100% 0, #3E55F0, transparent 70%), #213BDA; color: #fff; justify-content: center; text-align: center; align-items: center; }
+  .pg.end h2 { font-size: clamp(1.3rem, 2.6vw, 1.8rem); max-width: 14ch; }
+  .pg.end p { max-width: 30ch; margin: .8rem 0 0; opacity: .88; }
+  .pg.end .qr { width: 12rem; margin: 1.5rem 0 .3rem; padding: .9rem; border-radius: 18px; background: #fff; }
+  .pg.end .qr svg { display: block; width: 100%; height: auto; }
+  .pg.end .pg-n { align-self: stretch; margin-top: 2rem; }
+  .pg.blank { align-items: center; justify-content: center; text-align: center; }
+  .pg.blank p { max-width: 24ch; opacity: .6; }
+  /* обкладинка */
+  .pg.cover { background: radial-gradient(24rem 20rem at 20% 0, #3E55F0, transparent 70%), #213BDA; color: var(--sun); align-items: center; justify-content: center; text-align: center; gap: 1.4rem; }
+  .pg.cover::before { content: ""; position: absolute; inset: 1.1rem; border: 2px solid rgba(255, 201, 60, .6); border-radius: 16px; }
+  .pg.cover svg.lg { width: 8rem; height: 8rem; }
+  .pg.cover b { font-family: var(--display); font-size: 1.9rem; line-height: 1.2; }
+  .pg.cover span { color: #fff; opacity: .85; }
+
+  /* гортання */
+  .nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 1.5rem auto 0; }
+  .nav button { width: 3.2rem; height: 3.2rem; border: 0; border-radius: 50%; background: var(--lime); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .25s var(--ease), opacity .25s; }
+  .nav button svg { width: 1.4rem; height: 1.4rem; }
+  .nav button:hover { transform: scale(1.08); }
+  .nav button:disabled { opacity: .25; cursor: default; transform: none; }
+  .nav button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .nav span { min-width: 11rem; text-align: center; font-weight: 600; }
+  .ps-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin: 1.6rem auto 0; max-width: 62rem; }
   .ps-acts .btn.ghost { color: #fff; }
   .ps-msg { text-align: center; color: var(--lime); font-weight: 600; min-height: 1.5em; margin-top: .8rem; }
+  .shot { display: block; width: 100%; max-height: 62vh; object-fit: contain; margin: .9rem 0; border-radius: 16px; background: var(--chalk); }
+  .shot-b { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .shot-b .btn { flex: 1 1 11rem; }
   .ps-empty { max-width: 34rem; margin: 2rem auto; text-align: center; padding: 2.5rem 1.5rem; border-radius: 28px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
-  .ps-empty .cover { width: 11rem; margin: 0 auto 1.4rem; aspect-ratio: 3 / 4; border-radius: 16px; background: linear-gradient(160deg, #2B3FD6, #1B2559); display: grid; place-items: center; align-content: center; gap: .8rem; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .7), inset 0 0 0 2px rgba(255, 201, 60, .45); color: var(--sun); font-family: var(--display); font-size: .8rem; letter-spacing: .14em; }
+  .ps-empty .cover { width: 11rem; margin: 0 auto 1.4rem; aspect-ratio: 3 / 4; border-radius: 16px; background: linear-gradient(160deg, #2B3FD6, #1B2559); display: grid; place-items: center; align-content: center; gap: .8rem; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .7), inset 0 0 0 2px rgba(255, 201, 60, .45); color: var(--sun); font-family: var(--display); font-size: .95rem; }
   .ps-empty .cover svg { width: 3.4rem; height: 3.4rem; }
   .ps-empty h2 { font-size: 1.5rem; }
-  .ps-empty p { opacity: .75; }
-  @media (max-width: 820px) { .book { grid-template-columns: 1fr; } .pg.l { border-right: 0; border-bottom: 2px dashed rgba(27, 37, 89, .18); } .pg.l::after { display: none; } .pg { min-height: 0; } }
-  @media (max-width: 480px) { .ps-id { grid-template-columns: 1fr; justify-items: center; text-align: center; } .stamps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
+  .ps-empty p { opacity: .8; }
+  @media (max-width: 820px) {
+    .spread { grid-template-columns: 1fr; min-height: 42rem; }
+    .slot.right { display: none; }
+    .left > .pg { border-radius: 24px; box-shadow: none; }
+    .leaf { width: 100%; }
+    .leaf.fw, .leaf.bk { left: 0; transform-origin: 0 50%; }
+    .leaf .face.b { display: none; }
+    .mrz { margin: auto -1.2rem -1.2rem; padding: .8rem 1.2rem 1rem; }
+  }
+  @media (max-width: 480px) {
+    #ps { padding-left: .8rem; padding-right: .8rem; }
+    .ps-id { grid-template-columns: 8.4rem 1fr; gap: 1rem; }
+    .ps-photo .acc-av { width: 5.8rem; height: 5.8rem; }
+    .f { margin-bottom: .55rem; } .f b { font-size: .9rem; } .f.big b { font-size: 1.15rem; } .f.rol b { font-size: .78rem; padding: .3rem .6rem; }
+    .mrz { font-size: .6rem; letter-spacing: .03em; }
+    .nav span { min-width: 8.5rem; }
+  }
 </style>
 </head>
 <body>
@@ -106,14 +167,15 @@
     <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
   </div>
 </footer>
-<script src="dani.js?v=20261215t10"></script>
-<script src="dosyagnennia.js?v=20261215t10"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
-<script src="pashalky.js?v=20261215t10"></script>
-<script src="akaunt.js?v=20261215t10"></script>
-<script src="menu.js?v=20261215t10"></script>
-<script src="ruh.js?v=20261215t10"></script>
-<script src="spilne.js?v=20261215t10"></script>
+<script src="dani.js?v=20261215t11"></script>
+<script src="dosyagnennia.js?v=20261215t11"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t11"></script>
+<script src="pashalky.js?v=20261215t11"></script>
+<script src="akaunt.js?v=20261215t11"></script>
+<script src="menu.js?v=20261215t11"></script>
+<script src="ruh.js?v=20261215t11"></script>
+<script src="qrcode.js?v=20261215t11"></script>
+<script src="spilne.js?v=20261215t11"></script>
 <script>
 (function () {
 
@@ -122,83 +184,277 @@
   var TIER = { bronza: ["#E9A46A", "#8A4E24"], sriblo: ["#E6EBF5", "#8F9BB3"], zoloto: ["#FFD84D", "#C9900E"], platyna: ["#9FF3E6", "#4A9FD9"], legenda: ["#DAF767", "#FF8870"] };
   var TYPY = { iskra: "Іскра", dusha: "Душа компанії", tvorets: "Творець", mozok: "Мозок операції", opora: "Опора", doslidnyk: "Дослідник",
     kapitan: "Капітан", holos: "Голос простору", myrotvorets: "Миротворець", tekhnomah: "Техномаг", enerhiia: "Енерджайзер", mriinyk: "Мрійник" };
-  var TEM = { iskra: "⚡", dusha: "🎉", tvorets: "🎨", mozok: "🧠", opora: "🤝", doslidnyk: "🧭", kapitan: "🚩", holos: "🎤", myrotvorets: "🕊️", tekhnomah: "💻", enerhiia: "🏃", mriinyk: "🌙" };
   var LOGO = document.querySelector(".brand svg").outerHTML;
+  var GOLD = LOGO.replace(/<rect[^>]*>/, "").replace(/fill="#[0-9A-Fa-f]{6}"/g, 'fill="#FFC93C"').replace("<svg", '<svg class="lg"');
+  var NA_STORINCI = 12; // скільки штампів на одній сторінці паспорта
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mob = window.matchMedia("(max-width: 820px)");
   var q = new URLSearchParams(location.search).get("u");
   function dt(t) { return t ? new Date(t).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }) : "—"; }
   function head(title, sub) { var h = el("div", "ps-head"); h.innerHTML = "<h1 data-split>" + title + "</h1>"; if (sub) h.appendChild(el("p", "", sub)); return h; }
+  function nomer(u) { return "ПС-" + String(u.id || "").slice(0, 6).toUpperCase(); }
+  function link(u) { return location.origin + location.pathname + "?u=" + encodeURIComponent(u.login); }
+  function qr(text) { var c = window.qrcode(0, "M"); c.addData(text); c.make(); return c; }
+  function qrSvg(text) {
+    var c = qr(text), n = c.getModuleCount(), d = "";
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (c.isDark(y, x)) d += "M" + x + " " + y + "h1v1h-1z";
+    return '<svg viewBox="0 0 ' + n + " " + n + '" shape-rendering="crispEdges" role="img" aria-label="QR-код паспорта"><path fill="#1B2559" d="' + d + '"/></svg>';
+  }
+  // гільйош: тонка сітка-розетка, як на справжніх документах
+  function rosPath(R, k, m) { var d = "", N = 2600; for (var i = 0; i <= N; i++) { var a = i / N * Math.PI * 2 * m, r = R * (.62 + .38 * Math.cos(a * k / m)); d += (i ? "L" : "M") + (r * Math.cos(a)).toFixed(1) + " " + (r * Math.sin(a)).toFixed(1); } return d + "Z"; }
+  var ROS = [rosPath(100, 61, 9), rosPath(100, 47, 8)];
+  function ros(css, i, c) { return '<svg class="ros" viewBox="-102 -102 204 204" aria-hidden="true" style="' + css + '"><path d="' + ROS[i] + '" fill="none" stroke="' + c + '" stroke-width=".3"/></svg>'; }
   function empty() {
     box.innerHTML = "";
     var e = el("div", "ps-empty");
-    e.innerHTML = '<div class="cover">' + LOGO + "<span>ПАСПОРТ<br>УЧАСНИКА</span></div>";
+    e.innerHTML = '<div class="cover">' + LOGO + "<span>Паспорт<br>учасника</span></div>";
     e.appendChild(el("h2", "", "Отримайте свій паспорт"));
-    e.appendChild(el("p", "", "Паспорт учасника простору: ваше фото-аватар, звання, рівень і штампи за кожне здобуте досягнення. Увійдіть або зареєструйтеся (можна через Google), і паспорт з'явиться тут."));
+    e.appendChild(el("p", "", "Паспорт учасника простору: ваше фото або аватар, звання, рівень і штампи за кожне здобуте досягнення. Увійдіть або зареєструйтеся (можна через Google), і паспорт з'явиться тут."));
     var b = el("button", "btn sun", "Увійти або зареєструватися"); b.type = "button"; b.addEventListener("click", function () { AK.open(); });
     e.appendChild(b); box.appendChild(e);
   }
-  function render(u, own) {
-    box.innerHTML = "";
-    var st = AK.stanOsoby(u);
-    box.appendChild(head(own ? "Мій <em>паспорт</em>" : "Паспорт <em>учасника</em>", own ? "Кожне досягнення ставить у паспорт новий штамп. Збирайте всі!" : ""));
-    var book = el("div", "book");
-    // ліва сторінка
-    var L = el("div", "pg l");
-    L.innerHTML = '<div class="pg-top"><span>Паспорт учасника<br>простору «Повір у себе»</span>' + LOGO + "</div>";
-    var id = el("div", "ps-id");
-    var ph = el("div", "ps-photo"); ph.appendChild(AK.avatar(u)); ph.appendChild(el("span", "ps-holo")); id.appendChild(ph);
+
+  /* ----- Сторінки паспорта ----- */
+  function typOf(own) { if (!own) return ""; try { var t = localStorage.getItem("prostir-khto"); return TYPY[t] ? t : ""; } catch (e) { return ""; } }
+  function pgId(u, own, st) {
+    var p = el("div", "pg"), o = AK.osoba(u);
+    p.innerHTML = ros("width:34rem;right:-15rem;top:-9rem", 0, "rgba(43,63,214,.2)") + ros("width:24rem;left:-11rem;bottom:-6rem", 1, "rgba(255,92,138,.24)");
+    p.insertAdjacentHTML("beforeend", '<div class="pg-top"><span>Паспорт учасника<br>простору «Повір у себе»</span>' + LOGO + "</div>");
+    var id = el("div", "ps-id"), ph = el("div", "ps-photo");
+    if (o && o.foto) { var im = el("img"); im.src = o.foto; im.alt = "Фото: " + u.imia; ph.appendChild(im); } else ph.appendChild(AK.avatar(u));
+    ph.appendChild(el("span", "ps-holo")); id.appendChild(ph);
     var fs = el("div");
-    function f(lbl, val, cls) { var d = el("div", "f" + (cls ? " " + cls : "")); d.appendChild(el("small", "", lbl)); d.appendChild(el("b", "", val)); fs.appendChild(d); return d; }
+    function f(lbl, val, cls) { var d = el("div", "f" + (cls ? " " + cls : "")); d.appendChild(el("small", "", lbl)); d.appendChild(el("b", "", val)); fs.appendChild(d); }
     f("Ім'я в просторі", u.imia, "big");
-    f("Номер паспорта", "ПС-" + String(u.id || "").slice(0, 6).toUpperCase());
+    if (o) f(o.rol ? "Команда простору" : "Роль", o.rol || "Команда простору", "rol");
+    f("Номер паспорта", nomer(u));
     f("Учасник з", dt(u.stvoreno));
-    if (u.komanda) f("Команда простору", u.komanda);
-    var rk = el("div", "f"); rk.appendChild(el("small", "", "Звання")); var rb = el("span", "ps-rank", "★ " + AK.zvannia(st.riven)); rk.appendChild(rb); fs.appendChild(rk);
-    id.appendChild(fs); L.appendChild(id);
+    var rk = el("div", "f"); rk.appendChild(el("small", "", "Звання")); rk.appendChild(el("span", "ps-rank", "★ " + AK.zvannia(st.riven))); fs.appendChild(rk);
+    id.appendChild(fs); p.appendChild(id);
     var lv = el("div", "ps-lv");
     lv.innerHTML = '<div class="row"><span>Рівень ' + st.riven + "</span><span>" + st.baly + " " + S.pl(st.baly, "бал", "бали", "балів") + '</span></div><div class="ps-bar"><i style="width:' + Math.round(st.p * 100) + '%"></i></div>';
     lv.appendChild(el("small", "", st.do ? "До звання «" + AK.zvannia(st.riven + 1) + "» ще " + (st.do - st.baly) + " " + S.pl(st.do - st.baly, "бал", "бали", "балів") : "Найвище звання простору!"));
-    L.appendChild(lv);
-    var typ = own ? (function () { try { return localStorage.getItem("prostir-khto"); } catch (e) { return ""; } })() : "";
-    var tl = el("a", "ps-type"); tl.href = "khto-ty.html";
-    if (typ && TYPY[typ]) { tl.innerHTML = '<img src="img/khto-ty/' + typ + '.jpg" alt=""><span>Тип у просторі<b>' + TYPY[typ] + "</b></span>"; var ti = tl.querySelector("img"); ti.onerror = function () { var e = el("span", "", TEM[typ] || "✨"); e.style.fontSize = "1.8rem"; ti.replaceWith(e); }; }
-    else tl.innerHTML = '<span style="font-size:1.8rem">❓</span><span>Тип у просторі<b>' + (own ? "Пройди тест «Хто ти?» →" : "Невідомий") + "</b></span>";
-    if (own || typ) L.appendChild(tl);
-    var nm = (u.imia || "").toUpperCase().replace(/[^A-ZА-ЯІЇЄҐ0-9]/g, "<");
-    L.appendChild(el("div", "mrz", "P<UKRPOVIR<U<SEBE<<" + nm + "<<<<<<<<<<\nПС" + String(u.id || "").toUpperCase().slice(0, 9) + "<<" + new Date(u.stvoreno || Date.now()).toISOString().slice(2, 10).replace(/-/g, "") + "<<ПОВІРУСЕБЕ<<<<"));
-    book.appendChild(L);
-    // права сторінка: штампи
-    var R = el("div", "pg r");
-    var sh = el("div", "st-h"); sh.appendChild(el("h2", "", "Штампи досягнень")); sh.appendChild(el("span", "", st.got + " з " + st.vsogo)); R.appendChild(sh);
-    var grid = el("div", "stamps");
-    var got = st.spysok.filter(function (x) { return x.s.got; }), rest = st.spysok.filter(function (x) { return !x.s.got; });
-    var show = got.concat(rest.slice(0, Math.max(0, 16 - got.length)));
-    show.forEach(function (x, i) {
-      var a = x.a, c = TIER[a.ryven] || TIER.bronza;
-      var s = el("div", "stamp " + (x.s.got ? "on" : "off")); s.tabIndex = 0;
-      s.style.setProperty("--rot", (((i * 37) % 23) - 11) + "deg"); s.style.setProperty("--d", (i * 60) + "ms");
-      s.style.setProperty("--a", c[0]); s.style.setProperty("--b", c[1]);
-      if (x.s.got) { var im = el("img"); im.src = a.ikonka; im.alt = a.nazva; s.appendChild(im); s.appendChild(el("span", "tip", a.nazva)); }
-      else { s.textContent = "?"; s.appendChild(el("span", "tip", a.sekret ? "Секретне" : a.nazva)); }
-      grid.appendChild(s);
-    });
-    R.appendChild(grid);
-    R.appendChild(el("p", "ps-more", got.length ? "Наведіть на штамп, щоб побачити назву." : "Поки порожньо. Перший штамп ви вже отримали за реєстрацію, а далі шукайте пасхалки і приходьте на події!"));
-    book.appendChild(R);
-    box.appendChild(book);
-    var acts = el("div", "ps-acts");
-    var link = location.origin + location.pathname + "?u=" + encodeURIComponent(u.login);
-    var msg = el("p", "ps-msg");
+    p.appendChild(lv);
+    var typ = typOf(own);
     if (own) {
-      var sh2 = el("button", "btn sun", "Поділитися паспортом"); sh2.type = "button";
+      var tl = el("a", "ps-type"); tl.href = "khto-ty.html";
+      if (typ) tl.innerHTML = '<img src="img/khto-ty/' + typ + '.jpg" alt=""><span>Тип у просторі<b>' + TYPY[typ] + "</b></span>";
+      else tl.innerHTML = '<span style="font-size:1.8rem">❓</span><span>Тип у просторі<b>Пройти тест «Хто ти?»</b></span>';
+      p.appendChild(tl);
+    }
+    if (o && o.foto) { var g = el("img", "ps-gh"); g.src = o.foto; g.alt = ""; p.appendChild(g); }
+    var nm = (u.imia || "").toUpperCase().replace(/[^A-ZА-ЯІЇЄҐ0-9]/g, "<");
+    function line(s) { return (s + "<".repeat(44)).slice(0, 44); }
+    p.appendChild(el("div", "mrz", line("P<UKRPOVIR<U<SEBE<<" + nm) + "\n" + line("ПС" + String(u.id || "").toUpperCase().slice(0, 9) + "<<" + new Date(u.stvoreno || Date.now()).toISOString().slice(2, 10).replace(/-/g, "") + "<<ПОВІРУСЕБЕ")));
+    return p;
+  }
+  function pgStamps(list, k, st, n) {
+    var p = el("div", "pg");
+    p.innerHTML = ros("width:32rem;left:50%;top:50%;translate:-50% -50%", k % 2, ["rgba(43,63,214,.16)", "rgba(255,136,112,.28)", "rgba(60,180,140,.25)", "rgba(255,92,138,.2)"][k % 4]);
+    var h = el("div", "st-h"); h.appendChild(el("h2", "", k ? "Штампи" : "Штампи досягнень")); h.appendChild(el("span", "", st.got + " з " + st.vsogo)); p.appendChild(h);
+    var g = el("div", "stamps"), info = el("div", "st-i");
+    info.setAttribute("aria-live", "polite");
+    info.textContent = "Натисніть на штамп, щоб дізнатися, за що його дають.";
+    list.forEach(function (x, i) {
+      var a = x.a, c = TIER[a.ryven] || TIER.bronza, hid = a.sekret && !x.s.got, name = hid ? "Секретне" : a.nazva;
+      var b = el("button", "sp " + (x.s.got ? "on" : "off")); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      var s = el("span", "stamp " + (x.s.got ? "on" : "off"));
+      s.style.setProperty("--rot", (((i * 37 + k * 11) % 23) - 11) + "deg"); s.style.setProperty("--d", (i * 60) + "ms");
+      s.style.setProperty("--a", c[0]); s.style.setProperty("--b", c[1]);
+      if (x.s.got) { var im = el("img"); im.src = a.ikonka; im.alt = ""; s.appendChild(im); } else s.textContent = "?";
+      b.appendChild(s); b.appendChild(el("span", "", name));
+      b.addEventListener("click", function () {
+        g.querySelectorAll(".sp").forEach(function (z) { z.setAttribute("aria-pressed", String(z === b)); });
+        info.innerHTML = "";
+        info.appendChild(el("b", "", name + (x.s.got ? " ✓" : "")));
+        var baly = (A.ryvni[a.ryven] || {}).baly || 0;
+        info.appendChild(document.createTextNode((hid ? (a.pidkazka || "Знайдіть його самі, підказок не буде.") : a.opys) + " " + (!x.s.got && x.s.tsil > 1 ? "Зараз " + x.s.v + " з " + x.s.tsil + ". " : "") + "+" + baly + " " + S.pl(baly, "бал", "бали", "балів")));
+      });
+      g.appendChild(b);
+    });
+    p.appendChild(g); p.appendChild(info);
+    foot(p, n);
+    return p;
+  }
+  function foot(p, n) { var f = el("div", "pg-n"); f.appendChild(el("span", "", "Повір у себе")); f.appendChild(el("span", "", String(n))); p.appendChild(f); }
+  function pgEnd(u, own, n) {
+    var p = el("div", "pg end"); p.innerHTML = ros("width:40rem;left:50%;top:50%;translate:-50% -50%", 0, "rgba(255,255,255,.16)");
+    p.appendChild(el("h2", "", own ? "Покажіть свій паспорт друзям" : "Паспорт: " + u.imia));
+    var w = el("div", "qr"); w.innerHTML = qrSvg(link(u)); p.appendChild(w);
+    p.appendChild(el("p", "", "Наведіть камеру телефона на код, і відкриється цей паспорт."));
+    foot(p, n); return p;
+  }
+  function pgCover() { var p = el("div", "pg cover"); p.innerHTML = ros("width:44rem;left:50%;top:50%;translate:-50% -50%", 1, "rgba(255,201,60,.3)") + GOLD + "<b>Паспорт<br>учасника</b><span>Молодіжний простір<br>«Повір у себе»</span>"; return p; }
+  function pages(u, own, st) {
+    var got = st.spysok.filter(function (x) { return x.s.got; }), rest = st.spysok.filter(function (x) { return !x.s.got; });
+    var all = got.concat(rest), out = [pgId(u, own, st)];
+    for (var i = 0; i < all.length; i += NA_STORINCI) out.push(pgStamps(all.slice(i, i + NA_STORINCI), i / NA_STORINCI, st, out.length + 1));
+    if (out.length % 2 === 0) { var b = el("div", "pg blank"); b.innerHTML = ros("width:32rem;left:50%;top:50%;translate:-50% -50%", 1, "rgba(43,63,214,.4)"); b.appendChild(el("p", "", "Ця сторінка чекає на нові штампи")); out.push(b); }
+    out.push(pgEnd(u, own, out.length + 1));
+    return out;
+  }
+
+  /* ----- Гортання ----- */
+  var cur = 0, opened = false, sig = "";
+  function book(pgs, own) {
+    var wrap = el("div"), stage = el("div", "stage"), sp = el("div", "spread"), L = el("div", "slot left"), R = el("div", "slot right");
+    sp.appendChild(L); sp.appendChild(R); stage.appendChild(sp); wrap.appendChild(stage);
+    var nav = el("div", "nav"), prev = el("button"), next = el("button"), lab = el("span");
+    prev.type = next.type = "button"; prev.setAttribute("aria-label", "Попередня сторінка"); next.setAttribute("aria-label", "Наступна сторінка");
+    prev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>';
+    next.innerHTML = prev.innerHTML.replace("m15 5-7 7 7 7", "m9 5 7 7-7 7");
+    lab.setAttribute("aria-live", "polite");
+    nav.appendChild(prev); nav.appendChild(lab); nav.appendChild(next); wrap.appendChild(nav);
+    var busy = false;
+    function step() { return mob.matches ? 1 : 2; }
+    function put(slot, p) { if (p) slot.replaceChildren(p); else slot.replaceChildren(); }
+    function show() {
+      cur = Math.max(0, Math.min(pgs.length - 1, cur)); if (!mob.matches) cur -= cur % 2;
+      put(R, null); put(L, pgs[cur]); if (!mob.matches) put(R, pgs[cur + 1]);
+      label();
+    }
+    function label() {
+      lab.textContent = mob.matches ? "Сторінка " + (cur + 1) + " з " + pgs.length : "Сторінки " + (cur + 1) + "–" + (cur + 2) + " з " + pgs.length;
+      prev.disabled = cur <= 0; next.disabled = cur + step() >= pgs.length;
+    }
+    function face(cls, side, p) { var f = el("div", "face " + cls + " " + side); var c = p.cloneNode(true); c.classList.remove("fresh"); f.appendChild(c); return f; }
+    function leaf(fw, front, back, done) {
+      var lf = el("div", "leaf " + (fw ? "fw" : "bk")); lf.setAttribute("aria-hidden", "true"); lf.inert = true;
+      lf.appendChild(face("a", mob.matches ? "left" : fw ? "right" : "left", front)); if (back) lf.appendChild(face("b", fw ? "left" : "right", back));
+      stage.appendChild(lf);
+      var kf = mob.matches ? (fw ? ["rotateY(0deg)", "rotateY(-100deg)"] : ["rotateY(-100deg)", "rotateY(0deg)"]) : ["rotateY(0deg)", "rotateY(" + (fw ? -180 : 180) + "deg)"];
+      var an = lf.animate([{ transform: kf[0] }, { transform: kf[1] }], { duration: mob.matches ? 520 : 900, easing: "cubic-bezier(.45,.05,.25,1)", fill: "forwards" });
+      busy = true;
+      an.onfinish = function () { busy = false; done(); lf.remove(); };
+    }
+    function go(dir) {
+      var n = cur + dir * step(); if (busy || n < 0 || n >= pgs.length) return;
+      if (calm || !stage.animate) { cur = n; show(); return; }
+      var o = cur; cur = n;
+      if (mob.matches) {
+        if (dir > 0) { var fr = pgs[o]; leaf(true, fr, null, function () {}); put(L, pgs[n]); }
+        else leaf(false, pgs[n], null, function () { put(L, pgs[n]); });
+      } else if (dir > 0) { leaf(true, pgs[o + 1], pgs[n], function () { put(L, pgs[n]); }); put(R, pgs[n + 1]); }
+      else { leaf(false, pgs[o], pgs[n + 1], function () { put(R, pgs[n + 1]); }); put(L, pgs[n]); }
+      label();
+    }
+    prev.addEventListener("click", function () { go(-1); }); next.addEventListener("click", function () { go(1); });
+    var x0 = null, y0 = 0;
+    stage.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener("touchend", function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1); });
+    function key(e) {
+      if (!wrap.isConnected) { document.removeEventListener("keydown", key); return; }
+      if (e.target.closest && e.target.closest("input,textarea,select,[role=dialog]") || document.querySelector("[role=dialog]")) return;
+      if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1);
+    }
+    document.addEventListener("keydown", key);
+    if (mob.addEventListener) mob.addEventListener("change", function () { if (wrap.isConnected) show(); });
+    show();
+    if (!opened && !calm && stage.animate) {
+      // перше відкриття: обкладинка розгортається
+      var cov = pgCover();
+      pgs[1].classList.add("fresh"); setTimeout(function () { pgs[1].classList.remove("fresh"); }, 2600);
+      if (mob.matches) leaf(true, cov, null, function () {});
+      else { put(L, null); leaf(true, cov, pgs[0], function () { put(L, pgs[0]); }); }
+      stage.querySelector(".leaf").getAnimations().forEach(function (a) { a.effect.updateTiming({ delay: 650, duration: 1150, fill: "both" }); });
+    }
+    opened = true;
+    return wrap;
+  }
+
+  /* ----- Паспорт картинкою ----- */
+  function load(src) { return new Promise(function (r) { var i = new Image(); i.onload = function () { r(i); }; i.onerror = function () { r(null); }; i.src = src; }); }
+  function kartynka(u) {
+    var st = AK.stanOsoby(u), o = AK.osoba(u), W = 1080, H = 1350;
+    var got = st.spysok.filter(function (x) { return x.s.got; }), first = got.slice(0, got.length > 5 ? 4 : 5);
+    var fonts = document.fonts ? Promise.all(["900 60px Unbounded", "700 30px Unbounded", "500 28px 'Golos Text'", "700 28px 'Golos Text'"].map(function (f) { return document.fonts.load(f, "Аaї1"); })).catch(function () {}) : Promise.resolve();
+    return Promise.all([fonts, load("data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"'))), o && o.foto ? load(o.foto) : null].concat(first.map(function (x) { return load(x.a.ikonka); }))).then(function (r) {
+      var c = el("canvas"); c.width = W; c.height = H; var g = c.getContext("2d");
+      function rr(x, y, w, h, q) { g.beginPath(); g.moveTo(x + q, y); g.arcTo(x + w, y, x + w, y + h, q); g.arcTo(x + w, y + h, x, y + h, q); g.arcTo(x, y + h, x, y, q); g.arcTo(x, y, x + w, y, q); g.closePath(); }
+      function t(s, x, y, f, col, max) { g.font = f; g.fillStyle = col; if (max) { var z = +f.match(/(\d+)px/)[1]; while (g.measureText(s).width > max && z > 16) { z--; g.font = f.replace(/\d+px/, z + "px"); } } g.fillText(s, x, y); }
+      var D7 = "700 ", UB = "px Unbounded, 'Arial Black', sans-serif", GT = "px 'Golos Text', Arial, sans-serif", INK = "#1B2559";
+      function glow(x, y, q, col) { var gr = g.createRadialGradient(x, y, 0, x, y, q); gr.addColorStop(0, col); gr.addColorStop(1, "rgba(13,20,70,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+      g.fillStyle = "#0D1446"; g.fillRect(0, 0, W, H); glow(980, 60, 760, "rgba(43,63,214,.9)"); glow(60, 1330, 620, "rgba(255,92,138,.5)");
+      if (r[1]) g.drawImage(r[1], 60, 54, 96, 96);
+      t("Повір у себе", 180, 100, D7 + 36 + UB, "#fff"); t("молодіжний простір", 180, 138, "500 " + 27 + GT, "rgba(255,255,255,.75)");
+      g.save(); g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 60; g.shadowOffsetY = 26; g.fillStyle = "#FBF8EE"; rr(60, 190, 960, 1070, 40); g.fill(); g.restore();
+      g.save(); rr(60, 190, 960, 1070, 40); g.clip(); g.lineWidth = .35;
+      [[0, 900, 330, 4.2, "rgba(43,63,214,.16)"], [1, 130, 1130, 3.2, "rgba(255,92,138,.2)"]].forEach(function (z) { g.save(); g.translate(z[1], z[2]); g.scale(z[3], z[3]); g.strokeStyle = z[4]; g.stroke(new Path2D(ROS[z[0]])); g.restore(); });
+      g.restore();
+      t("Паспорт учасника простору", 110, 262, D7 + 30 + UB, "#2B3FD6");
+      var px = 110, py = 304, pw = 344, ph = 430;
+      g.fillStyle = "#fff"; rr(px - 8, py - 8, pw + 16, ph + 16, 28); g.fill(); g.strokeStyle = "rgba(27,37,89,.18)"; g.lineWidth = 2; g.stroke();
+      g.save(); rr(px, py, pw, ph, 22); g.clip();
+      if (r[2]) { var k = Math.max(pw / r[2].width, ph / r[2].height), iw = r[2].width * k, ih = r[2].height * k; g.drawImage(r[2], px + (pw - iw) / 2, py + (ph - ih) / 2, iw, ih); }
+      else {
+        var cs = AK.avatar(u).style.getPropertyValue("--g").match(/#[0-9A-Fa-f]{6}/g), gr = g.createLinearGradient(px, py, px + pw, py + ph); gr.addColorStop(0, cs[0]); gr.addColorStop(1, cs[1]); g.fillStyle = gr; g.fillRect(px, py, pw, ph);
+        g.textAlign = "center"; g.textBaseline = "middle"; var tx = AK.avatar(u).textContent; t(tx, px + pw / 2, py + ph / 2, u.avatar && u.avatar.e ? "180px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif" : "900 120" + UB, INK); g.textAlign = "left"; g.textBaseline = "alphabetic";
+      }
+      g.restore();
+      var x = 500, y = 336, gray = "rgba(27,37,89,.62)";
+      t("Ім'я в просторі", x, y, "500 25" + GT, gray); t(u.imia, x, y + 58, "900 54" + UB, INK, 480); y += 112;
+      if (o) { t(o.rol ? "Команда простору" : "Роль", x, y, "500 25" + GT, gray); var rl = o.rol || "Команда простору", fz = 30; g.font = D7 + fz + UB; while (g.measureText(rl).width > 430 && fz > 16) { fz--; g.font = D7 + fz + UB; } g.fillStyle = "#2B3FD6"; rr(x, y + 16, g.measureText(rl).width + 44, 58, 14); g.fill(); t(rl, x + 22, y + 45 + fz * .36, D7 + fz + UB, "#fff"); y += 120; }
+      t("Номер паспорта", x, y, "500 25" + GT, gray); t(nomer(u), x, y + 38, D7 + 30 + UB, INK); y += 86;
+      t("Учасник з", x, y, "500 25" + GT, gray); t(dt(u.stvoreno), x, y + 38, D7 + 28 + UB, INK, 480);
+      // рівень
+      g.fillStyle = "#E7EAFA"; rr(110, 782, 860, 136, 26); g.fill();
+      t("★ " + AK.zvannia(st.riven) + ", рівень " + st.riven, 142, 834, D7 + 30 + UB, INK, 560);
+      g.textAlign = "right"; t(st.baly + " " + S.pl(st.baly, "бал", "бали", "балів"), 938, 834, "700 30" + GT, INK); g.textAlign = "left";
+      g.fillStyle = "rgba(27,37,89,.14)"; rr(142, 862, 796, 22, 11); g.fill();
+      var bg = g.createLinearGradient(142, 0, 938, 0); bg.addColorStop(0, "#FFC93C"); bg.addColorStop(1, "#FF5C8A"); g.fillStyle = bg; rr(142, 862, Math.max(22, 796 * st.p), 22, 11); g.fill();
+      // штампи
+      t("Штампи: " + st.got + " з " + st.vsogo, 110, 984, D7 + 28 + UB, INK);
+      first.forEach(function (s, i) {
+        var cx = 168 + i * 122, cy = 1080, col = TIER[s.a.ryven] || TIER.bronza, lg = g.createLinearGradient(cx - 54, cy - 54, cx + 54, cy + 54); lg.addColorStop(0, col[0]); lg.addColorStop(1, col[1]);
+        g.save(); g.translate(cx, cy); g.rotate((((i * 37) % 23) - 11) * Math.PI / 180); g.fillStyle = lg; g.beginPath(); g.arc(0, 0, 55, 0, 7); g.fill();
+        if (r[3 + i]) { g.beginPath(); g.arc(0, 0, 48, 0, 7); g.clip(); g.drawImage(r[3 + i], -48, -48, 96, 96); } g.restore();
+      });
+      if (got.length > 5) { g.strokeStyle = "rgba(27,37,89,.35)"; g.lineWidth = 3; g.setLineDash([8, 8]); g.beginPath(); g.arc(168 + 4 * 122, 1080, 52, 0, 7); g.stroke(); g.setLineDash([]); g.textAlign = "center"; t("+" + (got.length - 4), 168 + 4 * 122, 1090, D7 + 28 + UB, INK); g.textAlign = "left"; }
+      t("molodprostir.com.ua", 110, 1206, "700 30" + GT, "#2B3FD6");
+      // QR
+      var code = qr(link(u)), n = code.getModuleCount(), cell = Math.floor(210 / n), sz = cell * n, qx = 970 - sz - 18, qy = 966;
+      g.fillStyle = "#fff"; rr(qx - 18, qy - 18, sz + 36, sz + 36, 20); g.fill(); g.fillStyle = INK;
+      for (var b = 0; b < n; b++) for (var a = 0; a < n; a++) if (code.isDark(b, a)) g.fillRect(qx + a * cell, qy + b * cell, cell, cell);
+      g.textAlign = "center"; t("Відкрити паспорт", qx + sz / 2, qy + sz + 50, "500 22" + GT, gray); g.textAlign = "left";
+      t("Простір, де ідеї молоді стають справами", 60, 1312, "500 26" + GT, "rgba(255,255,255,.85)");
+      return new Promise(function (res) { c.toBlob(res, "image/png"); });
+    });
+  }
+  function shot(u, btn, msg) {
+    btn.disabled = true; msg.textContent = "Готую картинку…";
+    kartynka(u).then(function (blob) {
+      btn.disabled = false; msg.textContent = "";
+      var name = "pasport-" + u.login + ".png", url = URL.createObjectURL(blob), file = null;
+      try { file = new File([blob], name, { type: "image/png" }); } catch (e) {}
+      S.modal("Паспорт як картинка", function (c) {
+        var im = el("img", "shot"); im.src = url; im.alt = "Паспорт учасника: " + u.imia; c.appendChild(im);
+        var r = el("div", "shot-b"), d = el("a", "btn sun", "Завантажити"); d.href = url; d.download = name; r.appendChild(d);
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) { var s = el("button", "btn", "Надіслати друзям"); s.type = "button"; s.addEventListener("click", function () { navigator.share({ files: [file], title: "Паспорт учасника «Повір у себе»" }).catch(function () {}); }); r.appendChild(s); }
+        c.appendChild(r);
+      });
+    }).catch(function () { btn.disabled = false; msg.textContent = "Не вдалося зробити картинку. Спробуйте ще раз"; });
+  }
+
+  function render(u, own) {
+    var s2 = JSON.stringify([u, own, typOf(own)]); if (s2 === sig && box.querySelector(".stage")) return; sig = s2;
+    var st = AK.stanOsoby(u);
+    var kids = [];
+    if (box.querySelector(".stage")) kids.push(box.querySelector(".ps-head")); else kids.push(head(own ? "Мій <em>паспорт</em>" : "Паспорт <em>учасника</em>", own ? "Кожне досягнення ставить у паспорт новий штамп. Гортайте сторінки й збирайте всі!" : ""));
+    kids.push(book(pages(u, own, st), own));
+    var acts = el("div", "ps-acts"), msg = el("p", "ps-msg"); msg.setAttribute("role", "status");
+    if (own) {
+      var ph = el("button", "btn sun", "Зберегти як фото"); ph.type = "button"; ph.addEventListener("click", function () { shot(u, ph, msg); });
+      var sh2 = el("button", "btn ghost", "Поділитися посиланням"); sh2.type = "button";
       sh2.addEventListener("click", function () {
-        if (navigator.share) navigator.share({ title: "Мій паспорт учасника «Повір у себе»", url: link }).catch(function () {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { msg.textContent = "Посилання скопійовано ✓"; });
+        if (navigator.share) navigator.share({ title: "Мій паспорт учасника «Повір у себе»", url: link(u) }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(link(u)).then(function () { msg.textContent = "Посилання скопійовано ✓"; });
       });
       var av = el("button", "btn ghost", "Змінити аватарку"); av.type = "button"; av.addEventListener("click", function () { AK.zminytyAvatar(); });
       var al = el("a", "btn ghost", "Усі досягнення"); al.href = "dosyagnennia.html#profil";
-      acts.appendChild(sh2); acts.appendChild(av); acts.appendChild(al);
+      [ph, sh2, av, al].forEach(function (b) { acts.appendChild(b); });
     } else { var me = el("a", "btn sun", "Отримати свій паспорт"); me.href = "pasport.html"; acts.appendChild(me); }
-    box.appendChild(acts); box.appendChild(msg);
+    kids.push(acts, msg);
+    box.replaceChildren.apply(box, kids);
   }
   function go() {
     if (q) {

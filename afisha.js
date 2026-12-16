@@ -20,15 +20,28 @@
     ".tk-list{display:grid;gap:1.4rem}",
     ".tk{--c:#FFC93C;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 13rem;filter:drop-shadow(0 26px 34px rgba(13,20,70,.28));color:#1B2559;font-family:'Golos Text','Segoe UI',Arial,sans-serif}",
     ".tk-main,.tk-stub{position:relative;background:#FFFDF6}",
-    ".tk-main{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;padding:1.5rem 1.6rem;border-radius:24px 0 0 24px;-webkit-mask:radial-gradient(circle at 100% 0,transparent 14px,#000 14.5px) top right/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 14px,#000 14.5px) bottom right/51% 51% no-repeat,linear-gradient(#000,#000) left/50% 100% no-repeat;mask:radial-gradient(circle at 100% 0,transparent 14px,#000 14.5px) top right/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 14px,#000 14.5px) bottom right/51% 51% no-repeat,linear-gradient(#000,#000) left/50% 100% no-repeat}",
+    ".tk-main{display:grid;grid-template-columns:9.5rem minmax(0,1fr);border-radius:24px 0 0 24px;overflow:hidden;-webkit-mask:radial-gradient(circle at 100% 0,transparent 14px,#000 14.5px) top right/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 14px,#000 14.5px) bottom right/51% 51% no-repeat,linear-gradient(#000,#000) left/50% 100% no-repeat;mask:radial-gradient(circle at 100% 0,transparent 14px,#000 14.5px) top right/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 14px,#000 14.5px) bottom right/51% 51% no-repeat,linear-gradient(#000,#000) left/50% 100% no-repeat}",
     ".tk-stub{display:grid;place-items:center;align-content:center;gap:.7rem;padding:1.4rem 1rem;border-radius:0 24px 24px 0;background:var(--c);text-align:center;transform-origin:0 0;transition:transform .9s cubic-bezier(.5,-0.4,.3,1),opacity .7s ease .2s;-webkit-mask:radial-gradient(circle at 0 0,transparent 14px,#000 14.5px) top left/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 14px,#000 14.5px) bottom left/51% 51% no-repeat,linear-gradient(#000,#000) right/50% 100% no-repeat;mask:radial-gradient(circle at 0 0,transparent 14px,#000 14.5px) top left/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 14px,#000 14.5px) bottom left/51% 51% no-repeat,linear-gradient(#000,#000) right/50% 100% no-repeat}",
     ".tk-stub::before{content:'';position:absolute;left:0;top:18px;bottom:18px;border-left:3px dashed rgba(27,37,89,.3)}",
-    ".tk-date{display:grid;place-items:center;align-content:center;width:6.2rem;min-height:6.6rem;padding:.6rem;border-radius:18px;background:var(--c);text-align:center;position:relative}",
-    ".tk-date b{display:block;font-family:Unbounded,'Arial Black',sans-serif;font-size:2.4rem;line-height:1;font-weight:900}",
-    ".tk-date span{display:block;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;margin-top:.2rem}",
-    ".tk-date small{display:block;font-size:.78rem;opacity:.75}",
-    ".tk-date em{position:absolute;top:-.7rem;right:-.7rem;font-style:normal;font-size:1.6rem;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}",
-    ".tk-k{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}",
+    ".tk-date{position:relative;display:grid;place-items:center;align-content:center;padding:1.2rem .8rem;background:repeating-conic-gradient(from 0deg at 50% 115%,rgba(255,255,255,.3) 0 7deg,transparent 7deg 14deg),var(--c);text-align:center;overflow:hidden}",
+    ".tk-date b{display:block;font-family:Unbounded,'Arial Black',sans-serif;font-size:3.6rem;line-height:1;font-weight:900;letter-spacing:-.04em}",
+    ".tk-date span{display:block;font-family:Unbounded,'Arial Black',sans-serif;font-weight:700;font-size:.92rem;margin-top:.3rem}",
+    ".tk-date small{display:block;margin-top:.7rem;padding:.25rem .7rem;border-radius:999px;background:#1B2559;color:#fff;font-size:.82rem;font-weight:700;white-space:nowrap}",
+    ".tk-body{position:relative;padding:1.6rem 1.8rem;min-width:0}",
+    ".tk-body>*{position:relative}",
+    ".tk-body>.tk-z{position:absolute;right:1.1rem;top:1rem;font-size:3.4rem;line-height:1;rotate:10deg;filter:drop-shadow(0 8px 10px rgba(27,37,89,.25));transition:rotate .5s cubic-bezier(.3,1.8,.5,1),scale .5s}",
+    ".tk:hover .tk-z{rotate:-8deg;scale:1.12}",
+    ".tk.zn h3{padding-right:4.2rem}",
+    ".tk-bar{width:8.6rem;height:2rem;background:repeating-linear-gradient(90deg,#1B2559 0 2px,transparent 2px 5px,#1B2559 5px 6px,transparent 6px 8px,#1B2559 8px 12px,transparent 12px 14px);opacity:.8}",
+    /* найближча подія: великий кольоровий квиток */
+    ".tk.big .tk-main{grid-template-columns:14rem minmax(0,1fr);background:#fff}",
+    ".tk.big .tk-date b{font-size:6.4rem}.tk.big .tk-date span{font-size:1.35rem}.tk.big .tk-date small{font-size:.98rem;padding:.35rem .9rem}",
+    ".tk.big .tk-body{padding:2.2rem 2.2rem 2rem}",
+    ".tk.big h3{font-size:clamp(1.5rem,3.1vw,2.35rem);font-weight:900;line-height:1.1;margin:.5rem 0 .8rem}",
+    ".tk.big.zn h3{padding-right:6rem}.tk.big .tk-z{font-size:5.4rem}",
+    ".tk.big .tk-n{font-size:3.4rem}.tk.big .tk-btn{font-size:1.08rem;padding:1.05rem 1.5rem}",
+    ".tk.big .tk-cd div{min-width:4.4rem;padding:.6rem}.tk.big .tk-cd b{font-size:1.6rem}",
+    ".tk-k{display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:700;color:#2B3FD6}",
     ".tk h3{font-family:Unbounded,'Arial Black',sans-serif;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.15;margin:.35rem 0 .5rem}",
     ".tk-meta{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.92rem;font-weight:500}",
     ".tk-meta span{display:inline-flex;align-items:center;gap:.35rem}",
@@ -41,9 +54,9 @@
     ".tk-cd{display:flex;gap:.4rem;margin-top:1rem}",
     ".tk-cd div{min-width:3.6rem;padding:.45rem .5rem;border-radius:12px;background:#1B2559;color:#fff;text-align:center}",
     ".tk-cd b{display:block;font-family:Unbounded,'Arial Black',sans-serif;font-size:1.2rem;line-height:1.1;font-variant-numeric:tabular-nums}",
-    ".tk-cd small{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;opacity:.7}",
+    ".tk-cd small{font-size:.76rem;opacity:.8}",
     ".tk-n{font-family:Unbounded,'Arial Black',sans-serif;font-size:2.2rem;line-height:1;font-weight:900}",
-    ".tk-nl{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}",
+    ".tk-nl{font-size:.92rem;font-weight:700;margin-top:.25rem}",
     ".tk-btn{border:0;border-radius:999px;padding:.85rem 1.2rem;font:inherit;font-weight:800;background:#1B2559;color:#fff;cursor:pointer;transition:transform .2s}",
     ".tk-btn:hover{transform:scale(1.05)}.tk-btn:disabled{opacity:.6;cursor:wait}",
     ".tk-sm{border:0;background:none;font:inherit;font-size:.8rem;font-weight:600;text-decoration:underline;cursor:pointer;color:#1B2559;opacity:.75}",
@@ -56,13 +69,19 @@
     ".tk.past .tk-stub{--c:#DCE3FB}",
     ".tk-ics{display:inline-flex;align-items:center;gap:.35rem;margin-top:.8rem;margin-right:.8rem;font-size:.85rem;font-weight:600;background:none;border:0;padding:0;color:#1B2559;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}",
     ".tk-ics svg{width:1.05rem;height:1.05rem;flex:none}",
-    ".tk-empty{padding:2.2rem 1.6rem;border-radius:24px;background:rgba(255,255,255,.85);color:#1B2559;text-align:center}",
-    ".tk-empty b{display:block;font-family:Unbounded,'Arial Black',sans-serif;font-size:1.2rem;margin-bottom:.4rem}",
+    ".tk.blank .tk-main{background:#fff}.tk.blank .tk-date b{font-size:7rem}",
+    ".tk.blank .tk-stub{align-content:center}.tk.blank .tk-stub b{font-family:Unbounded,'Arial Black',sans-serif;font-size:1.15rem;line-height:1.25}",
+    ".tk-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}.tk-acts a{text-decoration:none;display:inline-block}",
+    ".tk-acts a.alt{background:#E7EAFA;color:#1B2559}",
+    "@media (max-width:1000px) and (min-width:721px){.tk.big .tk-main{grid-template-columns:10rem minmax(0,1fr)}.tk.big .tk-date b{font-size:4.4rem}}",
     "@media (max-width:720px){",
+    ".tk-body,.tk.big .tk-body{padding:1.3rem 1.3rem 1.5rem}.tk.big .tk-main{grid-template-columns:1fr}",
+    ".tk.zn h3{padding-right:3.4rem}.tk.big.zn h3{padding-right:4.4rem}.tk.big .tk-z{font-size:3.8rem}.tk-z{font-size:2.9rem!important}",
+    ".tk.big .tk-cd div{min-width:0;flex:1;padding:.5rem .2rem}.tk.big .tk-cd b{font-size:1.25rem}.tk-bar{display:none}",
     ".tk{grid-template-columns:1fr}",
-    ".tk-main{grid-template-columns:1fr;border-radius:24px 24px 0 0;padding:1.3rem;-webkit-mask:radial-gradient(circle at 0 100%,transparent 14px,#000 14.5px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 14px,#000 14.5px) bottom right/51% 51% no-repeat,linear-gradient(#000,#000) top/100% 50% no-repeat;mask:radial-gradient(circle at 0 100%,transparent 14px,#000 14.5px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 14px,#000 14.5px) bottom right/51% 51% no-repeat,linear-gradient(#000,#000) top/100% 50% no-repeat}",
-    ".tk-date{width:auto;min-height:0;grid-template-columns:auto auto auto;justify-content:start;gap:.7rem;padding:.7rem 1rem}",
-    ".tk-date b{font-size:1.9rem}.tk-date span,.tk-date small{margin:0}",
+    ".tk-main{grid-template-columns:1fr;border-radius:24px 24px 0 0;-webkit-mask:radial-gradient(circle at 0 100%,transparent 14px,#000 14.5px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 14px,#000 14.5px) bottom right/51% 51% no-repeat,linear-gradient(#000,#000) top/100% 50% no-repeat;mask:radial-gradient(circle at 0 100%,transparent 14px,#000 14.5px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 14px,#000 14.5px) bottom right/51% 51% no-repeat,linear-gradient(#000,#000) top/100% 50% no-repeat}",
+    ".tk-date{grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;gap:.7rem;padding:.9rem 1.3rem}",
+    ".tk-date b,.tk.big .tk-date b,.tk.blank .tk-date b{font-size:2.9rem}.tk.big .tk-date span{font-size:1.15rem}.tk-date span,.tk-date small{margin:0!important}.tk-date small{justify-self:end}",
     ".tk-stub{border-radius:0 0 24px 24px;grid-template-columns:auto auto;justify-content:space-between;align-items:center;text-align:left;padding:1.1rem 1.3rem;transform-origin:100% 0;-webkit-mask:radial-gradient(circle at 0 0,transparent 14px,#000 14.5px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 14px,#000 14.5px) top right/51% 51% no-repeat,linear-gradient(#000,#000) bottom/100% 50% no-repeat;mask:radial-gradient(circle at 0 0,transparent 14px,#000 14.5px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 14px,#000 14.5px) top right/51% 51% no-repeat,linear-gradient(#000,#000) bottom/100% 50% no-repeat}",
     ".tk-stub::before{left:18px;right:18px;top:0;bottom:auto;border-left:0;border-top:3px dashed rgba(27,37,89,.3)}",
     ".tk.torn .tk-stub{transform:translate(10px,30px) rotate(-8deg)}",
@@ -76,11 +95,14 @@
   var IC = window.IKONKY || {};
   function ic(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || "") + "</svg>"; }
 
-  var data = null, hosts = [], loading = null;
+  var data = null, hosts = [], loading = null, sig = null;
   function load() {
     if (!apiOk) return Promise.resolve(null);
     if (loading) return loading;
-    loading = fetch(API + "?a=podii&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (j) { loading = null; if (j && j.ok) data = j; renderAll(); return j; })
+    loading = fetch(API + "?a=podii&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (j) { loading = null; 
+      // афіша оновлюється щохвилини: перемальовуємо, лише коли щось змінилося
+      if (j && j.ok) { var z = JSON.stringify(j.podii); data = j; if (z === sig) return j; sig = z; }
+      renderAll(); return j; })
       .catch(function () { loading = null; renderAll(); });
     return loading;
   }
@@ -109,18 +131,18 @@
   function ticket(p, nearest) {
     var mine = get("prostir-kvytky");
     var past = (p.kinets || p.pochatok + 3 * 36e5) < Date.now();
-    var t = el("article", "tk" + (past ? " past" : "") + (mine[p.id] && !past ? " torn" : ""));
+    var t = el("article", "tk" + (past ? " past" : "") + (nearest && !past ? " big" : "") + (p.znak ? " zn" : "") + (mine[p.id] && !past ? " torn" : ""));
     if (!t.dataset.ruh) { t.setAttribute("data-ruh", "tilt"); t.style.setProperty("--r0", (p.id.charCodeAt(0) % 2 ? 4 : -4) + "deg"); }
     t.id = "podiia-" + p.id;
     t.style.setProperty("--c", COL[p.kolir] || COL.sun);
     var m = el("div", "tk-main");
     var dt = el("div", "tk-date");
     dt.appendChild(el("b", "", fmt(p.pochatok, { day: "numeric" })));
-    dt.appendChild(el("span", "", fmt(p.pochatok, { month: "short" }).replace(".", "")));
-    dt.appendChild(el("small", "", fmt(p.pochatok, { weekday: "short" }) + " · " + fmt(p.pochatok, { hour: "2-digit", minute: "2-digit" })));
-    if (p.znak) dt.appendChild(el("em", "", p.znak));
+    dt.appendChild(el("span", "", fmt(p.pochatok, { day: "numeric", month: "long" }).replace(/^\d+\s*/, "")));
+    dt.appendChild(el("small", "", fmt(p.pochatok, { weekday: "short" }) + ", " + fmt(p.pochatok, { hour: "2-digit", minute: "2-digit" })));
     m.appendChild(dt);
-    var body = el("div");
+    var body = el("div", "tk-body");
+    if (p.znak) { var zn = el("span", "tk-z", p.znak); zn.setAttribute("aria-hidden", "true"); body.appendChild(zn); }
     body.appendChild(el("span", "tk-k", past ? "Відбулося" : nearest ? "Найближча подія" : "Квиток на подію"));
     body.appendChild(el("h3", "", p.nazva));
     var meta = el("div", "tk-meta");
@@ -149,6 +171,7 @@
       b.addEventListener("click", function () { rsvp(p, t, false, b); });
       stub.appendChild(b);
     }
+    stub.appendChild(el("span", "tk-bar"));
     t.appendChild(stub);
     if (!past) {
       var mn = el("div", "tk-mine");
@@ -159,6 +182,19 @@
       mn.appendChild(cancel);
       t.appendChild(mn);
     }
+    return t;
+  }
+  // Поки подій немає: незаповнений квиток із запрошенням запропонувати свою
+  function blank() {
+    var t = el("article", "tk big blank zn"); t.setAttribute("data-ruh", "tilt"); t.style.setProperty("--r0", "-3deg"); t.style.setProperty("--c", COL.sun);
+    var m = el("div", "tk-main"), d = el("div", "tk-date"); d.appendChild(el("b", "", "?")); d.appendChild(el("span", "", "скоро")); m.appendChild(d);
+    var b = el("div", "tk-body"), z = el("span", "tk-z", "🎟️"); z.setAttribute("aria-hidden", "true"); b.appendChild(z);
+    b.appendChild(el("h3", "", "Цей квиток ще порожній"));
+    b.appendChild(el("p", "tk-o", "Запланованих подій поки немає. Запропонуйте свою: лекцію, майстер-клас, кіновечір чи будь-що, на що самі прийшли б із друзями."));
+    var a = el("div", "tk-acts"), l = el("a", "tk-btn", "Запропонувати подію"); l.href = "anketa.html?f=propozytsiia"; a.appendChild(l);
+    if (D.telegram) { var g = el("a", "tk-btn alt", "Анонси в Telegram"); g.href = D.telegram; g.target = "_blank"; g.rel = "noopener"; a.appendChild(g); }
+    b.appendChild(a); m.appendChild(b); t.appendChild(m);
+    var s = el("div", "tk-stub"); s.appendChild(el("b", "", "Місце для вашої ідеї")); s.appendChild(el("span", "tk-bar")); t.appendChild(s);
     return t;
   }
   function rsvp(p, t, ni, btn) {
@@ -184,10 +220,11 @@
   function alertBox(t, msg) {
     var s = t.querySelector(".tk-al") || el("p", "tk-al"); s.textContent = msg;
     s.style.cssText = "margin:.6rem 0 0;font-weight:600;color:#C9364F";
-    t.querySelector(".tk-main > div:last-child").appendChild(s);
+    t.querySelector(".tk-body").appendChild(s);
   }
   function renderAll() { hosts.forEach(render); }
-  function render(h) {
+  function render(h) { draw(h); if (window.RUH) window.RUH.scan(h); else h.querySelectorAll("[data-ruh]").forEach(function (x) { x.classList.add("in"); }); }
+  function draw(h) {
     var mode = h.getAttribute("data-afisha");
     h.innerHTML = "";
     if (!data) { h.appendChild(el("p", "loading", apiOk ? "Завантажуємо афішу…" : "Афіша скоро з'явиться.")); return; }
@@ -197,10 +234,10 @@
     var list = el("div", "tk-list");
     if (mode === "1") {
       if (up[0]) list.appendChild(ticket(up[0], true));
-      else { var e = el("div", "tk-empty"); e.appendChild(el("b", "", "Нові події вже готуються")); e.appendChild(document.createTextNode("Слідкуйте за анонсами в Instagram і Telegram простору.")); list.appendChild(e); }
+      else list.appendChild(blank());
       h.appendChild(list); return;
     }
-    if (!up.length) { var e2 = el("div", "tk-empty"); e2.appendChild(el("b", "", "Поки немає запланованих подій")); e2.appendChild(document.createTextNode("Маєте ідею? Запропонуйте її через анкету на головній!")); list.appendChild(e2); }
+    if (!up.length) list.appendChild(blank());
     up.forEach(function (p, i) { list.appendChild(ticket(p, i === 0)); });
     h.appendChild(list);
     if (past.length && mode === "vsi") {
