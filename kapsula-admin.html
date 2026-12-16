@@ -6,7 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Адмінка простору</title>
 <meta name="theme-color" content="#0D1446">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -278,6 +281,9 @@
   .oh-c h2 { font-size: 1.15rem; margin-bottom: .5rem; }
   .oh-b { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; } .oh-b button { display: flex; align-items: center; gap: .6rem; padding: .8rem; border: 0; border-radius: 16px; background: #EEF1FA; color: var(--ink); font-weight: 600; text-align: left; } .oh-b button:hover { background: #DFE5FB; } .oh-b i { font-style: normal; font-size: 1.4rem; }
   .oh-c .xi { padding: .8rem 1rem; } .oh-c .xi .acc-av { width: 3rem; height: 3rem; } .oh-c .xi b { font-family: var(--body); font-size: 1rem; line-height: 1.3; }
+  .oh-c.n3 { grid-column: span 3; }
+  .ank { margin: .7rem 0 0; display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr); gap: .35rem 1rem; font-size: .95rem; } .ank dt { color: #4A5384; } .ank dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .ank { grid-template-columns: 1fr; gap: 0; } .ank dd { margin-bottom: .6rem; } }
   /* оформлення для всіх */
   .tem { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem; margin-top: 1.2rem; }
   .tem button { display: grid; gap: .6rem; padding: .7rem .7rem .9rem; border: 2px solid #DCE2F6; border-radius: 24px; background: #fff; color: var(--ink); font-weight: 600; text-align: center; transition: transform .25s var(--ease); } .tem button:hover { transform: translateY(-3px); }
@@ -290,7 +296,7 @@
     .side .switch button { flex: none; width: auto; padding: .5rem .85rem; font-size: .92rem; border-radius: 999px; } .side .switch svg { display: none; }
     .side-f { position: absolute; right: .8rem; top: .55rem; display: flex; margin: 0; } .side-f a, .side-f button { width: auto; padding: .4rem .8rem; font-size: .86rem; }
     .adm > .wrap { padding-top: 1.3rem; }
-    .oh-c, .oh-c.sh, .oh-c.sv { grid-column: 1 / -1; } .oh-c.n3 { grid-column: span 4; padding: 1rem; } .oh-c.n3 b { font-size: 1.7rem; } .oh-c.n3 span { font-size: .88rem; line-height: 1.3; }
+    .oh-c, .oh-c.sh, .oh-c.sv { grid-column: 1 / -1; } .oh-c.n3 { grid-column: span 6; padding: 1rem; } .oh-c.n3 b { font-size: 1.7rem; } .oh-c.n3 span { font-size: .88rem; line-height: 1.3; }
   }
   @media (max-width: 640px) { .xform { grid-template-columns: minmax(0, 1fr); padding: 1.1rem; } .xform > *, .xform .w2 { min-width: 0; } }
 </style>
@@ -306,6 +312,7 @@
     <button type="button" role="tab" data-v="ohl" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-5H3zM13 3v5h8V3z"/></svg>Огляд</button>
     <button type="button" role="tab" data-v="lysty" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Листи капсули<i class="nb" id="lys-n" hidden></i></button>
     <button type="button" role="tab" data-v="dop" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Дописи<i class="nb" id="dop-n" hidden></i></button>
+    <button type="button" role="tab" data-v="vid" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>Відгуки<i class="nb" id="vid-n" hidden></i></button>
     <hr>
     <button type="button" role="tab" data-v="pod" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg>Афіша</button>
     <button type="button" role="tab" data-v="med" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Медіакуток</button>
@@ -430,6 +437,13 @@
     <div class="oh" id="oh"></div>
   </section>
 
+  <section id="vid-app" hidden>
+    <h1 class="ttl">Відгуки й пропозиції</h1>
+    <p class="dos-intro">Те, що люди написали у формі «Скажіть, що думаєте» на головній, і анкети «Пропозиція активності». Відгук можна показати на сайті, якщо автор це дозволив. Усе також зберігається у вашій Google Таблиці.</p>
+    <div class="ak-bar"><div class="tabs" id="vid-tabs"><button type="button" data-t="v" aria-pressed="true">Відгуки</button><button type="button" data-t="p" aria-pressed="false">Пропозиції активностей</button></div><button class="ghost" type="button" id="vid-ref">Оновити</button></div>
+    <ul class="xlist" id="vid-list"></ul>
+  </section>
+
   <section id="par-app" hidden>
     <h1 class="ttl">Партнери</h1>
     <p class="dos-intro">Ті, хто допомагає простору. Показуються на сторінці <a href="partnery.html">«Партнерам»</a> з логотипом або фото.</p>
@@ -476,12 +490,12 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="undo">Скасувати</button></div>
 
-<script src="tekst.js?v=20261216b"></script>
-<script src="dani.js?v=20261216b"></script>
-<script src="foto.js?v=20261216b"></script>
-<script src="dosyagnennia.js?v=20261216b"></script>
-<script src="dosyagnennia-znaky.js?v=20261216b"></script>
-<script src="akaunt.js?v=20261216b"></script>
+<script src="tekst.js?v=20261216c"></script>
+<script src="dani.js?v=20261216c"></script>
+<script src="foto.js?v=20261216c"></script>
+<script src="dosyagnennia.js?v=20261216c"></script>
+<script src="dosyagnennia-znaky.js?v=20261216c"></script>
+<script src="akaunt.js?v=20261216c"></script>
 <script>
 (function () {
   var K = (window.DANI || {}).kapsula || {};
@@ -511,7 +525,7 @@
   // Посилання з листа-сповіщення: #parol=...&lyst=ID&dia=ok|no
   var h = new URLSearchParams(location.hash.slice(1));
   var focusId = h.get("lyst"), focusDia = h.get("dia");
-  var VKL = { media: "med", dopysy: "dop", afisha: "pod", bazhannia: "bzh", dosyagnennia: "dos", uchasnyky: "ak", partnery: "par", oformlennia: "nal" }[h.get("vkladka")] || "";
+  var VKL = { media: "med", dopysy: "dop", afisha: "pod", bazhannia: "bzh", dosyagnennia: "dos", uchasnyky: "ak", vidhuky: "vid", partnery: "par", oformlennia: "nal" }[h.get("vkladka")] || "";
   if (h.get("parol")) { pass = h.get("parol"); savePass(pass); }
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 
@@ -532,7 +546,7 @@
     return { ok: true };
   }
 
-  var VIEWS = ["ohl", "lysty", "dop", "pod", "med", "bzh", "par", "ak", "dos", "nal"];
+  var VIEWS = ["ohl", "lysty", "dop", "vid", "pod", "med", "bzh", "par", "ak", "dos", "nal"];
   function showLogin(msg) {
 $("login").hidden = false; $("adm").classList.add("bez"); $("side").hidden = true; $("switch").hidden = true; VIEWS.forEach(function (v) { $(v === "lysty" ? "app" : v + "-app").hidden = true; });
     $("err").textContent = msg || "";
@@ -729,6 +743,7 @@ $("login").hidden = false; $("adm").classList.add("bez"); $("side").hidden = tru
     var ob = $("switch").querySelector('[aria-selected="true"]'); if (ob && innerWidth <= 900) ob.scrollIntoView({ inline: "center", block: "nearest" });
     if (v === "ohl") loadOh();
     if (v === "par") loadPar();
+    if (v === "vid") loadVid();
     if (v === "nal") loadNal();
     if (v === "dos" && !dosLoaded) loadDos();
     if (v === "ak") loadAk();
@@ -1214,6 +1229,42 @@ $("login").hidden = false; $("adm").classList.add("bez"); $("side").hidden = tru
     }).catch(function () { emptyLi(ul, "", "Не вдалося завантажити партнерів."); });
   }
 
+  /* ----- Відгуки й пропозиції ----- */
+  var vidD = null, vidT = "v", FC = { 1: "😕", 2: "😐", 3: "🙂", 4: "😄", 5: "🤩" };
+  function vidNovi() { return vidD ? vidD.vidhuky.concat(vidD.propozytsii).filter(function (x) { return x.status === "нове"; }).length : 0; }
+  function vidBadge() { var n = vidNovi(); $("vid-n").hidden = !n; $("vid-n").textContent = n; }
+  function getVid() { return call({ a: "zvernennia" }).then(function (j) { if (!j || !j.ok) throw new Error((j && j.message) || ""); vidD = j; vidBadge(); return j; }); }
+  function loadVid() { if (!vidD) emptyLi($("vid-list"), "", "Завантажую…"); getVid().then(renderVid).catch(function () { emptyLi($("vid-list"), "", "Не вдалося завантажити. Натисніть «Оновити»."); }); }
+  $("vid-ref").addEventListener("click", loadVid);
+  $("vid-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; vidT = b.dataset.t; $("vid-tabs").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); renderVid(); });
+  function renderVid() {
+    var ul = $("vid-list"), v = vidT === "v", L = vidD ? (v ? vidD.vidhuky : vidD.propozytsii) : []; ul.innerHTML = "";
+    if (!L.length) { emptyLi(ul, v ? "Відгуків ще немає" : "Пропозицій ще немає", v ? "Коли хтось напише на головній, відгук з'явиться тут і прийде на пошту." : "Заповнені анкети «Пропозиція активності» з'являться тут і прийдуть на пошту."); return; }
+    L.forEach(function (x) {
+      var li = el("li", "xi"), ic = el("span", "ic", v ? FC[x.nastrii] || "💬" : "💡"), t = el("div"), b = el("b"); ic.style.setProperty("--c", x.status === "нове" ? "#FFC93C" : "#E7EAFA"); li.appendChild(ic);
+      if (x.status !== "прочитано") b.appendChild(el("span", "tag", x.status));
+      var nz = v ? x.imia || "Без підпису" : (x.polia.filter(function (p) { return p[0] === "Назва активності"; })[0] || ["", "Пропозиція"])[1];
+      if (v) b.appendChild(el("span", "tag", x.typ)); b.appendChild(document.createTextNode(nz)); t.appendChild(b);
+      t.appendChild(el("small", "", when(x.koly) + (v && x.kontakt ? ", контакт: " + x.kontakt : "")));
+      if (v) { t.appendChild(el("p", "", x.tekst)); if (!x.mozhna) t.appendChild(el("small", "", "Автор не дозволив показувати на сайті")); }
+      else { var dl0 = el("dl", "ank"); x.polia.forEach(function (p) { if (p[0] === "Назва активності" || /Згода/.test(p[0])) return; dl0.appendChild(el("dt", "", p[0])); dl0.appendChild(el("dd", "", p[1])); }); t.appendChild(dl0); }
+      li.appendChild(t);
+      var ac = el("div", "acts");
+      function st(txt, s2, cls) { var k = el("button", cls || "", txt); k.type = "button"; k.addEventListener("click", function () { var old = x.status; x.status = s2; vidBadge(); renderVid(); call({ a: v ? "vidhukStatus" : "anketaStatus", id: x.id, status: s2 }).then(function (j) { if (!j || !j.ok) throw new Error((j && j.message) || ""); toast(s2 === "на сайті" ? "Відгук з'явиться на головній за хвилину ✓" : "Збережено ✓"); }).catch(function (er) { x.status = old; vidBadge(); renderVid(); toast("Не вдалося зберегти" + (er && er.message ? ": " + er.message : "")); }); }); ac.appendChild(k); }
+      if (x.status === "нове") st("Прочитано", "прочитано", "ok");
+      if (v && x.mozhna && x.status !== "на сайті") st("Показати на сайті", "на сайті");
+      if (v && x.status === "на сайті") st("Прибрати із сайту", "прочитано");
+      if (!v && x.status === "прочитано") st("Беремо в роботу", "у роботі", "ok");
+      if (!v && x.status === "у роботі") st("Втілено!", "втілено", "ok");
+      var dl = el("button", "no", "Видалити"); dl.type = "button";
+      dl.addEventListener("click", function () {
+        if (dl.dataset.sure !== "1") { dl.dataset.sure = "1"; dl.textContent = "Точно видалити?"; setTimeout(function () { dl.dataset.sure = ""; dl.textContent = "Видалити"; }, 4000); return; }
+        call({ a: v ? "vidhukVydalyty" : "anketaVydalyty", id: x.id }).then(function (j) { if (!j || !j.ok) throw 0; toast("Видалено"); loadVid(); }).catch(function () { toast("Не вдалося видалити"); });
+      });
+      ac.appendChild(dl); li.appendChild(ac); ul.appendChild(li);
+    });
+  }
+
   /* ----- Оформлення для всіх ----- */
   var TEMY = [["auto", "За порою року", "Саме змінюється", "🗓️", "conic-gradient(from 45deg,#8FE0C6 0 25%,#FFC93C 0 50%,#E8793A 0 75%,#8496FF 0)"], ["zvychaina", "Звичайне", "Без прикрас", "✨", "#2B3FD6"], ["rizdvo", "Різдво", "Сніг і гірлянда", "❄️", "linear-gradient(135deg,#1B2FB0,#8496FF)"], ["vesna", "Весна", "Пелюстки", "🌸", "linear-gradient(135deg,#17805F,#FFB3C8)"], ["lito", "Літо", "Сонячні іскри", "☀️", "linear-gradient(135deg,#0877B8,#FFC93C)"], ["osin", "Осінь", "Листопад", "🍁", "linear-gradient(135deg,#93381A,#FFB347)"], ["ukraina", "Україна", "Прапорці й стрічки", "💛", "linear-gradient(180deg,#0057B8 50%,#FFD700 50%)"], ["nich", "Зоряна ніч", "Зорі мерехтять", "🌙", "linear-gradient(135deg,#140F4A,#5A3FC0)"]];
   function loadNal() {
@@ -1238,6 +1289,7 @@ $("login").hidden = false; $("adm").classList.add("bez"); $("side").hidden = tru
       var lw = count("очікує"), dw = (D.dop || []).filter(function (d) { return d.status === "очікує"; }).length, ak = D.ak || [], on = ak.filter(function (a) { return a.onlain; }).length;
       box.appendChild(cd("n3" + (lw ? " uv" : ""), lw, lw ? pl(lw, "лист чекає", "листи чекають", "листів чекають") + " перевірки" : "листів на перевірці", "lysty"));
       box.appendChild(cd("n3" + (dw ? " uv" : ""), D.dop ? dw : "…", dw ? pl(dw, "допис чекає", "дописи чекають", "дописів чекають") + " перевірки" : "дописів на перевірці", "dop"));
+      var vw = vidNovi(); box.appendChild(cd("n3" + (vw ? " uv" : ""), vidD ? vw : "…", vw ? pl(vw, "новий відгук", "нові відгуки", "нових відгуків") : "нових відгуків", "vid"));
       box.appendChild(cd("n3", D.ak ? ak.length : "…", pl(ak.length, "учасник", "учасники", "учасників") + " на сайті" + (on ? ", зараз онлайн " + on : ""), "ak"));
       var nx = (D.pod || []).filter(function (p) { return p.publ !== false && (p.kinets || p.pochatok + 72e5) > Date.now(); }).sort(function (a, b) { return a.pochatok - b.pochatok; })[0];
       var s = cd("sh", null, "Найближча подія", "pod"); s.appendChild(el("strong", "", !D.pod ? "Завантажую…" : nx ? nx.nazva : "Подій поки не заплановано")); if (nx) s.appendChild(el("span", "", when(nx.pochatok) + ", " + pl(nx.pryidut, "записалася", "записалися", "записалося") + " " + nx.pryidut + " " + pl(nx.pryidut, "людина", "людини", "людей"))); box.appendChild(s);
@@ -1262,6 +1314,7 @@ $("login").hidden = false; $("adm").classList.add("bez"); $("side").hidden = tru
     }
     var D = {}; go(D);
     call({ a: "dopysyAdmin" }).then(function (j) { dopList = D.dop = (j && j.dopysy) || []; dopBadge(); go(D); }).catch(function () {});
+    getVid().then(function () { go(D); }).catch(function () {});
     call({ a: "podiiAdmin" }).then(function (j) { podList = D.pod = (j && j.podii) || []; go(D); }).catch(function () {});
     call({ a: "akaunty" }).then(function (j) { akList = D.ak = (j && j.spysok) || []; go(D); }).catch(function () {});
     fetch(API + "?a=reityng&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (j) { D.rei = (j && j.spysok) || []; go(D); }).catch(function () {});

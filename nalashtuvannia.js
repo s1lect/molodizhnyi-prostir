@@ -77,6 +77,7 @@
     "[aria-checked=true]>.nl-sw{background:#DAF767}[aria-checked=true]>.nl-sw::after{transform:translateX(1.4rem);background:#1B2559}",
     ".nl-m{display:grid;gap:.45rem;margin-top:1rem}.nl-m button{display:flex;align-items:center;gap:.75rem;padding:.65rem .8rem;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:600;text-align:left;cursor:pointer;transition:background .2s}.nl-m button:hover{background:rgba(255,255,255,.14)}.nl-m i{font-style:normal;font-size:1.3rem}.nl-m small{display:block;font-weight:400;font-size:.82rem;opacity:.75}.nl-m button[aria-pressed=true]{background:#DAF767;color:#1B2559}",
     ".nl-v{display:flex;align-items:center;gap:.8rem;margin-top:1rem;font-size:.9rem}.nl-v input{flex:1;accent-color:#DAF767;height:1.8rem;cursor:pointer}",
+    ".nl-k div{display:flex;gap:.5rem}.nl-k input{flex:1;min-width:0;padding:.75rem 1rem;border:0;border-radius:14px;background:#fff;color:#1B2559;font:inherit;font-size:1rem}.nl-k button{border:0;border-radius:14px;padding:.75rem 1rem;background:#DAF767;color:#1B2559;font:inherit;font-weight:700;cursor:pointer}",
     "html.calm .nl,html.calm .nl-p{transition:none}",
     "@media (max-width:460px){.shapka .brand small{display:none}.shapka .brand{gap:.45rem;font-size:.92em}.acc-btn .acc-nm,.acc-btn small{display:none}.acc-btn{padding:.3rem!important}}",
     "@media (max-width:560px){.shapka-r .nl-btn,.top .nl-btn{width:2.65rem;height:2.65rem}}"
@@ -293,6 +294,10 @@
       zastosuvaty();
     });
     s3.appendChild(cr); p.appendChild(s3);
+    // таємне слово (щоб приховані досягнення можна було відкрити й з телефона)
+    var s4 = el("form", "nl-s nl-k"); s4.appendChild(el("h3", "", "Таємне слово")); var ki = el("input"), kb = el("button", "", "Перевірити"), kw = el("div"), ks = el("p", "", "Здогадалися? Впишіть слово сюди."); ki.type = "text"; ki.maxLength = 30; ki.autocomplete = "off"; ki.setAttribute("autocapitalize", "off"); ki.placeholder = "Ваша здогадка"; ki.setAttribute("aria-label", "Таємне слово"); kb.type = "submit"; ks.setAttribute("role", "status"); kw.appendChild(ki); kw.appendChild(kb); s4.appendChild(kw); s4.appendChild(ks);
+    s4.addEventListener("submit", function (e) { e.preventDefault(); if (!ki.value.trim()) { ki.focus(); return; } var r = window.PASHALKY && PASHALKY.slovo ? PASHALKY.slovo(ki.value) : ""; ks.textContent = r === "ok" ? "Є! Досягнення ваше ✨" : r === "bulo" ? "Це слово ви вже знаєте 😉" : "Ні, не воно. Спробуйте інше."; if (r) ki.value = ""; });
+    p.appendChild(s4);
     panel.appendChild(p); panel.addEventListener("pointerdown", function (e) { if (e.target === panel) close(); });
     document.body.appendChild(panel); panel.paint = function () { paintT(); mr.setAttribute("aria-checked", String(muzUvimk())); cr.setAttribute("aria-checked", String(root.classList.contains("calm"))); };
   }

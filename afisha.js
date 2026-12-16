@@ -253,6 +253,18 @@
     }
     if (location.hash.indexOf("#podiia-") === 0) { var tg = document.getElementById(location.hash.slice(1)); if (tg) setTimeout(function () { tg.scrollIntoView({ block: "center" }); }, 200); }
   }
+  // Події для Google: назва, дата й місце можуть показуватися просто в пошуку
+  function dlyaGoogle() {
+    if (!document.querySelector('[data-afisha="vsi"]')) return;
+    var j = document.getElementById("ld-podii"); if (j) j.remove();
+    var L = (data.podii || []).filter(function (p) { return (p.kinets || p.pochatok) > Date.now(); }); if (!L.length) return;
+    j = document.createElement("script"); j.type = "application/ld+json"; j.id = "ld-podii";
+    j.textContent = JSON.stringify(L.map(function (p) { return { "@context": "https://schema.org", "@type": "Event", name: p.nazva, startDate: new Date(p.pochatok).toISOString(), endDate: new Date(p.kinets || p.pochatok + 72e5).toISOString(), eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: { "@type": "Place", name: p.mistse || "Молодіжний простір «Повір у себе»", address: { "@type": "PostalAddress", addressLocality: "Степанівка", addressCountry: "UA" } }, description: p.opys || p.nazva, image: ["https://molodprostir.com.ua/img/og-logo.jpg"], isAccessibleForFree: true,
+      organizer: { "@type": "Organization", name: "Молодіжний простір «Повір у себе»", url: "https://molodprostir.com.ua/" } }; }));
+    document.head.appendChild(j);
+  }
+  window.addEventListener("afisha", dlyaGoogle);
   function init() {
     hosts = [].slice.call(document.querySelectorAll("[data-afisha]"));
     if (!hosts.length) return;

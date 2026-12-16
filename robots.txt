@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /kapsula-admin.html
 
 Sitemap: https://molodprostir.com.ua/sitemap.xml

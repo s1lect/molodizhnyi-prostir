@@ -18,9 +18,14 @@
 <meta property="og:site_name" content="Молодіжний простір «Повір у себе»">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
-<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="canonical" href="https://molodprostir.com.ua/anketa.html">
+<meta property="og:url" content="https://molodprostir.com.ua/anketa.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Повір у себе", "item": "https://molodprostir.com.ua/"}, {"@type": "ListItem", "position": 2, "name": "Анкета", "item": "https://molodprostir.com.ua/anketa.html"}]}</script>
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="theme-color" content="#2B3FD6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
@@ -181,7 +186,7 @@ html.calm .file.has { background: #FFF8EF; }
     .tick path { stroke-dashoffset: 0; }
   }
 </style>
-<script src="nalashtuvannia.js?v=20261216b"></script>
+<script src="nalashtuvannia.js?v=20261216c"></script>
 </head>
 <body>
 <div class="layout">
@@ -233,7 +238,7 @@ html.calm .file.has { background: #FFF8EF; }
 </div>
 
 <script src="dani.js"></script>
-<script src="foto.js?v=20261216b"></script>
+<script src="foto.js?v=20261216c"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -482,40 +487,11 @@ try { history.replaceState(null, "", location.pathname + "?f=" + key); } catch (
   var mail = (D.email || "").trim();
   var mailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail);
 
-  var table = (D.tablytsia || "").trim();
-  var tableOk = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(table);
-  // Якщо в dani.js вказано адресу таблиці, відповідь записується в Google Таблицю, інакше йде листом через FormSubmit.
-  var LIMIT = 10 * 1024 * 1024;
-function fileFields() { var out = []; active().forEach(function (s) { s.fields.forEach(function (f) { if (f.type === "file") out.push(f); }); }); return out; }
-function filesSize() { var t = 0; fileFields().forEach(function (f) { Array.prototype.forEach.call(form[f.name].files, function (x) { t += x.size; }); }); return t; }
-// Анкету з файлами браузер надсилає як звичайну форму, після чого FormSubmit повертає людину назад на цю сторінку.
-function sendWithFiles(data, ff) {
-var hf = document.createElement("form");
-hf.method = "POST"; hf.enctype = "multipart/form-data"; hf.hidden = true;
-hf.action = "https://formsubmit.co/" + encodeURI(mail);
-data._next = location.origin + location.pathname + "?f=" + key + "&nadislano=1";
-Object.keys(data).forEach(function (k) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = data[k]; hf.appendChild(i); });
-ff.forEach(function (f) {
-var dt = new DataTransfer();
-Array.prototype.forEach.call(form[f.name].files, function (x) { dt.items.add(x); });
-var i = document.createElement("input"); i.type = "file"; i.name = "Файл: " + f.label; i.multiple = true; i.files = dt.files; hf.appendChild(i);
-});
-document.body.appendChild(hf);
-hf.submit();
-}
-function deliver(forma, data, polia) {
-    if (tableOk) {
-      return fetch(table, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ forma: forma, tema: data._subject, polia: polia })
-      }).then(function (r) { return r.json(); }).then(function (j) { return { success: !!(j && j.ok === true), message: (j && j.message) || "" }; });
-    }
-    return fetch("https://formsubmit.co/ajax/" + encodeURI(mail), {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(data)
-    }).then(function (r) { return r.json(); });
+  // Анкету приймає наш власний сервер (kapsula.gs, аркуш «Пропозиції активностей»). Адмін бачить її в адмінці → «Відгуки».
+  var API = String((D.kapsula || {}).adresa || "").trim();
+  function deliver(forma, polia, sproba) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ a: "anketa", forma: forma, polia: polia, _honey: form._honey.value }) }).then(function (r) { return r.json(); })
+      .catch(function (e) { if (sproba) throw e; return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return deliver(forma, polia, 1); }); });
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -523,24 +499,12 @@ function deliver(forma, data, polia) {
     var act = active(), i = act.indexOf(cur);
     if (i < act.length - 1) { show(act[i + 1], 1); return; }
     if (form._honey.value) return;
-    if (!mailOk && !tableOk) { status.textContent = "Анкета тимчасово не приймає відповіді. Напишіть нам у Facebook."; return; }
     var v = values();
-    var data = { _subject: F.subject(v), _template: "table", _captcha: "false" };
-    act.forEach(function (s) { s.fields.forEach(function (f) { if (f.type !== "docs") data[f.label] = v[f.name] || "не вказано"; }); });
     next.disabled = true; status.textContent = "Надсилаємо…";
-var ff = fileFields();
-if (ff.length) {
-if (!mailOk) { next.disabled = false; status.textContent = "Анкета з файлами тимчасово не приймається. Напишіть нам у Facebook."; return; }
-if (filesSize() > LIMIT) { next.disabled = false; status.textContent = "Файли разом мають бути до 10 МБ. Зменште фото або зробіть один PDF."; return; }
-status.textContent = "Надсилаємо анкету і файли… Це може тривати до хвилини.";
-if (tableOk) { var pp = []; F.steps.forEach(function (st) { var on = act.indexOf(st) > -1; st.fields.forEach(function (f) { if (f.type !== "docs") pp.push([f.label, on ? v[f.name] : ""]); }); }); fetch(table, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ forma: key, tema: data._subject, polia: pp }), keepalive: true }).catch(function () {}); }
-sendWithFiles(data, ff);
-return;
-}
     var polia = [];
     F.steps.forEach(function (st) { var on = act.indexOf(st) > -1; st.fields.forEach(function (f) { if (f.type !== "docs") polia.push([f.label, on ? v[f.name] : ""]); }); });
-    deliver(key, data, polia).then(function (j) {
-      if (!(j && (j.success === true || j.success === "true"))) { var er = new Error("fail"); er.info = (j && j.message) || ""; throw er; }
+    deliver(key, polia).then(function (j) {
+      if (!j || !j.ok) { var er = new Error("fail"); er.info = (j && j.message) || ""; throw er; }
       document.getElementById("wizard").hidden = true;
       document.getElementById("done-text").textContent = F.done;
       document.getElementById("done").classList.add("on");
@@ -549,8 +513,7 @@ return;
     }).catch(function (er) {
       var info = (er && er.info) || "";
       next.disabled = false;
-      if (/activ/i.test(info)) { status.textContent = "Анкету ще не підтверджено. На пошту простору надійшов лист від FormSubmit: відкрийте його, натисніть «Activate Form» і надішліть анкету ще раз. Ваші відповіді збережено на цій сторінці."; return; }
-      status.textContent = "Не вдалося надіслати. " + (info ? "Відповідь сервісу: " + info + " " : "Перевірте інтернет і спробуйте ще раз. ") + "Або напишіть на " + mail + ".";
+      status.textContent = "Не вдалося надіслати. " + (info ? info + ". " : "Перевірте інтернет і спробуйте ще раз, відповіді збережено на цій сторінці. ") + "Або напишіть на " + mail + ".";
     });
   });
 })();
