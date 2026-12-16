@@ -13,7 +13,7 @@
       ["Про нас", a("#pro"), "house"], ["Де ми", a("#licei"), "map-pin"], ["Команда", a("#komanda"), "users"],
       ["Правила", a("#pravyla"), "scroll"], ["Анкети", a("#ankety"), "clipboard-list"], ["Контакти", a("#kontakty"), "phone"]] },
     { t: "Життя простору", c: "#8FE0C6", items: [
-      ["Афіша подій", "afisha.html", "ticket"], ["Капсула часу", a("#kapsula"), "hourglass"],
+      ["Афіша подій", "afisha.html", "ticket"], ["Фото з подій", "halereia.html", "image"], ["Капсула часу", a("#kapsula"), "hourglass"],
       ["Досягнення", "dosyagnennia.html", "trophy"], ["Рейтинг учасників", "dosyagnennia.html#reityng", "chart-bar"],
       ["Тест «Хто ти в просторі?»", "khto-ty.html", "sparkles"], ["Паспорт учасника", "pasport.html", "scroll"]] },
     { t: "Громада", c: "#FF8FB0", items: [

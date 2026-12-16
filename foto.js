@@ -14,7 +14,7 @@
     "img[data-foto]{background:linear-gradient(100deg,rgba(132,150,255,.16) 40%,rgba(132,150,255,.34) 50%,rgba(132,150,255,.16) 60%) 0 0/300% 100%;animation:ftw 1.4s linear infinite}img[data-foto].je{background:none;animation:none}",
     "@keyframes ftw{from{background-position:100% 0}to{background-position:0 0}}",
     "img.ft-zoom{cursor:zoom-in}",
-    ".ft-lb{position:fixed;inset:0;z-index:230;display:grid;place-items:center;padding:1.2rem;background:rgba(8,12,44,.93);cursor:zoom-out;opacity:0;transition:opacity .25s}.ft-lb.on{opacity:1}.ft-lb img{max-width:100%;max-height:calc(100vh - 5rem);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6)}.ft-lb p{margin:.8rem 0 0;color:#fff;font:500 1rem 'Golos Text',Arial,sans-serif;text-align:center}.ft-lb button{position:absolute;right:1rem;top:1rem;width:2.8rem;height:2.8rem;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}",
+    ".ft-lb{position:fixed;inset:0;z-index:230;display:grid;place-items:center;padding:1.2rem;background:rgba(8,12,44,.93);cursor:zoom-out;opacity:0;transition:opacity .25s}.ft-lb.on{opacity:1}.ft-lb img{max-width:100%;max-height:calc(100vh - 5rem);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6)}.ft-lb img{transition:opacity .2s}.ft-lb .ft-a{top:50%;right:auto;left:1rem;width:3.2rem;height:3.2rem;margin-top:-1.6rem;font-size:2.2rem;background:rgba(13,20,70,.72)}.ft-lb .ft-a.r{left:auto;right:1rem}.ft-lb button:focus-visible{outline:3px solid #DAF767;outline-offset:2px}@media(max-width:640px){.ft-lb .ft-a{top:auto;bottom:1rem;left:calc(50% - 4rem);margin:0}.ft-lb .ft-a.r{right:calc(50% - 4rem)}.ft-lb:has(.ft-a){padding-bottom:5rem}.ft-lb:has(.ft-a) img{max-height:calc(100vh - 11rem)}}.ft-lb p{margin:.8rem 0 0;color:#fff;font:500 1rem 'Golos Text',Arial,sans-serif;text-align:center}.ft-lb button{position:absolute;right:1rem;top:1rem;width:2.8rem;height:2.8rem;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}",
     ".ft-p{display:grid;gap:.45rem;font-weight:600;min-width:0}.ft-p>span{font-size:.9rem}",
     ".ft-d{position:relative;display:grid;place-items:center;gap:.25rem;min-height:8.5rem;padding:1rem;border:2px dashed rgba(43,63,214,.4);border-radius:18px;background:#F4F6FF;color:#1B2559;text-align:center;cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s}",
     ".ft-d:hover,.ft-d.nad,.ft-d:focus-within{border-color:#2B3FD6;background:#E9EDFF}.ft-d input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.ft-d svg{width:1.8rem;height:1.8rem;color:#2B3FD6}.ft-d b{font-weight:700}.ft-d small{font-weight:400;font-size:.84rem;opacity:.75}",
@@ -50,15 +50,31 @@
     if (m) i.setAttribute("data-foto", m[1]); else if (je(ref)) { i.loading = "lazy"; i.src = ref; i.onerror = function () { i.remove(); }; } else return null;
     return i;
   }
-  // Перегляд на весь екран
+  // Перегляд на весь екран. Якщо фото лежить у [data-halereia], можна гортати: стрілками, пальцем або клавішами
   document.addEventListener("click", function (e) {
-    var i = e.target; if (!i.classList || !i.classList.contains("ft-zoom") || !i.src) return;
-    var b = document.createElement("div"); b.className = "ft-lb"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Фото на весь екран");
-    var w = document.createElement("div"), g = document.createElement("img"); g.src = i.src; g.alt = i.alt; w.appendChild(g); if (i.alt) { var p = document.createElement("p"); p.textContent = i.alt; w.appendChild(p); }
-    var x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Закрити"); b.appendChild(w); b.appendChild(x); document.body.appendChild(b); x.focus();
-    function close() { b.classList.remove("on"); document.removeEventListener("keydown", k); setTimeout(function () { b.remove(); }, 250); }
-    function k(ev) { if (ev.key === "Escape") close(); }
-    b.addEventListener("click", close); document.addEventListener("keydown", k); requestAnimationFrame(function () { b.classList.add("on"); });
+    var i = e.target; if (!i.classList || !i.classList.contains("ft-zoom")) return;
+    var box = i.closest("[data-halereia]"), L = box ? [].slice.call(box.querySelectorAll("img.ft-zoom")) : [i], n = L.indexOf(i), poper = document.activeElement;
+    if (!box && !i.src) return;
+    var b = document.createElement("div"); b.className = "ft-lb"; b.setAttribute("role", "dialog"); b.setAttribute("aria-modal", "true"); b.setAttribute("aria-label", "Фото на весь екран");
+    var w = document.createElement("div"), g = document.createElement("img"), p = document.createElement("p"); p.setAttribute("aria-live", "polite"); w.appendChild(g); w.appendChild(p); b.appendChild(w);
+    function kn(cls, txt, lbl, fn) { var x = document.createElement("button"); x.type = "button"; x.className = cls; x.textContent = txt; x.setAttribute("aria-label", lbl); x.addEventListener("click", function (ev) { ev.stopPropagation(); fn(); }); b.appendChild(x); return x; }
+    var x = kn("", "×", "Закрити", close);
+    if (L.length > 1) { kn("ft-a l", "‹", "Попереднє фото", function () { pokazh(-1); }); kn("ft-a r", "›", "Наступне фото", function () { pokazh(1); }); }
+    function pokazh(d) {
+      n = (n + d + L.length) % L.length; var im = L[n], id = im.getAttribute("data-foto"), tsei = n;
+      g.alt = im.alt; p.textContent = (im.alt || "") + (L.length > 1 ? (im.alt ? ", " : "") + (n + 1) + " з " + L.length : ""); p.hidden = !p.textContent;
+      g.style.opacity = ".25"; (im.src ? Promise.resolve(im.src) : id ? url(id) : Promise.reject()).then(function (u) { if (tsei !== n) return; g.src = u; g.style.opacity = ""; }, function () { p.textContent = "Фото не завантажилося. Перевірте інтернет"; });
+      var s = L[(n + 1) % L.length].getAttribute("data-foto"); if (s && L.length > 1) url(s).catch(function () {});
+    }
+    var x0 = null, ruh = false;
+    b.addEventListener("touchstart", function (ev) { x0 = ev.touches.length === 1 ? ev.touches[0].clientX : null; ruh = false; }, { passive: true });
+    b.addEventListener("touchend", function (ev) { if (x0 == null || L.length < 2) return; var d = ev.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 45) { ruh = true; pokazh(d < 0 ? 1 : -1); setTimeout(function () { ruh = false; }, 400); } }, { passive: true });
+    function close() { b.classList.remove("on"); document.removeEventListener("keydown", k); document.documentElement.style.overflow = ""; setTimeout(function () { b.remove(); if (poper && poper.focus) poper.focus({ preventScroll: true }); }, 250); }
+    function k(ev) {
+      if (ev.key === "Escape") close(); else if (L.length > 1 && ev.key === "ArrowLeft") pokazh(-1); else if (L.length > 1 && ev.key === "ArrowRight") pokazh(1);
+      else if (ev.key === "Tab") { var q = [].slice.call(b.querySelectorAll("button")), m = q.indexOf(document.activeElement); ev.preventDefault(); q[(m + (ev.shiftKey ? -1 : 1) + q.length) % q.length].focus(); }
+    }
+    b.addEventListener("click", function () { if (!ruh) close(); }); document.addEventListener("keydown", k); document.documentElement.style.overflow = "hidden"; document.body.appendChild(b); pokazh(0); x.focus(); requestAnimationFrame(function () { b.classList.add("on"); });
   });
 
   // Стиснути фото: до 1400 px і близько 250 КБ
