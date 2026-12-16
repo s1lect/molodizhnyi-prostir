@@ -308,7 +308,7 @@
   @keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
   @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 </style>
-<script src="nalashtuvannia.js?v=20261216f"></script>
+<script src="nalashtuvannia.js?v=20261216g"></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -396,15 +396,15 @@
   </footer>
 </div>
 
-<script src="dani.js?v=20261216f"></script>
-<script src="foto.js?v=20261216f"></script>
-<script src="dosyagnennia.js?v=20261216f"></script>
-<script src="dosyagnennia-znaky.js?v=20261216f"></script>
-<script src="pashalky.js?v=20261216f"></script>
-<script src="akaunt.js?v=20261216f"></script>
-<script src="menu.js?v=20261216f"></script>
-<script src="nahaduvannia.js?v=20261216f"></script>
-<script src="lichylnyk.js?v=20261216f"></script>
+<script src="dani.js?v=20261216g"></script>
+<script src="foto.js?v=20261216g"></script>
+<script src="dosyagnennia.js?v=20261216g"></script>
+<script src="dosyagnennia-znaky.js?v=20261216g"></script>
+<script src="pashalky.js?v=20261216g"></script>
+<script src="akaunt.js?v=20261216g"></script>
+<script src="menu.js?v=20261216g"></script>
+<script src="nahaduvannia.js?v=20261216g"></script>
+<script src="lichylnyk.js?v=20261216g"></script>
 <script>
 (function () {
   var D = window.DANI || {}, A = window.DOSYAGNENNIA, Z = window.ZNAKY || {};
@@ -663,7 +663,7 @@
     pr.appendChild(t);
     var mine = st.spysok.filter(function (x) { return x.a.dzherelo === "pashalka" && x.s.got; }).length;
     var ps = el("div", "pstats");
-    [["big", num(st.baly), pl(st.baly, "бал", "бали", "балів")], ["", st.got + " / " + st.vsogo, "досягнень"], ["", mine + " / " + A.spysok.filter(function (x) { return x.dzherelo === "pashalka"; }).length, "пасхалок знайдено"], ["", rankCache && rankCache[u.id] ? "#" + rankCache[u.id] : "—", "місце в рейтингу"]].forEach(function (x) {
+    [["big", num(st.baly), pl(st.baly, "бал", "бали", "балів")], ["", st.got + " / " + st.vsogo, "досягнень"], ["", mine + " / " + A.spysok.filter(function (x) { return x.dzherelo === "pashalka"; }).length, "пасхалок знайдено"], ["", st.pochesnyi ? "★" : rankCache && rankCache[u.id] ? "#" + rankCache[u.id] : "—", st.pochesnyi ? "поза рейтингом" : "місце в рейтингу"]].forEach(function (x) {
       var d = el("div", x[0]); d.appendChild(el("b", "", x[1])); d.appendChild(el("span", "", x[2])); ps.appendChild(d);
     });
     pr.appendChild(ps);
@@ -696,7 +696,7 @@
     var t = el("div"); t.appendChild(el("h3", "", je ? "Нагорода ваша!" : N.riven + " рівень = +" + N.baly + " бали в рейтингу"));
     var zal = Math.max(0, (A.rivni[N.riven - 1] || 0) - st.baly);
     t.appendChild(el("p", "", je ? "Ви досягли " + N.riven + " рівня. Команда додасть вам " + N.baly + " бали в рейтинг учасників простору." : "Досягніть " + N.riven + " рівня на сайті й отримайте +" + N.baly + " бали в рейтингу учасників простору. Лишилося " + num(zal) + " " + pl(zal, "бал", "бали", "балів") + "."));
-    var b = el("div", "bar"), i = el("i"); i.style.setProperty("--p", Math.min(1, st.baly / (A.rivni[N.riven - 1] || 1)).toFixed(3)); b.appendChild(i); t.appendChild(b); r.appendChild(t); w.appendChild(r);
+    var b = el("div", "bar"), i = el("i"); i.style.setProperty("--p", Math.min(1, st.baly / (A.rivni[N.riven - 1] || 1)).toFixed(3)); b.appendChild(i); t.appendChild(b); r.appendChild(t); if (!st.pochesnyi) w.appendChild(r);
     var L = st.spysok.filter(function (x) { return !x.s.got && !x.a.sekret && x.a.dzherelo !== "riven" && x.a.dzherelo !== "dni-akaunta" && x.a.dzherelo !== "komanda"; })
       .sort(function (p, q) { return (!!q.a.de - !!p.a.de) || q.s.p - p.s.p || ORDER.indexOf(p.a.ryven) - ORDER.indexOf(q.a.ryven); }).slice(0, 6);
     if (L.length) {
@@ -726,7 +726,7 @@
   var MED = { 1: ["#FFD84D", "#C9900E"], 2: ["#E6EBF5", "#8F9BB3"], 3: ["#E9A46A", "#8A4E24"] };
   function renderReityng(list) {
     var me = AK && AK.ya();
-    var rows = list.map(function (u) { var st = AK.stanOsoby(u); return { u: u, st: st }; })
+    var rows = list.map(function (u) { var st = AK.stanOsoby(u); return { u: u, st: st }; }).filter(function (r) { return !r.st.pochesnyi; }) // координатор поза рейтингом
       .sort(function (p, q) { return q.st.baly - p.st.baly || q.st.got - p.st.got || p.u.stvoreno - q.u.stvoreno; });
     rankCache = {}; rows.forEach(function (r, i) { rankCache[r.u.id] = i + 1; });
     var box = $("v-reityng"); box.innerHTML = "";
