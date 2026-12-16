@@ -163,7 +163,7 @@
     shchedryk: { n: "Музична скринька", o: "«Щедрик» у неквапному темпі", z: "🔔" },
     doshch: { n: "Дощ за вікном", o: "м'який дощ і теплі звуки", z: "🌧️" }
   };
-  var AC, gain, rev, timer = 0, nextT = 0, krok = 0, dosh = null, hraie = false, chuly = 0;
+  var AC, gain, rev, timer = 0, nextT = 0, krok = 0, dosh = null, hraie = false, chuly = 0, bus = null, graie = "", kroky = [];
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function gromkist() { var v = parseFloat(get("prostir-muz-g")); return isNaN(v) ? .5 : Math.max(0, Math.min(1, v)); }
   function melodiia() { var m = get("prostir-muz-m"); return MEL[m] ? m : "nizhna"; }
@@ -175,22 +175,29 @@
     for (var c = 0; c < 2; c++) { var d = b.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
     rev = AC.createConvolver(); rev.buffer = b; var rg = AC.createGain(); rg.gain.value = .55; rev.connect(rg); rg.connect(gain);
   }
+  // t може бути й у минулому: тоді нота вступає з того місця, де вона вже звучала б (так мелодія не рветься між сторінками)
   function nota(m, t, v, dov, tembr) {
-    var f = hz(m), o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), g2 = AC.createGain(), lp = AC.createBiquadFilter();
-    var skr = tembr === "skr", pad = tembr === "pad";
+    var skr = tembr === "skr", pad = tembr === "pad", att = pad ? 1.6 : skr ? .004 : .02, now = AC.currentTime, e = now - t; if (e > dov - .15) return;
+    var f = hz(m), o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), g2 = AC.createGain(), lp = AC.createBiquadFilter(), p = Math.max(t, now);
     o.type = pad ? "triangle" : "sine"; o.frequency.value = f; o2.type = "sine"; o2.frequency.value = f * (skr ? 4 : pad ? 1.004 : 2); g2.gain.value = skr ? .22 : pad ? .6 : .16;
     lp.type = "lowpass"; lp.frequency.value = skr ? 6500 : pad ? 700 : 1700;
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + (pad ? 1.6 : skr ? .004 : .02)); g.gain.exponentialRampToValueAtTime(.0001, t + dov);
-    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); lp.connect(gain); lp.connect(rev);
-    o.start(t); o2.start(t); o.stop(t + dov + .05); o2.stop(t + dov + .05);
+    g.gain.setValueAtTime(.0001, p);
+    if (e > att) g.gain.exponentialRampToValueAtTime(Math.max(.0001, v * Math.pow(.0001 / v, (e - att) / (dov - att))), p + .05);
+    else g.gain.exponentialRampToValueAtTime(v, Math.max(t + att, p + .02));
+    g.gain.exponentialRampToValueAtTime(.0001, t + dov);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); lp.connect(bus);
+    o.start(p); o2.start(p); o.stop(t + dov + .05); o2.stop(t + dov + .05);
   }
+  // «Випадковість», однакова для того самого кроку: мелодія жива, але її можна продовжити з будь-якого місця
+  function vyp(k) { var x = Math.sin((krok + 1) * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); }
+  function tryvaie(m, k) { return m === "doshch" ? 3.6 : m === "shchedryk" ? SHCH[k % 4][1] * .27 : .46; }
   // Ніжне піаніно: Cmaj9 – Am9 – Fmaj9 – G6, мелодія щоразу трохи інша
   var AK = [[48, 55, 64, 67, 71, 74], [45, 52, 60, 64, 67, 71], [41, 48, 57, 60, 64, 67], [43, 50, 59, 62, 64, 69]];
   function krokNizhna(t) {
     var i = krok % 8, a = AK[(krok >> 3) % 4], d = .46;
     if (i === 0) { nota(a[0], t, .2, 5, "p"); nota(a[0] + 12, t, .06, 6, "pad"); }
-    nota(a[[1, 2, 3, 4, 3, 2, 4, 5][i]], t + Math.random() * .02, .085 + Math.random() * .03, 3, "p");
-    if ((i === 0 || i === 3 || i === 6) && Math.random() < .62) nota([76, 79, 81, 83, 84, 86, 88][Math.random() * 7 | 0], t + .01, .09, 3.6, "p");
+    nota(a[[1, 2, 3, 4, 3, 2, 4, 5][i]], t + vyp(1) * .02, .085 + vyp(2) * .03, 3, "p");
+    if ((i === 0 || i === 3 || i === 6) && vyp(3) < .62) nota([76, 79, 81, 83, 84, 86, 88][vyp(4) * 7 | 0], t + .01, .09, 3.6, "p");
     return d;
   }
   // «Щедрик» (М. Леонтович, 1916; народна мелодія, суспільне надбання)
@@ -205,21 +212,29 @@
   function krokDoshch(t) {
     var a = AK[(krok >> 1) % 4], i = krok % 2;
     if (!i) [a[1], a[2], a[3]].forEach(function (m) { nota(m, t, .07, 9, "pad"); });
-    if (Math.random() < .7) nota(a[2 + (Math.random() * 4 | 0)] + 12, t + Math.random() * 1.5, .06, 4, "p");
+    if (vyp(5) < .7) nota(a[2 + (vyp(6) * 4 | 0)] + 12, t + vyp(7) * 1.5, .06, 4, "p");
     return 3.6;
   }
   function doshchStart() {
     var len = AC.sampleRate * 4, b = AC.createBuffer(2, len, AC.sampleRate);
     for (var c = 0; c < 2; c++) { var d = b.getChannelData(c), l = 0; for (var i = 0; i < len; i++) { l = l * .97 + (Math.random() * 2 - 1) * .03; d[i] = l * 5 + (Math.random() < .0012 ? (Math.random() - .5) * .9 : 0); } for (i = 0; i < 4000; i++) { var k = i / 4000; d[i] = d[i] * k + d[len - 4000 + i] * (1 - k); } }
     dosh = AC.createBufferSource(); dosh.buffer = b; dosh.loop = true; dosh.loopEnd = (len - 4000) / AC.sampleRate;
-    var bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1500; bp.Q.value = .35; var g = AC.createGain(); g.gain.value = .3; dosh.connect(bp); bp.connect(g); g.connect(gain); dosh.start();
+    var bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1500; bp.Q.value = .35; var g = AC.createGain(); g.gain.value = .3; dosh.connect(bp); bp.connect(g); g.connect(bus); dosh.start();
   }
   function plan() {
     if (!hraie || !AC) return;
-    if (nextT < AC.currentTime) nextT = AC.currentTime + .08;
-    var f = { nizhna: krokNizhna, shchedryk: krokShch, doshch: krokDoshch }[melodiia()];
-    while (nextT < AC.currentTime + 1.2) { nextT += f(nextT); krok++; }
+    if (nextT < AC.currentTime - 12) nextT = AC.currentTime + .08;
+    var f = { nizhna: krokNizhna, shchedryk: krokShch, doshch: krokDoshch }[graie];
+    // запас на 3 секунди: сторінка може «задуматися» під час завантаження, а музика ні
+    while (nextT < AC.currentTime + 3) { kroky.push([krok, nextT]); f(nextT); nextT += tryvaie(graie, krok); krok++; }
+    while (kroky.length > 2 && kroky[1][1] < AC.currentTime - 1) kroky.shift();
   }
+  // Місце в мелодії живе в цій вкладці: наступна сторінка продовжує з нього
+  function zapamiataty() {
+    if (!hraie) return; var now = AC.currentTime, z = kroky[0]; kroky.forEach(function (x) { if (x[1] <= now) z = x; }); if (!z) return;
+    try { sessionStorage.setItem("prostir-muz-de", JSON.stringify({ m: graie, k: z[0], o: Math.max(0, now - z[1]), t: Date.now(), c: chuly })); } catch (e) {}
+  }
+  function deBuly() { try { var z = JSON.parse(sessionStorage.getItem("prostir-muz-de")); return z && z.m === melodiia() && z.k >= 0 ? z : null; } catch (e) { return null; } }
   function zvuk(v, s) { if (!AC) return; gain.gain.cancelScheduledValues(AC.currentTime); gain.gain.setTargetAtTime(v, AC.currentTime, s || .5); }
   function muzStart() {
     if (!(window.AudioContext || window.webkitAudioContext)) return Promise.resolve(false);
@@ -228,15 +243,27 @@
     return Promise.race([AC.resume(), new Promise(function (r) { setTimeout(r, 400); })]).then(function () {
       if (AC.state !== "running") return false;
       if (hraie) return true;
-      hraie = true; krok = 0; nextT = 0; if (melodiia() === "doshch" && !dosh) doshchStart();
-      zvuk(gromkist() * 1.7, .9); plan(); clearInterval(timer); timer = setInterval(plan, 300); root.classList.add("hraie"); return true;
+      var z = deBuly(), now = AC.currentTime, mynulo = z ? (Date.now() - z.t) / 1000 : 0, perehid = !!z && mynulo < 4;
+      hraie = true; graie = melodiia(); kroky = []; krok = 0; nextT = now + .08;
+      bus = AC.createGain(); bus.connect(gain); bus.connect(rev); bus.gain.setValueAtTime(0, now); bus.gain.setTargetAtTime(1, now, perehid ? .04 : .8);
+      if (z) {
+        chuly = Math.max(chuly, z.c || 0);
+        // перехід між сторінками: рахуємо так, ніби музика весь цей час грала; після довшої паузи продовжуємо з того ж місця
+        var o = z.o + (perehid ? mynulo : 0); krok = z.k;
+        while (o >= tryvaie(graie, krok)) { o -= tryvaie(graie, krok); krok++; }
+        nextT = now - o;
+        while (krok > 0 && nextT > now - 8) { krok--; nextT -= tryvaie(graie, krok); } // ноти, що ще не затихли
+      }
+      if (graie === "doshch" && !dosh) doshchStart();
+      gain.gain.cancelScheduledValues(now); gain.gain.setValueAtTime(gromkist() * 1.7, now); plan(); clearInterval(timer); timer = setInterval(plan, 300); root.classList.add("hraie"); return true;
     });
   }
   function muzStop() {
-    hraie = false; clearInterval(timer); root.classList.remove("hraie"); zvuk(0, .25);
-    if (dosh) { var d = dosh; dosh = null; setTimeout(function () { try { d.stop(); } catch (e) {} }, 1200); }
-    if (AC) setTimeout(function () { if (!hraie) AC.suspend(); }, 1400);
+    zapamiataty(); hraie = false; clearInterval(timer); root.classList.remove("hraie"); var bs = bus, d = dosh; bus = dosh = null;
+    if (bs) { bs.gain.cancelScheduledValues(AC.currentTime); bs.gain.setTargetAtTime(0, AC.currentTime, .2); }
+    setTimeout(function () { try { if (d) d.stop(); if (bs) bs.disconnect(); } catch (e) {} if (AC && !hraie) AC.suspend(); }, 1300);
   }
+  window.addEventListener("pagehide", zapamiataty);
   function muzUvimk() { return get("prostir-muz") === "1"; }
   function muzVidnovyty() {
     muzStart().then(function (ok) {
@@ -309,6 +336,9 @@
   }
   function open() { if (!panel) build(); panel.paint(); prevF = document.activeElement; void panel.offsetWidth; panel.classList.add("on"); document.addEventListener("keydown", key, true); setTimeout(function () { panel.querySelector(".nl-x").focus(); }, 60); }
   function close() { panel.classList.remove("on"); document.removeEventListener("keydown", key, true); if (prevF && prevF.focus) prevF.focus(); }
+  // починаємо ще до того, як намалюється сторінка: так пауза між сторінками майже непомітна
+  if (muzUvimk() && !document.hidden && !root.hasAttribute("data-bez-nalasht")) muzVidnovyty();
+
   function mount() {
     if (document.getElementById("snow")) root.classList.add("je-holovna");
     if (!document.documentElement.hasAttribute("data-bez-nalasht")) {
@@ -318,7 +348,6 @@
       var slot = document.getElementById("menu-slot"), top = document.querySelector(".top > .nav") && document.querySelector(".top");
       if (slot) { slot.style.cssText += ";display:inline-flex;gap:.5rem"; slot.insertBefore(btn, slot.firstChild); } else if (top) top.insertBefore(btn, top.querySelector(".mn-btn"));
       else { btn.style.cssText = "position:fixed;right:1rem;bottom:1rem;z-index:60"; document.body.appendChild(btn); }
-      if (muzUvimk()) muzVidnovyty();
     }
     zastosuvaty(true);
     // що адмін вибрав для всіх (питаємо сервер не частіше, ніж раз на 10 хвилин)
