@@ -59,7 +59,17 @@
   var GRAD = [["#DAF767", "#2B3FD6"], ["#FF8870", "#FFC93C"], ["#8FE0C6", "#2B3FD6"], ["#FFC93C", "#FF5C8A"], ["#8496FF", "#DAF767"], ["#FF5C8A", "#8496FF"],
     ["#FFE27A", "#FF8870"], ["#B9F0DD", "#8496FF"], ["#1B2559", "#2B3FD6"], ["#FFC6D6", "#FFE27A"], ["#DAF767", "#8FE0C6"], ["#FF8870", "#7A4BD6"]];
   var EMOJI = ["", "🦊", "🐼", "🐸", "🦉", "🐙", "🦄", "🐝", "🐱", "🐶", "🐢", "🦖", "🚀", "⚡", "🔥", "🌈", "🌻", "🍀", "🎧", "🎨", "🎮", "⚽", "📚", "🎸", "👾", "💎", "🌙", "⭐", "🍕", "🧩"];
-  var FRAMES = ["Коло", "Квадратик", "Шестикутник", "Кутики"];
+  // Форми аватарки: [номер, назва]. Номер 2 (шестикутник) прибрано; у кого він лишився, бачить коло
+  var FRAMES = [[0, "Коло"], [1, "Квадратик"], [3, "Кутики"]];
+  // Людина з команди (dani.js), до якої адмін прив'язав акаунт: посада й фото
+  function osoba(u) {
+    var n = u && (u.komanda || (ya && u.id && u.id === ya.id && ya.komanda)); if (!n) return null;
+    var k = D.koordynator || {}, x = k.imia === n ? k : (D.komanda || []).concat(D.uchasnyky || []).filter(function (p) { return p && p.imia === n; })[0];
+    var rol = String((x && x.rol) || "").replace(/\s+простору$/i, "");
+    return { imia: n, rol: rol, foto: (x && x.foto) || "" };
+  }
+  // Підпис посади: «Координатор», «Голова», а без посади просто «Команда простору»
+  function posada(u) { var o = osoba(u); return o ? (o.rol ? "Команда простору: " + o.rol : "Команда простору") : ""; }
   // Звання за рівнем (рейтингова шкала)
   var ZVANNIA = ["Новачок", "Гість", "Свій", "Активіст", "Ентузіаст", "Ініціатор", "Драйвер", "Натхненник", "Лідер", "Наставник", "Зірка простору", "Майстер", "Герой", "Легенда", "Міф простору"];
   function zvannia(lvl) { return ZVANNIA[Math.max(0, Math.min(ZVANNIA.length - 1, lvl - 1))]; }
@@ -69,32 +79,45 @@
     var name = (u && (u.imia || u.login)) || "?";
     var h = 0; for (var i = 0; i < (u && u.id || name).length; i++) h = (h * 31 + (u && u.id || name).charCodeAt(i)) >>> 0;
     var g = GRAD[av && av.t != null ? av.t % GRAD.length : h % GRAD.length];
-    s.className = "acc-av f" + (av ? (+av.f || 0) : 0) + (cls ? " " + cls : "");
-    s.style.background = "linear-gradient(135deg," + g[0] + "," + g[1] + ")";
-    if (av && av.e) { s.textContent = av.e; s.classList.add("emo"); }
-    else s.textContent = name.trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+    var f = av ? (+av.f || 0) : 0; if (f === 2) f = 0;
+    s.className = "acc-av f" + f + (cls ? " " + cls : "");
+    s.style.setProperty("--g", "linear-gradient(135deg," + g[0] + "," + g[1] + ")");
+    var i2 = document.createElement("i"), o = osoba(u);
+    if (o && o.foto && !(av && av.z === "symvol")) {
+      var im = document.createElement("img"); im.alt = ""; im.src = o.foto.replace(/([^\/]+)$/, "mini/$1");
+      im.onerror = function () { im.onerror = null; im.src = o.foto; };
+      i2.appendChild(im); s.classList.add("foto");
+    }
+    else if (av && av.e) { i2.textContent = av.e; s.classList.add("emo"); }
+    else i2.textContent = name.trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+    s.appendChild(i2);
     return s;
   }
   function pickAvatar(box, cur, onChange) {
-    var st = { e: (cur && cur.e) || "", t: cur && cur.t != null ? cur.t : 0, f: (cur && cur.f) || 0 };
+    var st = { e: (cur && cur.e) || "", t: cur && cur.t != null ? cur.t : 0, f: (cur && +cur.f) || 0, z: (cur && cur.z) || "" };
+    if (st.f === 2) st.f = 0;
+    var me = osoba(ya), foto = me && me.foto;
+    if (!foto) st.z = ""; else if (st.z !== "symvol") st.z = "foto";
     box.innerHTML = "";
     var pv = el("div", "pk-pv"), big = el("div", "pk-big");
     pv.appendChild(big); box.appendChild(pv);
-    function paint() { big.innerHTML = ""; var a = avatar({ id: ya && ya.id, imia: ya ? ya.imia : "Я", avatar: st }); big.appendChild(a); onChange && onChange(st); }
+    function paint() { big.innerHTML = ""; var a = avatar({ id: ya && ya.id, imia: ya ? ya.imia : "Я", komanda: ya && ya.komanda, avatar: st }); big.appendChild(a); onChange && onChange(st); }
     function row(title, items, mk, key) {
       box.appendChild(el("p", "pk-t", title));
       var r = el("div", "pk-row pk-" + key);
       items.forEach(function (it, i) {
         var b = el("button", "pk-b"); b.type = "button"; mk(b, it, i);
-        b.setAttribute("aria-pressed", String(st[key] === (key === "e" ? it : i)));
-        b.addEventListener("click", function () { st[key] = key === "e" ? it : i; r.querySelectorAll(".pk-b").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); paint(); });
+        var val = key === "e" ? it : key === "f" ? it[0] : i;
+        b.setAttribute("aria-pressed", String(key === "e" && st.z === "foto" ? it === "foto" : st[key] === val));
+        b.addEventListener("click", function () { if (val === "foto") st.z = "foto"; else { st[key] = val; if (key === "e" && foto) st.z = "symvol"; } r.querySelectorAll(".pk-b").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); paint(); });
         r.appendChild(b);
       });
       box.appendChild(r);
     }
-    row("Символ", EMOJI, function (b, it) { b.textContent = it || "Аа"; b.setAttribute("aria-label", it ? "Символ " + it : "Ініціали"); if (!it) b.classList.add("pk-ini"); }, "e");
+    row(foto ? "Фото або символ" : "Символ", (foto ? ["foto"] : []).concat(EMOJI), function (b, it) {
+      if (it === "foto") { var fi = el("img"); fi.alt = ""; fi.src = foto.replace(/([^\/]+)$/, "mini/$1"); fi.onerror = function () { fi.onerror = null; fi.src = foto; }; b.appendChild(fi); b.classList.add("pk-foto"); b.setAttribute("aria-label", "Моє фото з команди"); return; } b.textContent = it || "Аа"; b.setAttribute("aria-label", it ? "Символ " + it : "Ініціали"); if (!it) b.classList.add("pk-ini"); }, "e");
     row("Колір", GRAD, function (b, g, i) { b.style.background = "linear-gradient(135deg," + g[0] + "," + g[1] + ")"; b.setAttribute("aria-label", "Колір " + (i + 1)); b.classList.add("pk-sw"); }, "t");
-    row("Форма", FRAMES, function (b, f, i) { var a = el("span", "acc-av f" + i); a.style.background = "#DCE3FB"; b.appendChild(a); b.appendChild(el("small", "", f)); b.classList.add("pk-fr"); }, "f");
+    row("Форма", FRAMES, function (b, f, i) { var a = el("span", "acc-av f" + f[0]); a.style.setProperty("--g", "#DCE3FB"); a.appendChild(el("i")); b.appendChild(a); b.appendChild(el("small", "", f[1])); b.classList.add("pk-fr"); }, "f");
     paint();
     return function () { return st; };
   }
@@ -109,12 +132,17 @@
     ".acc-btn .acc-in svg{width:1.05rem;height:1.05rem}",
     ".acc-btn small{font-weight:700;font-size:.72rem;padding:.12rem .45rem;border-radius:999px;background:#DAF767;color:#1B2559;margin-left:.1rem}",
     ".acc-btn.dark{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)}",
-    ".acc-av{display:inline-grid;place-items:center;flex:none;border-radius:50%;color:#0D1446;font-family:Unbounded,'Arial Black',sans-serif;font-weight:700;letter-spacing:-.02em;box-shadow:inset 0 -3px 8px rgba(13,20,70,.25)}",
-    ".acc-av.f1{border-radius:30%}",
-    ".acc-av.f2{border-radius:0;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}",
-    ".acc-av.f3{border-radius:22%;position:relative}",
-    ".acc-av.f3::after{content:'';position:absolute;inset:-4px;border-radius:26%;background:linear-gradient(#DAF767,#DAF767) 0 0/34% 4px,linear-gradient(#DAF767,#DAF767) 0 0/4px 34%,linear-gradient(#FF8870,#FF8870) 100% 0/34% 4px,linear-gradient(#FF8870,#FF8870) 100% 0/4px 34%,linear-gradient(#DAF767,#DAF767) 0 100%/34% 4px,linear-gradient(#DAF767,#DAF767) 0 100%/4px 34%,linear-gradient(#DAF767,#DAF767) 100% 100%/34% 4px,linear-gradient(#DAF767,#DAF767) 100% 100%/4px 34%;background-repeat:no-repeat;pointer-events:none}",
+    ".acc-av{display:inline-grid;place-items:stretch;flex:none;position:relative;border-radius:50%;color:#0D1446;font-family:Unbounded,'Arial Black',sans-serif;font-weight:700;letter-spacing:-.02em;box-sizing:border-box}",
+    ".acc-av>i{grid-area:1/1;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden;border-radius:inherit;font-style:normal;line-height:1;background:var(--g);box-shadow:inset 0 -3px 8px rgba(13,20,70,.2)}",
+    ".acc-av.foto>i{box-shadow:none}",
+    ".acc-av img{display:block;width:100%;height:100%;object-fit:cover}",
+    ".acc-av.f1{border-radius:28%}",
+    /* «Кутики»: плитка логотипа простору, чотири дужки по кутах і картинка всередині */
+    ".acc-av.f3{border-radius:26%;box-shadow:none!important;background:#213BDA url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke-width='6' stroke-linecap='round'%3E%3Cg stroke='%23DAF767'%3E%3Cpath d='M9 38V25A16 16 0 0 1 25 9H38'/%3E%3Cpath d='M91 62V75A16 16 0 0 1 75 91H62'/%3E%3Cpath d='M38 91H25A16 16 0 0 1 9 75V62'/%3E%3C/g%3E%3Cpath stroke='%23FF8870' d='M62 9H75A16 16 0 0 1 91 25V38'/%3E%3C/svg%3E\") center/100% 100% no-repeat}",
+    ".acc-av.f3>i{position:absolute;inset:17%;border-radius:22%;font-size:.7em}",
     ".acc-av.emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:1.6em;letter-spacing:0;line-height:1}",
+    ".acc-btn .acc-nm{display:inline;margin:0;font-size:inherit}",
+    ".pk-b.pk-foto{overflow:hidden}.pk-b.pk-foto img{width:100%;height:100%;object-fit:cover;display:block}",
     ".pk-pv{display:grid;place-items:center;margin:.4rem 0 1rem}",
     ".pk-big .acc-av{width:6.5rem;height:6.5rem;font-size:2.4rem}",
     ".pk-big .acc-av.emo{font-size:3.2rem}",
@@ -186,6 +214,8 @@
     ".onl{position:absolute;z-index:8;top:.7rem;left:.7rem;display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .7rem .3rem .55rem;border-radius:999px;background:#0D1446;color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.02em;pointer-events:none;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}",
     ".onl i{width:.6rem;height:.6rem;border-radius:50%;background:#2EE07A;animation:onlPing 1.8s ease-out infinite}",
     "@keyframes onlPing{0%{box-shadow:0 0 0 0 rgba(46,224,122,.75)}70%{box-shadow:0 0 0 .55rem rgba(46,224,122,0)}100%{box-shadow:0 0 0 0 rgba(46,224,122,0)}}",
+    ".acc-acts button.acc-go{border-color:transparent;background:#DAF767;color:#1B2559;font-weight:700}",
+    "@media (max-width:460px){.acc-btn .acc-av+.acc-nm{display:none}.acc-btn{padding-right:.6rem}}",
     "@media (max-width:800px){.acc-btn{font-size:.8rem}.acc-btn .acc-nm{max-width:6.5rem;overflow:hidden;text-overflow:ellipsis}}",
     "@media (prefers-reduced-motion:reduce){.acc-modal,.acc-card{transition:none}.onl i{animation:none}}"
   ].join("\n");
@@ -351,7 +381,7 @@
     while (card.childNodes.length > 1) card.removeChild(card.lastChild);
     if (fresh) { var stp = el("div", "acc-steps"); stp.innerHTML = '<i class="on"></i><i class="on"></i>'; card.appendChild(stp); }
     card.appendChild(el("h2", "", fresh ? "Оберіть свою аватарку" : "Ваша аватарка"));
-    card.appendChild(el("p", "sub", fresh ? "Акаунт створено! 🎉 Тепер зробіть аватарку: її побачать у рейтингу та на афіші." : "Оберіть символ, колір і форму."));
+    card.appendChild(el("p", "sub", fresh ? "Акаунт створено! 🎉 Тепер зробіть аватарку: її побачать у рейтингу та на афіші." : (osoba(ya) || {}).foto ? "Ваше фото з команди вже тут. Можна лишити його або взяти символ." : "Оберіть символ, колір і форму."));
     var nl = el("label", "acc-nm"); nl.appendChild(el("span", "", "Ім'я на сайті"));
     var ni = el("input"); ni.value = (ya && ya.imia) || ""; ni.maxLength = 30; ni.autocomplete = "nickname"; nl.appendChild(ni);
     card.appendChild(nl);
@@ -383,7 +413,7 @@
     me.appendChild(avatar(ya));
     var t = el("div"); t.appendChild(el("b", "", ya.imia)); t.appendChild(el("span", "", "@" + ya.login));
     t.appendChild(el("br")); t.appendChild(el("span", "acc-ttl", "★ " + zvannia(st.riven)));
-    if (ya.komanda) { var tm = el("span", "acc-team", "✓ Команда простору · " + ya.komanda); t.appendChild(el("br")); t.appendChild(tm); }
+    if (ya.komanda) { var tm = el("span", "acc-team", "✓ " + posada(ya)); t.appendChild(el("br")); t.appendChild(tm); }
     t.appendChild(el("br"));
     var ch = el("button", "acc-ch", "🎨 Змінити аватарку"); ch.type = "button"; ch.addEventListener("click", function () { drawAvatarStep(card, false); });
     t.appendChild(ch);
@@ -458,6 +488,8 @@
     open: open,
     stanOsoby: stanOsoby,
     avatar: avatar,
+    osoba: osoba,
+    posada: posada,
     zvannia: zvannia,
     ZVANNIA: ZVANNIA,
     zminytyAvatar: function () { open("ya"); setTimeout(function () { var c = document.querySelector(".acc-card"); if (c && ya) drawAvatarStep(c, false); }, 60); },
