@@ -308,7 +308,7 @@
   @keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
   @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 </style>
-<script src="nalashtuvannia.js?v=20261216g"></script>
+<script src="nalashtuvannia.js?v=20261216h"></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -396,15 +396,15 @@
   </footer>
 </div>
 
-<script src="dani.js?v=20261216g"></script>
-<script src="foto.js?v=20261216g"></script>
-<script src="dosyagnennia.js?v=20261216g"></script>
-<script src="dosyagnennia-znaky.js?v=20261216g"></script>
-<script src="pashalky.js?v=20261216g"></script>
-<script src="akaunt.js?v=20261216g"></script>
-<script src="menu.js?v=20261216g"></script>
-<script src="nahaduvannia.js?v=20261216g"></script>
-<script src="lichylnyk.js?v=20261216g"></script>
+<script src="dani.js?v=20261216h"></script>
+<script src="foto.js?v=20261216h"></script>
+<script src="dosyagnennia.js?v=20261216h"></script>
+<script src="dosyagnennia-znaky.js?v=20261216h"></script>
+<script src="pashalky.js?v=20261216h"></script>
+<script src="akaunt.js?v=20261216h"></script>
+<script src="menu.js?v=20261216h"></script>
+<script src="nahaduvannia.js?v=20261216h"></script>
+<script src="lichylnyk.js?v=20261216h"></script>
 <script>
 (function () {
   var D = window.DANI || {}, A = window.DOSYAGNENNIA, Z = window.ZNAKY || {};
@@ -726,7 +726,10 @@
   var MED = { 1: ["#FFD84D", "#C9900E"], 2: ["#E6EBF5", "#8F9BB3"], 3: ["#E9A46A", "#8A4E24"] };
   function renderReityng(list) {
     var me = AK && AK.ya();
-    var rows = list.map(function (u) { var st = AK.stanOsoby(u); return { u: u, st: st }; }).filter(function (r) { return !r.st.pochesnyi; }) // координатор поза рейтингом
+    var usi = list.map(function (u) { return { u: u, st: AK.stanOsoby(u) }; });
+    // координатор не змагається: у списку він останній і без номера
+    var poza = usi.filter(function (r) { return r.st.pochesnyi; });
+    var rows = usi.filter(function (r) { return !r.st.pochesnyi; })
       .sort(function (p, q) { return q.st.baly - p.st.baly || q.st.got - p.st.got || p.u.stvoreno - q.u.stvoreno; });
     rankCache = {}; rows.forEach(function (r, i) { rankCache[r.u.id] = i + 1; });
     var box = $("v-reityng"); box.innerHTML = "";
@@ -749,9 +752,9 @@
     });
     box.appendChild(pod);
     var ul = el("ul", "lb");
-    rows.forEach(function (r, i) {
+    rows.concat(poza).forEach(function (r, i) {
       var li = el("li", me && me.id === r.u.id ? "me" : "");
-      li.appendChild(el("span", "n", String(i + 1)));
+      li.appendChild(el("span", "n", r.st.pochesnyi ? "" : String(i + 1)));
       li.appendChild(av(r.u));
       var t = el("div"); t.appendChild(el("b", "", r.u.imia + (me && me.id === r.u.id ? " (ви)" : "")));
       var sm = el("small", "", r.st.zvannia + " · рівень " + r.st.riven + " · " + r.st.got + " з " + r.st.vsogo + " досягнень");
