@@ -62,7 +62,10 @@
       for (var j = 0; j < R.length; j++) if (baly >= R[j]) lvl = j + 1;
     });
     var from = R[lvl - 1] || 0, to = R[lvl] || null;
-    return { spysok: out, baly: baly, max: max, got: got, vsogo: out.length, riven: lvl, vid: from, do: to, p: to ? (baly - from) / (to - from) : 1 };
+    // Почесний рівень (dani.js → koordynator.riven). rivenBaly: рівень, зароблений балами, за ним дають нагороди
+    var ps = osoba(u);
+    if (ps && ps.riven) return { spysok: out, baly: baly, max: max, got: got, vsogo: out.length, riven: ps.riven, rivenBaly: lvl, zvannia: ps.zvannia || zvannia(lvl), pochesnyi: true, vid: 0, do: null, p: 1 };
+    return { spysok: out, baly: baly, max: max, got: got, vsogo: out.length, rivenBaly: lvl, zvannia: zvannia(lvl), riven: lvl, vid: from, do: to, p: to ? (baly - from) / (to - from) : 1 };
   }
   var GRAD = [["#DAF767", "#2B3FD6"], ["#FF8870", "#FFC93C"], ["#8FE0C6", "#2B3FD6"], ["#FFC93C", "#FF5C8A"], ["#8496FF", "#DAF767"], ["#FF5C8A", "#8496FF"],
     ["#FFE27A", "#FF8870"], ["#B9F0DD", "#8496FF"], ["#1B2559", "#2B3FD6"], ["#FFC6D6", "#FFE27A"], ["#DAF767", "#8FE0C6"], ["#FF8870", "#7A4BD6"]];
@@ -74,7 +77,7 @@
     var n = u && (u.komanda || (ya && u.id && u.id === ya.id && ya.komanda)); if (!n) return null;
     var k = D.koordynator || {}, x = k.imia === n ? k : (D.komanda || []).concat(D.uchasnyky || []).filter(function (p) { return p && p.imia === n; })[0];
     var rol = String((x && x.rol) || "").replace(/\s+простору$/i, "");
-    return { imia: n, rol: rol, foto: (x && x.foto) || "" };
+    return { imia: n, rol: rol, foto: (x && x.foto) || "", riven: (x && +x.riven) || 0, zvannia: (x && x.zvannia) || "" };
   }
   // Підпис посади: «Координатор», «Голова», а без посади просто «Команда простору»
   function posada(u) { var o = osoba(u); return o ? (o.rol ? "Команда простору: " + o.rol : "Команда простору") : ""; }
@@ -420,7 +423,7 @@
     var me = el("div", "acc-me");
     me.appendChild(avatar(ya));
     var t = el("div"); t.appendChild(el("b", "", ya.imia)); t.appendChild(el("span", "", "@" + ya.login));
-    t.appendChild(el("br")); t.appendChild(el("span", "acc-ttl", "★ " + zvannia(st.riven)));
+    t.appendChild(el("br")); t.appendChild(el("span", "acc-ttl", "★ " + st.zvannia));
     if (ya.komanda) { var tm = el("span", "acc-team", "✓ " + posada(ya)); t.appendChild(el("br")); t.appendChild(tm); }
     t.appendChild(el("br"));
     var ch = el("button", "acc-ch", "🎨 Змінити аватарку"); ch.type = "button"; ch.addEventListener("click", function () { drawAvatarStep(card, false); });
@@ -432,7 +435,7 @@
     var top = el("div", "acc-lv-top"); top.appendChild(el("span", "", "Рівень")); top.appendChild(el("b", "", String(st.riven)));
     lv.appendChild(top);
     var bar = el("div", "acc-bar"), bi = el("i"); bi.style.width = Math.round(st.p * 100) + "%"; bar.appendChild(bi); lv.appendChild(bar);
-    lv.appendChild(el("small", "", st.baly + " " + pl(st.baly, "бал", "бали", "балів") + (st.do ? " · до звання «" + zvannia(st.riven + 1) + "» ще " + (st.do - st.baly) : " · найвище звання!") + " · " + st.got + " з " + st.vsogo + " досягнень"));
+    lv.appendChild(el("small", "", st.baly + " " + pl(st.baly, "бал", "бали", "балів") + (st.do ? " · до звання «" + zvannia(st.riven + 1) + "» ще " + (st.do - st.baly) : st.pochesnyi ? " · почесний рівень" : " · найвище звання!") + " · " + st.got + " з " + st.vsogo + " досягнень"));
     card.appendChild(lv);
     var acts = el("div", "acc-acts");
     var a = el("a", "", "Мій паспорт"); a.href = "pasport.html";
