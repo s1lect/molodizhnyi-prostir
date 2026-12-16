@@ -18,12 +18,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261215t11">
+<link rel="stylesheet" href="storinka.css?v=20261216b">
 <style>
   body { --bg: #2B3FD6; }
 
   body { background: radial-gradient(60rem 30rem at 90% -10%, rgba(255, 201, 60, .45), transparent 65%), radial-gradient(40rem 26rem at -10% 40%, rgba(143, 224, 198, .35), transparent 70%), var(--cobalt); color: #fff; }
-  .shapka { background: rgba(43, 63, 214, .82); border-bottom-color: rgba(255, 255, 255, .12); }
+  .shapka { background: color-mix(in srgb, var(--cobalt), transparent 14%); border-bottom-color: rgba(255, 255, 255, .12); }
   .hero h1 em { color: var(--sun); }
   .kicker { background: #fff; color: var(--ink); }
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
@@ -39,6 +39,9 @@
   .fan b { font-family: var(--display); font-size: .7rem; line-height: 1.2; min-height: 2.4em; display: grid; place-items: center; }
   .fan i { align-self: stretch; margin-top: auto; height: 3.2rem; border-top: 3px dashed rgba(27, 37, 89, .35); padding-top: .9rem; background: repeating-linear-gradient(90deg, #1B2559 0 2px, transparent 2px 5px, #1B2559 5px 6px, transparent 6px 8px, #1B2559 8px 12px, transparent 12px 14px) content-box; }
   @keyframes deal { from { opacity: 0; transform: translateX(0) translateY(9rem) rotate(0) scale(.8); } }
+  .kln { margin-top: clamp(3.5rem, 8vw, 6rem); }
+  .kln h2 { font-size: clamp(1.5rem, 3.6vw, 2.4rem); }
+  .kln-p { margin: .6rem 0 2.2rem; opacity: .88; max-width: 52ch; }
   /* як це працює */
   .how { margin-top: clamp(3.5rem, 8vw, 6rem); }
   .how h2 { font-size: clamp(1.5rem, 3.6vw, 2.4rem); margin-bottom: 1.8rem; }
@@ -53,6 +56,7 @@
   .loading { color: #fff; }
 
 </style>
+<script src="nalashtuvannia.js?v=20261216b"></script>
 </head>
 <body>
 <div class="ruh-bg" aria-hidden="true"><i style="--c:#2B3FD6;--t:22s"></i><i style="--c:#8496FF;--t:29s"></i><i style="--c:#FF5C8A;--t:36s"></i></div>
@@ -77,6 +81,11 @@
   </ul>
 </div></section>
 <section><div class="wrap"><div data-afisha="vsi"></div></div></section>
+<section class="kln"><div class="wrap">
+  <h2>Календар подій</h2>
+  <p class="kln-p">Усе, що заплановано, на одній сторінці. Гортайте місяці й плануйте час.</p>
+  <div data-kalendar></div>
+</div></section>
 <section class="how"><div class="wrap">
   <h2>Як потрапити на подію</h2>
   <ol>
@@ -93,14 +102,21 @@
     <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
   </div>
 </footer>
-<script src="dani.js?v=20261215t11"></script>
-<script src="dosyagnennia.js?v=20261215t11"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t11"></script>
-<script src="pashalky.js?v=20261215t11"></script>
-<script src="akaunt.js?v=20261215t11"></script>
-<script src="menu.js?v=20261215t11"></script>
-<script src="ruh.js?v=20261215t11"></script>
-<script src="spilne.js?v=20261215t11"></script>
-<script src="afisha.js?v=20261215t11"></script>
+<script src="dani.js?v=20261216b"></script>
+<script src="foto.js?v=20261216b"></script>
+<script src="dosyagnennia.js?v=20261216b"></script>
+<script src="dosyagnennia-znaky.js?v=20261216b"></script>
+<script src="pashalky.js?v=20261216b"></script>
+<script src="akaunt.js?v=20261216b"></script>
+<script src="menu.js?v=20261216b"></script>
+<script src="ruh.js?v=20261216b"></script>
+<script src="spilne.js?v=20261216b"></script>
+<script src="afisha.js?v=20261216b"></script>
+<script src="kalendar.js?v=20261216b"></script>
+<script>
+(function () {
+  var z = {}; document.querySelectorAll(".fan li").forEach(function (l, i) { ["pointerenter", "pointerdown"].forEach(function (n) { l.addEventListener(n, function () { z[i] = 1; if (Object.keys(z).length >= 4 && window.PASHALKY) PASHALKY.znaishov("viialo"); }); }); });
+})();
+</script>
 </body>
 </html>

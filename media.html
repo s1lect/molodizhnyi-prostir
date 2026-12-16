@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261215t11">
+<link rel="stylesheet" href="storinka.css?v=20261216b">
 <style>
   body { --bg: #FFFCF3; }
 
@@ -77,6 +77,7 @@
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
 
 </style>
+<script src="nalashtuvannia.js?v=20261216b"></script>
 </head>
 <body>
 <div class="ruh-bg" aria-hidden="true"><i style="--c:#FFC6D6;--t:22s"></i><i style="--c:#FFE27A;--t:29s"></i><i style="--c:#C9D2FF;--t:36s"></i></div>
@@ -95,15 +96,16 @@
     <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
   </div>
 </footer>
-<script src="dani.js?v=20261215t11"></script>
-<script src="dosyagnennia.js?v=20261215t11"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t11"></script>
-<script src="pashalky.js?v=20261215t11"></script>
-<script src="akaunt.js?v=20261215t11"></script>
-<script src="menu.js?v=20261215t11"></script>
-<script src="ruh.js?v=20261215t11"></script>
-<script src="spilne.js?v=20261215t11"></script>
-<script src="tekst.js?v=20261215t11"></script>
+<script src="dani.js?v=20261216b"></script>
+<script src="foto.js?v=20261216b"></script>
+<script src="dosyagnennia.js?v=20261216b"></script>
+<script src="dosyagnennia-znaky.js?v=20261216b"></script>
+<script src="pashalky.js?v=20261216b"></script>
+<script src="akaunt.js?v=20261216b"></script>
+<script src="menu.js?v=20261216b"></script>
+<script src="ruh.js?v=20261216b"></script>
+<script src="spilne.js?v=20261216b"></script>
+<script src="tekst.js?v=20261216b"></script>
 <script>
 (function () {
 
@@ -114,7 +116,7 @@
   function cover(a) {
     var c = el("div", "cov"); c.style.setProperty("--c", KOL[a.kolir] || a.kolir || "#2B3FD6");
     c.appendChild(el("i", "", a.znak || "📰"));
-    var u = T.safeUrl(a.obkl); if (u) { var im = el("img"); im.src = u; im.alt = ""; im.loading = "lazy"; im.onerror = function () { im.remove(); }; c.appendChild(im); }
+    var im = a.obkl ? FOTO.img(a.obkl, "") : null; if (im) c.appendChild(im);
     return c;
   }
   function meta(a) { var m = el("div", "meta"); m.appendChild(el("span", "", dt(a.data))); m.appendChild(el("span", "", T.chas(a.tekst) + " хв читання")); if (a.avtor) m.appendChild(el("span", "", "✍ " + a.avtor)); return m; }
@@ -166,6 +168,7 @@
     if (other.length) { ar.appendChild(el("h2", "more-h", "Читайте також")); var g = el("div", "grid"); other.forEach(function (o) { g.appendChild(card(o)); }); ar.appendChild(g); }
     box.appendChild(ar);
     window.scrollTo(0, 0);
+    if ("IntersectionObserver" in window) setTimeout(function () { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); if (window.PASHALKY) PASHALKY.znaishov("knyholiub"); } }, { threshold: .6 }); io.observe(end); }, 6000);
   }
   var prog = document.getElementById("prog");
   window.addEventListener("scroll", function () { var h = document.documentElement; prog.style.width = (/\?s=/.test(location.search) ? Math.min(100, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) : 0) + "%"; }, { passive: true });

@@ -41,6 +41,7 @@
       else if (src === "lyst") v = u.lyst ? 1 : 0;
       else if (src === "dni-akaunta") v = u.stvoreno ? Math.floor((Date.now() - u.stvoreno) / DAY) : 0;
       else if (src === "moi-pashalky") v = uniq.length;
+      else if (src === "riven") v = 0; // рахується нижче, коли вже відомі бали
       else { var p = (u.progres || {})[a.id]; if (p) { v = p.z; t = p.t; } }
       out.push({ a: a, s: { v: Math.min(v, tsil), raw: v, tsil: tsil, got: v >= tsil, date: t, p: Math.min(1, v / tsil), osobyste: true } });
     });
@@ -53,6 +54,13 @@
     out.forEach(function (x) { var b = (A.ryvni[x.a.ryven] || {}).baly || 0; max += b; if (x.s.got) { baly += b; got++; } });
     var R = A.rivni || [0], lvl = 1;
     for (var i = 0; i < R.length; i++) if (baly >= R[i]) lvl = i + 1;
+    // Досягнення за рівень: самі теж дають бали, тому перевіряємо від меншого рівня до більшого
+    out.filter(function (x) { return x.a.dzherelo === "riven"; }).sort(function (p, q) { return p.a.tsil - q.a.tsil; }).forEach(function (x) {
+      var s = x.s; s.raw = lvl; s.v = Math.min(lvl, s.tsil); s.p = Math.min(1, lvl / s.tsil); s.got = !!u && lvl >= s.tsil;
+      if (!s.got) return;
+      got++; baly += (A.ryvni[x.a.ryven] || {}).baly || 0;
+      for (var j = 0; j < R.length; j++) if (baly >= R[j]) lvl = j + 1;
+    });
     var from = R[lvl - 1] || 0, to = R[lvl] || null;
     return { spysok: out, baly: baly, max: max, got: got, vsogo: out.length, riven: lvl, vid: from, do: to, p: to ? (baly - from) / (to - from) : 1 };
   }
@@ -240,7 +248,7 @@
     }
   }
   function mountBtn() {
-    if (!apiOk) return;
+    if (!apiOk || document.documentElement.hasAttribute("data-bez-akaunta")) return;
     btn = document.createElement("button");
     btn.type = "button"; btn.className = "acc-btn";
     btn.addEventListener("click", function () { open(ya ? "ya" : "vhid"); });
@@ -398,7 +406,7 @@
       var pImia = nm && ya && nm !== ya.imia ? post({ a: "imia", token: token, imia: nm }) : Promise.resolve(null);
       pImia.then(function (q) { if (q && !q.ok) throw new Error(q.message || ""); return post({ a: "avatar", token: token, avatar: getSt() }); }).catch(function (e) { return { ok: false, message: e && e.message }; }).then(function (j) {
         save.disabled = false; save.textContent = "Зберегти аватарку";
-        if (j && j.ok && j.ya) { ya = j.ya; set("prostir-ya", JSON.stringify(ya)); emit(); drawMe(card, fresh); }
+        if (j && j.ok && j.ya) { ya = j.ya; set("prostir-ya", JSON.stringify(ya)); emit(); drawMe(card, fresh); if (!fresh && window.PASHALKY) PASHALKY.znaishov("novyi-obraz"); }
         else { var er = card.querySelector(".acc-err") || el("p", "acc-err"); er.textContent = (j && j.message) || "Не вдалося зберегти"; card.appendChild(er); }
       });
     });

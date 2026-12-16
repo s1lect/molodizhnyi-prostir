@@ -125,7 +125,23 @@
     var days; try { days = JSON.parse(get("prostir-dni")) || []; } catch (e) { days = []; }
     if (days.indexOf(kyiv) < 0) { days.push(kyiv); set("prostir-dni", JSON.stringify(days.slice(-30))); }
     if (days.length >= 3) znaishov("svii-u-doshku");
+    if (days.length >= 10) znaishov("desiat-dniv");
+    var pospil = 1, dd = new Date(kyiv + "T12:00:00Z");
+    while (pospil < 7) { dd.setUTCDate(dd.getUTCDate() - 1); if (days.indexOf(dd.toISOString().slice(0, 10)) < 0) break; pospil++; }
+    if (pospil >= 7) znaishov("tyzhden-pospil");
+    // Мандрівник: 10 різних сторінок
+    var st = location.pathname.split("/").pop() || "index.html", bachyv; try { bachyv = JSON.parse(get("prostir-storinky")) || []; } catch (e) { bachyv = []; }
+    if (bachyv.indexOf(st) < 0) { bachyv.push(st); set("prostir-storinky", JSON.stringify(bachyv)); }
+    if (bachyv.length >= 10) znaishov("mandrivnyk");
   }, 2500);
+  // 12:12 за київським часом
+  function poludne() { if (!document.hidden && new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Kyiv" }) === "12:12") znaishov("dvanadtsiat"); }
+  setTimeout(poludne, 2500); setInterval(poludne, 15000);
+  // Кам'яна витримка: хвилина без жодного руху
+  var tysha = Date.now();
+  ["pointermove", "pointerdown", "keydown", "scroll", "touchstart", "wheel", "focus"].forEach(function (n) { window.addEventListener(n, function () { tysha = Date.now(); }, { passive: true, capture: true }); });
+  document.addEventListener("visibilitychange", function () { tysha = Date.now(); });
+  var tyshaT = setInterval(function () { if (document.hidden) { tysha = Date.now(); return; } if (Date.now() - tysha >= 60000) { clearInterval(tyshaT); znaishov("kamiana-vytrymka"); } }, 2000);
 
   /* ----- Клавіатура: таємне слово і Konami ----- */
   var typed = "", kon = [], KON = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "KeyB", "KeyA"];
@@ -134,6 +150,7 @@
     if (tg === "INPUT" || tg === "TEXTAREA" || (e.target && e.target.isContentEditable)) return;
     typed = (typed + (e.key || "").toLowerCase()).slice(-12);
     if (/повір$|povir$|gjdsh$/.test(typed)) znaishov("taiemne-slovo");
+    if (/щедрик$|shchedryk$|otlhbr$/.test(typed)) znaishov("shchedryk");
     kon.push(e.code); kon = kon.slice(-10);
     if (kon.join() === KON.join()) znaishov("konami");
   });

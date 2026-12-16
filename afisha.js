@@ -32,6 +32,8 @@
     ".tk-body>.tk-z{position:absolute;right:1.1rem;top:1rem;font-size:3.4rem;line-height:1;rotate:10deg;filter:drop-shadow(0 8px 10px rgba(27,37,89,.25));transition:rotate .5s cubic-bezier(.3,1.8,.5,1),scale .5s}",
     ".tk:hover .tk-z{rotate:-8deg;scale:1.12}",
     ".tk.zn h3{padding-right:4.2rem}",
+    ".tk-f{display:block;width:100%;height:13rem;object-fit:cover;border-radius:16px;margin-bottom:1.1rem}.tk.big .tk-f{height:clamp(14rem,30vw,22rem)}.tk.past .tk-f{height:9rem}",
+    ".tk.z-foto h3{padding-right:0!important}.tk.z-foto .tk-z{display:none}",
     ".tk-bar{width:8.6rem;height:2rem;background:repeating-linear-gradient(90deg,#1B2559 0 2px,transparent 2px 5px,#1B2559 5px 6px,transparent 6px 8px,#1B2559 8px 12px,transparent 12px 14px);opacity:.8}",
     /* найближча подія: великий кольоровий квиток */
     ".tk.big .tk-main{grid-template-columns:14rem minmax(0,1fr);background:#fff}",
@@ -102,7 +104,8 @@
     loading = fetch(API + "?a=podii&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (j) { loading = null; 
       // афіша оновлюється щохвилини: перемальовуємо, лише коли щось змінилося
       if (j && j.ok) { var z = JSON.stringify(j.podii); data = j; if (z === sig) return j; sig = z; }
-      renderAll(); return j; })
+      renderAll(); try { window.dispatchEvent(new CustomEvent("afisha")); } catch (e) {}
+      return j; })
       .catch(function () { loading = null; renderAll(); });
     return loading;
   }
@@ -143,6 +146,8 @@
     m.appendChild(dt);
     var body = el("div", "tk-body");
     if (p.znak) { var zn = el("span", "tk-z", p.znak); zn.setAttribute("aria-hidden", "true"); body.appendChild(zn); }
+    var fo = p.foto && window.FOTO ? window.FOTO.img(p.foto, p.nazva) : null;
+    if (fo) { fo.className = "tk-f ft-zoom"; body.insertBefore(fo, body.firstChild); t.classList.add("z-foto"); }
     body.appendChild(el("span", "tk-k", past ? "Відбулося" : nearest ? "Найближча подія" : "Квиток на подію"));
     body.appendChild(el("h3", "", p.nazva));
     var meta = el("div", "tk-meta");
@@ -212,6 +217,7 @@
         if (!ni) {
           t.querySelector(".tk-mine span").textContent = "Ваш квиток №" + j.pryidut;
           t.classList.add("torn");
+          if (window.PASHALKY) window.PASHALKY.znaishov("idu-na-podiiu");
           if (window.PASHALKY && window.PASHALKY.toastText) window.PASHALKY.toastText("Квиток ваш! Чекаємо на «" + p.nazva + "»");
         } else t.classList.remove("torn");
         setTimeout(function () { data = null; load(); }, ni ? 50 : 1100);
@@ -253,6 +259,6 @@
     renderAll(); load();
     setInterval(function () { if (!document.hidden) { load(); } }, 60000);
   }
-  window.AFISHA = { load: load };
+  window.AFISHA = { load: load, data: function () { return data; }, kolory: COL };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

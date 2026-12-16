@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261215t11">
+<link rel="stylesheet" href="storinka.css?v=20261216b">
 <style>
   body { --bg: #0D1446; }
 
@@ -149,6 +149,7 @@
     .nav span { min-width: 8.5rem; }
   }
 </style>
+<script src="nalashtuvannia.js?v=20261216b"></script>
 </head>
 <body>
 <div class="ruh-bg" aria-hidden="true"><i style="--c:#2B3FD6;--t:22s"></i><i style="--c:#7A4BD6;--t:29s"></i><i style="--c:#FF5C8A;--t:36s"></i></div>
@@ -167,15 +168,16 @@
     <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
   </div>
 </footer>
-<script src="dani.js?v=20261215t11"></script>
-<script src="dosyagnennia.js?v=20261215t11"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t11"></script>
-<script src="pashalky.js?v=20261215t11"></script>
-<script src="akaunt.js?v=20261215t11"></script>
-<script src="menu.js?v=20261215t11"></script>
-<script src="ruh.js?v=20261215t11"></script>
-<script src="qrcode.js?v=20261215t11"></script>
-<script src="spilne.js?v=20261215t11"></script>
+<script src="dani.js?v=20261216b"></script>
+<script src="foto.js?v=20261216b"></script>
+<script src="dosyagnennia.js?v=20261216b"></script>
+<script src="dosyagnennia-znaky.js?v=20261216b"></script>
+<script src="pashalky.js?v=20261216b"></script>
+<script src="akaunt.js?v=20261216b"></script>
+<script src="menu.js?v=20261216b"></script>
+<script src="ruh.js?v=20261216b"></script>
+<script src="qrcode.js?v=20261216b"></script>
+<script src="spilne.js?v=20261216b"></script>
 <script>
 (function () {
 
@@ -314,6 +316,7 @@
       label();
     }
     function label() {
+      if (own && opened && cur + step() >= pgs.length && window.PASHALKY) PASHALKY.znaishov("hortach");
       lab.textContent = mob.matches ? "Сторінка " + (cur + 1) + " з " + pgs.length : "Сторінки " + (cur + 1) + "–" + (cur + 2) + " з " + pgs.length;
       prev.disabled = cur <= 0; next.disabled = cur + step() >= pgs.length;
     }
@@ -424,6 +427,7 @@
     btn.disabled = true; msg.textContent = "Готую картинку…";
     kartynka(u).then(function (blob) {
       btn.disabled = false; msg.textContent = "";
+      if (window.PASHALKY) PASHALKY.znaishov("foto-pasport");
       var name = "pasport-" + u.login + ".png", url = URL.createObjectURL(blob), file = null;
       try { file = new File([blob], name, { type: "image/png" }); } catch (e) {}
       S.modal("Паспорт як картинка", function (c) {
