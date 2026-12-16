@@ -190,7 +190,9 @@ function doPost(e) {
   if (d.a === "partner") return json_(zberehtyPartnera_(d.partner));
   if (d.a === "partnerVydalyty") { var pv = vydalytyRiadok_(ARK_PARTNERY, d.id); C_().remove("partnery"); return json_(pv); }
   if (d.a === "podiia") return json_(zberehtyPodiiu_(d.podiia));
-  if (d.a === "podiiaVydalyty") return json_(vydalytyRiadok_(ARK_PODII, d.id));
+  if (d.a === "halereia") return json_(zberehtyHalereiu_(d));
+  if (d.a === "nahadaty") return json_(nahadaty_());
+  if (d.a === "podiiaVydalyty") return json_(vydalytyPodiiu_(d.id));
   if (d.a === "dopysyAdmin") return json_(dopysyAdmin_());
   if (d.a === "dopysStatus") return json_(dopysStatus_(d.id, d.status));
   if (d.a === "dopysRedahuvaty") return json_(dopysRedahuvaty_(d));
@@ -551,17 +553,56 @@ function novyiParol_(acc, novyi) {
 }
 
 // ---------- АФІША ----------
-var POD_KOLONKY = ["id", "Назва", "Початок", "Кінець", "Місце", "Опис", "Значок", "Колір", "Місць", "Опубліковано", "Створено", "Фото"];
+var POD_KOLONKY = ["id", "Назва", "Початок", "Кінець", "Місце", "Опис", "Значок", "Колір", "Місць", "Опубліковано", "Створено", "Фото", "Галерея", "Як це було"];
+var ZAP_KOLONKY = ["Ключ", "Подія", "Пристрій", "Акаунт", "Коли", "Пошта для нагадування", "Нагадано"];
+var HAL_MAX = 24;
 function podiiAll_() {
   var sh = ark_(ARK_PODII, POD_KOLONKY);
   if (sh.getLastRow() < 2) return [];
   return sh.getRange(2, 1, sh.getLastRow() - 1, POD_KOLONKY.length).getValues().map(function (r, i) {
-    return { row: i + 2, id: String(r[0]), nazva: String(r[1]), pochatok: r[2] instanceof Date ? r[2].getTime() : 0, kinets: r[3] instanceof Date ? r[3].getTime() : 0,
+    return { halereia: halereia_(r[12]), pidsumok: String(r[13] || ""), row: i + 2, id: String(r[0]), nazva: String(r[1]), pochatok: r[2] instanceof Date ? r[2].getTime() : 0, kinets: r[3] instanceof Date ? r[3].getTime() : 0,
       mistse: String(r[4]), opys: String(r[5]), znak: String(r[6]), kolir: String(r[7]), mists: +r[8] || 0, publ: String(r[9]) !== "ні", foto: fotoRef_(r[11]) };
   }).filter(function (p) { return p.id; });
 }
+// Галерея події: посилання «foto:ID» через пробіл
+function halereia_(v) {
+  return (Array.isArray(v) ? v : String(v || "").split(/\s+/)).map(fotoRef_).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, HAL_MAX);
+}
+function zberehtyHalereiu_(d) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var p = podiiAll_().filter(function (x) { return x.id === String(d.id); })[0];
+    if (!p) return { ok: false, message: "Подію не знайдено" };
+    var sh = ark_(ARK_PODII, POD_KOLONKY);
+    shapky_(sh, POD_KOLONKY, 12);
+    var h = halereia_(d.halereia);
+    // прибрані з галереї фото видаляємо назовсім (обкладинку події лишаємо)
+    vydalytyFoto_(p.halereia.filter(function (x) { return h.indexOf(x) < 0 && x !== p.foto; }));
+    sh.getRange(p.row, 13, 1, 2).setValues([[h.join(" "), klitynka_(d.pidsumok, 1500)]]);
+    C_().remove("podii");
+    return { ok: true, halereia: h };
+  } finally { lock.releaseLock(); }
+}
+function vydalytyFoto_(refs) {
+  var sh = tablytsia_().getSheetByName(ARK_FOTO); if (!sh) return;
+  refs.forEach(function (x) {
+    var m = String(x).match(/^foto:([a-f0-9]{12})$/); if (!m) return;
+    var f = sh.getRange("A:A").createTextFinder(m[1]).matchEntireCell(true).findNext();
+    if (f && f.getRow() > 1) sh.deleteRow(f.getRow());
+    C_().remove("f_" + m[1]);
+  });
+}
+function vydalytyPodiiu_(id) {
+  var p = podiiAll_().filter(function (x) { return x.id === String(id); })[0], r = vydalytyRiadok_(ARK_PODII, id);
+  if (r.ok && p) vydalytyFoto_(p.halereia.filter(function (x) { return x !== p.foto; }));
+  return r;
+}
+function shapky_(sh, kol, vid) {
+  for (var i = vid; i < kol.length; i++) if (sh.getRange(1, i + 1).getValue() !== kol[i]) sh.getRange(1, i + 1).setValue(kol[i]).setFontWeight("bold");
+}
 function zapysy_() {
-  var sh = ark_(ARK_ZAPYSY, ["Ключ", "Подія", "Пристрій", "Акаунт", "Коли"]), o = {};
+  var sh = ark_(ARK_ZAPYSY, ZAP_KOLONKY), o = {};
   if (sh.getLastRow() > 1) sh.getRange(2, 2, sh.getLastRow() - 1, 3).getValues().forEach(function (r) { if (r[0]) (o[r[0]] = o[r[0]] || []).push(String(r[2] || "")); });
   return o;
 }
@@ -573,7 +614,7 @@ function podii_() {
   Object.keys(z).forEach(function (k) { z[k].forEach(function (a) { if (a) akIds[a] = 1; }); });
   var imena = {};
   if (Object.keys(akIds).length) akaunty_().forEach(function (a) { if (akIds[a.id]) imena[a.id] = { imia: a.imia, avatar: a.avatar, id: a.id }; });
-  var o = { ok: true, teper: Date.now(), podii: podiiAll_().filter(function (p) { return p.publ; }).map(function (p) {
+  var o = { ok: true, teper: Date.now(), nahaduiemo: true, podii: podiiAll_().filter(function (p) { return p.publ; }).map(function (p) {
     var list = z[p.id] || [];
     delete p.row;
     p.pryidut = list.length;
@@ -587,11 +628,15 @@ function pryidu_(d) {
   if (!prystriiOk_(d.prystrii)) return { ok: false, message: "Неправильна мітка" };
   var p = podiiAll_().filter(function (x) { return x.id === String(d.id) && x.publ; })[0];
   if (!p) return { ok: false, message: "Подію не знайдено" };
+  // пошта необов'язкова: лише щоб нагадати про цю подію; після події її стирає nahaduvannia()
+  var zPosht = d.poshta != null && !d.ni, poshta = String(d.poshta || "").trim().toLowerCase();
+  if (zPosht && poshta && !/^[a-z0-9._%+\-]{1,64}@[a-z0-9.\-]{1,120}\.[a-z]{2,15}$/.test(poshta)) return { ok: false, message: "Перевірте адресу пошти" };
+  if (zPosht && poshta && zabahato_("nahad_h", 40)) return { ok: false, message: "Забагато запитів, спробуйте за хвилину" };
   var ak = d.token ? poTokenu_(d.token) : null;
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var sh = ark_(ARK_ZAPYSY, ["Ключ", "Подія", "Пристрій", "Акаунт", "Коли"]);
+    var sh = ark_(ARK_ZAPYSY, ZAP_KOLONKY);
     var k = p.id + "|" + d.prystrii;
     var f = sh.getRange("A:A").createTextFinder(k).matchEntireCell(true).findNext();
     if (d.ni) { if (f) sh.deleteRow(f.getRow()); }
@@ -600,11 +645,64 @@ function pryidu_(d) {
       if (!f && p.mists && z.length >= p.mists) return { ok: false, message: "Усі місця вже зайняті" };
       if (!f) sh.appendRow([k, p.id, d.prystrii, ak ? ak.id : "", new Date()]);
       else if (ak) sh.getRange(f.getRow(), 4).setValue(ak.id);
+      if (zPosht) {
+        var rz = f ? f.getRow() : sh.getLastRow();
+        shapky_(sh, ZAP_KOLONKY, 5);
+        // одна адреса на одну подію лише раз, щоб нікого не засипати листами
+        if (poshta) sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues().forEach(function (r, i) { if (i + 2 !== rz && String(r[1]) === p.id && String(r[5]) === poshta) sh.getRange(i + 2, 6, 1, 2).setValues([["", ""]]); });
+        sh.getRange(rz, 6, 1, 2).setValues([[klitynka_(poshta, 190), ""]]);
+      }
     }
     C_().remove("podii");
-    return { ok: true, pryidut: (zapysy_()[p.id] || []).length };
+    return { ok: true, pryidut: (zapysy_()[p.id] || []).length, nahadaiemo: !!(zPosht && poshta) };
   } finally { lock.releaseLock(); }
 }
+// ---------- НАГАДУВАННЯ ПРО ПОДІЮ ----------
+// Запускається тригером щогодини (Apps Script → Тригери → nahaduvannia). За день до події надсилає лист тим, хто залишив пошту,
+// а після події стирає їхні адреси.
+function nahaduvannia() { ENV = "live"; return nahadaty_(); }
+function nahadaty_() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return { ok: false, message: "Зайнято" };
+  var n = 0;
+  try {
+    var sh = ark_(ARK_ZAPYSY, ZAP_KOLONKY), teper = Date.now(), hod = +Utilities.formatDate(new Date(), "Europe/Kyiv", "H"), P = {};
+    if (sh.getLastRow() < 2) return { ok: true, nadislano: 0 };
+    podiiAll_().forEach(function (p) { P[p.id] = p; });
+    shapky_(sh, ZAP_KOLONKY, 5);
+    sh.getRange(2, 1, sh.getLastRow() - 1, ZAP_KOLONKY.length).getValues().forEach(function (r, i) {
+      var poshta = String(r[5] || ""), p = P[r[1]], row = i + 2;
+      if (!poshta) return;
+      if (!p || p.pochatok < teper) { sh.getRange(row, 6, 1, 2).setValues([["", p ? r[6] : ""]]); return; }
+      // у «Нагадано» лежить час початку події: якщо її перенесли, нагадаємо ще раз
+      if (!p.publ || String(r[6]) === "t" + p.pochatok || p.pochatok - teper > 28 * 36e5 || hod < 9 || hod > 20) return;
+      if (MailApp.getRemainingDailyQuota() < 10) return;
+      try { lystNahadaty_(poshta, p); n++; } catch (x) { return; }
+      sh.getRange(row, 7).setValue("t" + p.pochatok);
+    });
+  } finally { lock.releaseLock(); }
+  return { ok: true, nadislano: n };
+}
+function html_(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }).replace(/\n/g, "<br>"); }
+function koly_(t) {
+  var d = new Date(t), M = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"], f = function (x, q) { return Utilities.formatDate(x, "Europe/Kyiv", q); };
+  var den = f(d, "yyyy-MM-dd"), kolyDen = den === f(new Date(), "yyyy-MM-dd") ? "Сьогодні" : den === f(new Date(Date.now() + 864e5), "yyyy-MM-dd") ? "Завтра" : "";
+  return { den: kolyDen, data: f(d, "d") + " " + M[+f(d, "M") - 1], hod: f(d, "HH:mm") };
+}
+function lystNahadaty_(poshta, p) {
+  var k = koly_(p.pochatok), L = "https://molodprostir.com.ua/afisha.html#podiia-" + p.id, kk = (k.den ? k.den + ", " : "") + k.data + " о " + k.hod;
+  MailApp.sendEmail({
+    to: poshta, name: "Молодіжний простір «Повір у себе»", replyTo: POSHTA || Session.getEffectiveUser().getEmail(),
+    subject: (ENV === "test" ? "[ТЕСТ] " : "") + (k.den || k.data) + " о " + k.hod + ": " + p.nazva,
+    body: "Вітаємо!\n\nВи записалися на подію «" + p.nazva + "» і просили нагадати.\n\nКоли: " + kk + "\nДе: " + (p.mistse || "Молодіжний простір «Повір у себе»") + (p.opys ? "\n\n" + p.opys : "") +
+      "\n\nЯкщо плани змінилися, скасуйте запис, щоб місце дісталося комусь іншому: " + L + "\n\nЦе єдиний лист про цю подію. Після неї ми зітремо вашу адресу. Якщо ви не записувалися, просто не зважайте на нього.",
+    htmlBody: '<div style="margin:0;padding:24px 12px;background:#EEF1FB;font-family:Arial,sans-serif;color:#1B2559"><div style="max-width:520px;margin:0 auto;background:#fff;border-radius:22px;overflow:hidden">' +
+      '<div style="background:#2B3FD6;color:#fff;padding:26px 28px"><div style="font-size:15px">Нагадуємо про подію</div><div style="font-size:27px;line-height:1.2;font-weight:bold;margin-top:8px">' + html_((p.znak ? p.znak + " " : "") + p.nazva) + '</div></div>' +
+      '<div style="background:#FFC93C;padding:16px 28px;font-size:20px;font-weight:bold">' + html_(kk) + '</div><div style="padding:22px 28px;font-size:16px;line-height:1.55"><p style="margin:0 0 14px"><b>Де:</b> ' + html_(p.mistse || "Молодіжний простір «Повір у себе»") + '</p>' + (p.opys ? '<p style="margin:0 0 18px">' + html_(p.opys) + '</p>' : "") +
+      '<p style="margin:0 0 20px"><a href="' + L + '" style="display:inline-block;background:#1B2559;color:#fff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:99px">Мій квиток</a></p><p style="margin:0;font-size:14px;color:#4A5384">Плани змінилися? Скасуйте запис на сторінці квитка, щоб місце дісталося комусь іншому. Це єдиний лист про цю подію, після неї ми зітремо вашу адресу. Якщо ви не записувалися, просто не зважайте на нього.</p></div></div></div>'
+  });
+}
+
 function zberehtyPodiiu_(p) {
   p = p || {};
   var nazva = String(p.nazva || "").trim();
@@ -616,9 +714,10 @@ function zberehtyPodiiu_(p) {
     var id = p.id || Utilities.getUuid().replace(/-/g, "").slice(0, 8);
     var f = p.id ? sh.getRange("A:A").createTextFinder(p.id).matchEntireCell(true).findNext() : null;
     var row = f ? f.getRow() : sh.getLastRow() + 1;
+    var st = f ? sh.getRange(row, 13, 1, 2).getValues()[0] : ["", ""]; // галерею змінює окрема дія
     sh.getRange(row, 1, 1, POD_KOLONKY.length).setValues([[id, klitynka_(nazva, 120), new Date(+p.pochatok), p.kinets ? new Date(+p.kinets) : "", klitynka_(p.mistse, 120),
-      klitynka_(p.opys, 2000), String(p.znak || "").slice(0, 30), String(p.kolir || "").slice(0, 12), +p.mists || "", p.publ === false ? "ні" : "так", f ? sh.getRange(row, 11).getValue() : new Date(), fotoRef_(p.foto)]]);
-    shapka_(sh, POD_KOLONKY);
+      klitynka_(p.opys, 2000), String(p.znak || "").slice(0, 30), String(p.kolir || "").slice(0, 12), +p.mists || "", p.publ === false ? "ні" : "так", f ? sh.getRange(row, 11).getValue() : new Date(), fotoRef_(p.foto), st[0], klitynka_(st[1], 1500)]]);
+    shapky_(sh, POD_KOLONKY, 11);
     C_().remove("podii");
     return { ok: true, id: id };
   } finally { lock.releaseLock(); }

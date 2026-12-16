@@ -73,6 +73,9 @@
     ".tk-ics svg{width:1.05rem;height:1.05rem;flex:none}",
     ".tk.blank .tk-main{background:#fff}.tk.blank .tk-date b{font-size:7rem}",
     ".tk.blank .tk-stub{align-content:center}.tk.blank .tk-stub b{font-family:Unbounded,'Arial Black',sans-serif;font-size:1.15rem;line-height:1.25}",
+    ".tk-nh{margin-top:1.1rem;padding:1rem 1.1rem;border-radius:18px;background:#EEF1FB}.tk-nh div{display:flex;align-items:flex-end;gap:.6rem}.tk-nh label{flex:1;min-width:0;display:grid;gap:.4rem;font-weight:700}.tk-nh input{width:100%;min-width:0;padding:.8rem 1rem;border:2px solid transparent;border-radius:14px;background:#fff;color:#1B2559;font:inherit;font-size:1rem;font-weight:500}.tk-nh input:focus{outline:0;border-color:#2B3FD6}.tk-nh p{margin:.5rem 0 0;font-size:.88rem}.tk-nh p:empty{display:none}.tk-nh b{margin-right:.8rem}.tk.big .tk-nh .tk-btn{font-size:1rem;padding:.85rem 1.2rem}",
+    ".tk-ga{display:inline-block;margin-top:1rem;text-decoration:none}.tk.past.z-hal{filter:drop-shadow(0 18px 24px rgba(13,20,70,.2));opacity:1}",
+    "@media (max-width:420px){.tk-nh div{flex-direction:column;align-items:stretch}}",
     ".tk-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}.tk-acts a{text-decoration:none;display:inline-block}",
     ".tk-acts a.alt{background:#E7EAFA;color:#1B2559}",
     "@media (max-width:1000px) and (min-width:721px){.tk.big .tk-main{grid-template-columns:10rem minmax(0,1fr)}.tk.big .tk-date b{font-size:4.4rem}}",
@@ -115,7 +118,7 @@
     var end = p.kinets || p.pochatok + 2 * 36e5;
     var body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Povir u sebe//UA", "BEGIN:VEVENT", "UID:" + p.id + "@molodprostir.com.ua", "DTSTAMP:" + dt(Date.now()),
       "DTSTART:" + dt(p.pochatok), "DTEND:" + dt(end), "SUMMARY:" + p.nazva.replace(/[,;]/g, " "), "LOCATION:" + (p.mistse || "Молодіжний простір «Повір у себе»").replace(/[,;]/g, " "),
-      "DESCRIPTION:" + (p.opys || "").replace(/\n/g, "\\n").replace(/[,;]/g, " "), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      "DESCRIPTION:" + (p.opys || "").replace(/\n/g, "\\n").replace(/[,;]/g, " "), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Завтра подія", "TRIGGER:-P1D", "END:VALARM", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Скоро подія", "TRIGGER:-PT2H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     var a = el("a"); a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar" })); a.download = "podiia-" + p.id + ".ics";
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
@@ -155,21 +158,23 @@
     meta.appendChild(when);
     if (p.mistse) { var wh = el("span"); wh.innerHTML = ic("map-pin"); wh.appendChild(document.createTextNode(p.mistse)); meta.appendChild(wh); }
     body.appendChild(meta);
-    if (p.opys) body.appendChild(el("p", "tk-o", p.opys));
+    if (past && p.pidsumok) body.appendChild(el("p", "tk-o", p.pidsumok)); else if (p.opys) body.appendChild(el("p", "tk-o", p.opys));
     if (nearest && !past) { var cd = el("div", "tk-cd"); countdown(cd, p.pochatok); body.appendChild(cd); }
     var go = el("div", "tk-go");
     if ((p.hto || []).length && window.AKAUNT) { var av = el("div", "tk-av"); p.hto.slice(0, 6).forEach(function (u) { av.appendChild(window.AKAUNT.avatar(u)); }); go.appendChild(av); }
-    var gt = el("span", "", past ? "Було " + p.pryidut + " " + pl(p.pryidut, "учасник", "учасники", "учасників") : p.pryidut ? "Уже йдуть " + p.pryidut + " " + pl(p.pryidut, "людина", "людини", "людей") + (p.mists ? " з " + p.mists : "") : "Будьте першим, хто запишеться!");
+    var gt = el("span", "", past ? (p.pryidut ? "Записалося " + p.pryidut + " " + pl(p.pryidut, "людина", "людини", "людей") : "") : p.pryidut ? "Уже йдуть " + p.pryidut + " " + pl(p.pryidut, "людина", "людини", "людей") + (p.mists ? " з " + p.mists : "") : "Будьте першим, хто запишеться!");
     go.appendChild(gt); body.appendChild(go);
     if (!past) {
       var cal = el("button", "tk-ics"); cal.type = "button"; cal.innerHTML = ic("calendar"); cal.appendChild(document.createTextNode("Додати в календар"));
       cal.addEventListener("click", function () { ics(p); }); body.appendChild(cal);
     }
+    if (!past && mine[p.id] && data && data.nahaduiemo && p.pochatok - Date.now() > 3 * 36e5) body.appendChild(nahadaty(p));
+    if (past && (p.halereia || []).length) { var ga = el("a", "tk-btn tk-ga", "Дивитися фото (" + p.halereia.length + ")"); ga.href = "halereia.html#podiia-" + p.id; body.appendChild(ga); t.classList.add("z-hal"); }
     m.appendChild(body);
     t.appendChild(m);
     var stub = el("div", "tk-stub");
-    var nWrap = el("div"); nWrap.appendChild(el("div", "tk-n", String(p.pryidut || 0))); nWrap.appendChild(el("div", "tk-nl", past ? "були" : pl(p.pryidut || 0, "йде", "йдуть", "йдуть")));
-    stub.appendChild(nWrap);
+    var nWrap = el("div"); nWrap.appendChild(el("div", "tk-n", String(p.pryidut || 0))); nWrap.appendChild(el("div", "tk-nl", past ? pl(p.pryidut || 0, "запис", "записи", "записів") : pl(p.pryidut || 0, "йде", "йдуть", "йдуть")));
+    if (!past || p.pryidut) stub.appendChild(nWrap); else stub.appendChild(el("b", "", "Відбулося"));
     if (!past) {
       var full = p.mists && p.pryidut >= p.mists;
       var b = el("button", "tk-btn", full ? "Місць немає" : "Я прийду!"); b.type = "button"; b.disabled = !!full;
@@ -188,6 +193,26 @@
       t.appendChild(mn);
     }
     return t;
+  }
+  // Лист-нагадування за день. Пошта потрібна лише для цього, після події сервер її стирає
+  function nahadaty(p) {
+    var f = el("form", "tk-nh"), N = get("prostir-nahaduvannia"); f.noValidate = true;
+    if (N[p.id]) {
+      f.appendChild(el("b", "", "Нагадаємо листом за день до події ✓")); var z = el("button", "tk-sm", "Не нагадувати"); z.type = "button"; f.appendChild(z);
+      z.addEventListener("click", function () { z.disabled = true; nadishly(""); }); var s0 = el("p"); s0.setAttribute("role", "status"); f.appendChild(s0); return f;
+    }
+    var l = el("label", "", "Нагадати листом за день?"), r = el("div"), i = el("input"), b = el("button", "tk-btn", "Нагадати"), s = el("p", "", "Адресу зітремо після події."); i.type = "email"; i.name = "poshta"; i.autocomplete = "email"; i.maxLength = 180; i.placeholder = "Ваша пошта"; b.type = "submit"; s.setAttribute("role", "status");
+    l.appendChild(i); r.appendChild(l); r.appendChild(b); f.appendChild(r); f.appendChild(s);
+    i.addEventListener("input", function () { s.textContent = "Адресу зітремо після події."; });
+    f.addEventListener("submit", function (e) { e.preventDefault(); var v = i.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { s.textContent = "Перевірте адресу: має бути схожа на imia@gmail.com"; i.focus(); return; } b.disabled = true; s.textContent = "Зберігаємо…"; nadishly(v); });
+    function nadishly(v) {
+      var token = window.AKAUNT && window.AKAUNT.token ? window.AKAUNT.token() : "", st = f.querySelector("p");
+      fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ a: "pryidu", id: p.id, prystrii: prystrii(), token: token || undefined, poshta: v }) }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.ok || (v && !j.nahadaiemo)) throw new Error((j && j.message) || "Не вдалося. Спробуйте ще раз");
+        var N = get("prostir-nahaduvannia"); if (v) N[p.id] = 1; else delete N[p.id]; set("prostir-nahaduvannia", N); f.replaceWith(nahadaty(p));
+      }).catch(function (er) { f.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); st.textContent = er && er.message && er.name !== "TypeError" ? er.message : "Немає зв'язку. Спробуйте ще раз"; });
+    }
+    return f;
   }
   // Поки подій немає: незаповнений квиток із запрошенням запропонувати свою
   function blank() {
@@ -211,6 +236,7 @@
         btn.disabled = false;
         if (!j || !j.ok) { alertBox(t, (j && j.message) || "Не вдалося. Спробуйте ще раз"); return; }
         var mine = get("prostir-kvytky");
+        if (ni) { var nh = get("prostir-nahaduvannia"); delete nh[p.id]; set("prostir-nahaduvannia", nh); }
         if (ni) delete mine[p.id]; else mine[p.id] = j.pryidut;
         set("prostir-kvytky", mine);
         p.pryidut = j.pryidut;
@@ -229,7 +255,9 @@
     t.querySelector(".tk-body").appendChild(s);
   }
   function renderAll() { hosts.forEach(render); }
-  function render(h) { draw(h); if (window.RUH) window.RUH.scan(h); else h.querySelectorAll("[data-ruh]").forEach(function (x) { x.classList.add("in"); }); }
+  function render(h) {
+    var ae = document.activeElement; if (ae && ae.tagName === "INPUT" && h.contains(ae)) { ae.addEventListener("blur", function () { setTimeout(function () { render(h); }, 400); }, { once: true }); return; } // не заважаємо, поки людина пише
+    draw(h); if (window.RUH) window.RUH.scan(h); else h.querySelectorAll("[data-ruh]").forEach(function (x) { x.classList.add("in"); }); }
   function draw(h) {
     var mode = h.getAttribute("data-afisha");
     h.innerHTML = "";

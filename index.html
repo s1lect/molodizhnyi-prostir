@@ -1061,6 +1061,7 @@
   .afisha-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2rem; }
   .afisha-k { margin: 0 0 .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .85rem; opacity: .85; }
   .afisha-all { background: #fff; color: var(--ink); }
+  .foto-all { background: var(--ink); color: #fff; } .foto-all:hover { color: var(--ink); } #foto .al-d { background: #fff; }
   .bilshe .lead { max-width: 56ch; margin: 1.2rem 0 2.4rem; }
   .kt-ban { display: grid; grid-template-columns: auto 1fr auto; gap: 1.4rem; align-items: center; margin: 0 0 1.2rem; padding: 1.4rem 1.8rem; border-radius: 30px; text-decoration: none; color: #fff;
     background: radial-gradient(30rem 16rem at 0% 0%, rgba(255, 92, 138, .55), transparent 70%), radial-gradient(30rem 16rem at 100% 100%, rgba(255, 201, 60, .45), transparent 70%), #1B2559; transition: transform .35s var(--ease, ease); }
@@ -1095,7 +1096,7 @@
     .js .intro, #replay { display: none; }
   }
 </style>
-<script src="nalashtuvannia.js?v=20261216c"></script>
+<script src="nalashtuvannia.js?v=20261216d"></script>
 </head>
 <body data-theme="cobalt">
 
@@ -1210,6 +1211,13 @@
         <a class="btn afisha-all" href="afisha.html" data-r="up">Уся афіша <span aria-hidden="true">→</span></a>
       </div>
       <div data-afisha="1" data-r="up" style="--d:.1s"></div>
+    </div>
+  </section>
+
+  <section class="block" id="foto" data-theme="sun" data-halereia-ostannia hidden>
+    <div class="wrap">
+      <div class="afisha-head"><h2>Як це було</h2><a class="btn foto-all" href="halereia.html">Усі фото</a></div>
+      <div data-album></div>
     </div>
   </section>
 
@@ -1611,8 +1619,8 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261216c"></script>
-<script src="foto.js?v=20261216c"></script>
+<script src="dani.js?v=20261216d"></script>
+<script src="foto.js?v=20261216d"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -3019,12 +3027,14 @@
   }
 })();
 </script>
-<script src="dosyagnennia.js?v=20261216c"></script>
-<script src="dosyagnennia-znaky.js?v=20261216c"></script>
-<script src="pashalky.js?v=20261216c"></script>
-<script src="akaunt.js?v=20261216c"></script>
-<script src="menu.js?v=20261216c"></script>
-<script src="lichylnyk.js?v=20261216c"></script>
-<script src="afisha.js?v=20261216c"></script>
+<script src="dosyagnennia.js?v=20261216d"></script>
+<script src="dosyagnennia-znaky.js?v=20261216d"></script>
+<script src="pashalky.js?v=20261216d"></script>
+<script src="akaunt.js?v=20261216d"></script>
+<script src="menu.js?v=20261216d"></script>
+<script src="nahaduvannia.js?v=20261216d"></script>
+<script src="lichylnyk.js?v=20261216d"></script>
+<script src="afisha.js?v=20261216d"></script>
+<script src="halereia.js?v=20261216d"></script>
 </body>
 </html>
