@@ -288,9 +288,9 @@
   .ank { margin: .7rem 0 0; display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr); gap: .35rem 1rem; font-size: .95rem; } .ank dt { color: #4A5384; } .ank dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
   @media (max-width: 640px) { .ank { grid-template-columns: 1fr; gap: 0; } .ank dd { margin-bottom: .6rem; } }
   /* оформлення для всіх */
-  .tem { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+  .tem { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1rem; margin-top: 1.2rem; }
   .tem button { display: grid; gap: .6rem; padding: .7rem .7rem .9rem; border: 2px solid #DCE2F6; border-radius: 24px; background: #fff; color: var(--ink); font-weight: 600; text-align: center; transition: transform .25s var(--ease); } .tem button:hover { transform: translateY(-3px); }
-  .tem i { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 16px; font-style: normal; font-size: 2.4rem; } .tem button[aria-pressed="true"] { border-color: var(--cobalt); background: #E9EDFF; box-shadow: inset 0 0 0 1px var(--cobalt); } .tem small { display: block; font-weight: 500; color: #4A5384; }
+  .tem canvas { display: block; width: 100%; height: 100%; } .tem i { display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 16px; font-style: normal; font-size: 2.4rem; } .tem button[aria-pressed="true"] { border-color: var(--cobalt); background: #E9EDFF; box-shadow: inset 0 0 0 1px var(--cobalt); } .tem small { display: block; font-weight: 500; color: #4A5384; }
   @media (max-width: 900px) {
     .adm { grid-template-columns: minmax(0, 1fr); }
     .side { position: sticky; z-index: 20; height: auto; gap: .7rem; padding: .7rem .8rem .6rem; overflow: visible; }
@@ -1307,7 +1307,34 @@ $("login").hidden = false; $("adm").classList.add("bez"); $("side").hidden = tru
   }
 
   /* ----- Оформлення для всіх ----- */
-  var TEMY = [["auto", "За порою року", "Саме змінюється", "🗓️", "conic-gradient(from 45deg,#8FE0C6 0 25%,#FFC93C 0 50%,#E8793A 0 75%,#8496FF 0)"], ["zvychaina", "Звичайне", "Без прикрас", "✨", "#2B3FD6"], ["rizdvo", "Різдво", "Сніг і гірлянда", "❄️", "linear-gradient(135deg,#1B2FB0,#8496FF)"], ["vesna", "Весна", "Пелюстки", "🌸", "linear-gradient(135deg,#17805F,#FFB3C8)"], ["lito", "Літо", "Сонячні іскри", "☀️", "linear-gradient(135deg,#0877B8,#FFC93C)"], ["osin", "Осінь", "Листопад", "🍁", "linear-gradient(135deg,#93381A,#FFB347)"], ["ukraina", "Україна", "Прапорці й стрічки", "💛", "linear-gradient(180deg,#0057B8 50%,#FFD700 50%)"], ["nich", "Зоряна ніч", "Зорі мерехтять", "🌙", "linear-gradient(135deg,#140F4A,#5A3FC0)"]];
+  var TEMY = [
+    ["auto", "За порою року", "Саме змінюється", "🗓️", "conic-gradient(from 45deg,#8FE0C6 0 25%,#FFC93C 0 50%,#E8793A 0 75%,#8496FF 0)"],
+    ["zvychaina", "Звичайне", "Без прикрас", "✨", "linear-gradient(135deg,#2B3FD6,#4B60F2)"],
+    ["rizdvo", "Різдво", "Вертепна зоря над засніженим селом", "❄️", "#2B3FD6"],
+    ["vesna", "Весна", "Сад у цвіту й метелики", "🌸", "#17705A"],
+    ["lito", "Літо", "Море, вітрильник і чайки", "☀️", "#0A6FAE"],
+    ["osin", "Осінь", "Золоті пагорби, журавлі летять", "🍁", "#8F3A1C"],
+    ["ukraina", "Україна", "Пшениця гойдається, лелеки в небі", "💛", "#0057B8"],
+    ["nich", "Зоряна ніч", "Сузір'я оживають від дотику", "🌙", "#2A1F7A"],
+    ["kosmos", "Космос", "Ракета, планети й космонавт", "🚀", "#4A1780"],
+    ["okean", "Підводний світ", "Медузи сяють, рибки тікають від курсора", "🪼", "#055C78"],
+    ["siaivo", "Північне сяйво", "Небо переливається над озером", "🌌", "#0C4A55"],
+    ["neon", "Неонове місто", "Вогні, вивіски й захід сонця", "🌆", "#4A0F73"],
+    ["soniakhy", "Соняхи", "Квіти повертаються за курсором", "🌻", "#14618C"],
+    ["petrykivka", "Петриківка", "Розпис сам розквітає на лаку", "🌺", "#A3142F"],
+    ["karpaty", "Карпати", "Світанок, туман і полонина", "⛰️", "#3F4785"],
+    ["lis", "Чарівний ліс", "Світлячки й гриби, що сяють", "🍄", "#0F5A49"],
+    ["piksel", "Піксельна гра", "Кіт біжить і збирає монетки", "👾", "#4B2CA8"],
+    ["sviato", "Свято", "Диско-куля, кульки й танці", "🎈", "#A51A58"]];
+  // мініатюри — справжні сцени з sceny.js; під курсором вони оживають
+  function temMini(box) {
+    function go() {
+      var ch = [].slice.call(box.querySelectorAll("button")), tyk = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      (function dali() { var b = ch.shift(); if (!b) return; if (window.SCENY.je(b.dataset.t)) { var c = document.createElement("canvas"), m = window.SCENY.maliuk(c, b.dataset.t, 400, 300); if (m) { var i = b.querySelector("i"); i.textContent = ""; i.appendChild(c); if (!tyk) { b.addEventListener("pointerenter", m.hraty); b.addEventListener("pointerleave", m.stop); } } } setTimeout(dali, 20); })();
+    }
+    if (window.SCENY) return go();
+    var s = document.createElement("script"); s.src = "sceny.js?v=20261216m"; s.onload = go; document.head.appendChild(s);
+  }
   function loadNal() {
     var box = $("tem"); box.innerHTML = "";
     TEMY.forEach(function (t) {
@@ -1315,6 +1342,7 @@ $("login").hidden = false; $("adm").classList.add("bez"); $("side").hidden = tru
       b.addEventListener("click", function () { call({ a: "nalasht", kliuch: "tema", znach: t[0] }).then(function (j) { if (!j || !j.ok) throw 0; paint(t[0]); try { localStorage.setItem("prostir-tema-vsim", t[0]); localStorage.removeItem("prostir-tema"); } catch (e) {} toast("Оформлення «" + t[1] + "» увімкнено для всіх ✓"); }).catch(function () { toast("Не вдалося зберегти"); }); });
       box.appendChild(b);
     });
+    temMini(box);
     function paint(v) { box.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === v)); }); }
     fetch(API + "?a=nalasht&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) paint(j.tema); }).catch(function () {});
   }
