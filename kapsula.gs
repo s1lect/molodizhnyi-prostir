@@ -1193,7 +1193,7 @@ function zberehtyPartnera_(b) {
 // ---------- НАЛАШТУВАННЯ САЙТУ ----------
 // Оформлення, яке бачать усі, хто не вибрав собі інше
 var ARK_NALASHT = "Налаштування";
-var TEMY = ["auto", "zvychaina", "rizdvo", "vesna", "lito", "osin", "ukraina", "nich"];
+var TEMY = ["auto", "zvychaina", "rizdvo", "vesna", "lito", "osin", "ukraina", "nich", "kosmos", "okean", "siaivo", "neon", "soniakhy", "petrykivka", "karpaty", "lis", "piksel", "sviato"];
 function nalasht_() {
   var c = C_().get("nalasht");
   if (c) return JSON.parse(c);
