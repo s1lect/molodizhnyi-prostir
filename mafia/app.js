@@ -36,7 +36,10 @@
     if (CFG.kartynky) home.querySelectorAll(".rl svg").forEach(function (s, i) { s.outerHTML = art(["civ", "maf", "don", "cop", "doc"][i], 1); });
     home.querySelectorAll("[data-new]").forEach(function (b) { b.addEventListener("click", function () { pered(ZV.kod(), true); }); });
     var fm = home.querySelector(".h-join"); fm.addEventListener("submit", function (e) { e.preventDefault(); var v = fm.kod.value.trim(), m = v.match(/[?&]r=([A-Za-z0-9]+)/), c = chyst(m ? m[1] : v); if (c.length !== 6) { home.querySelector(".h-err").textContent = T.badCode; fm.kod.focus(); return; } pered(c, false); });
-    var r = chyst(q.get("r")); if (r.length === 6) pered(r, !!ls("mafia-stil-" + r));
+    var r = chyst(q.get("r")); if (r.length === 6) {
+      // стіл цієї кімнати збережено тут: отже, ведучий повернувся. Якщо він уже відкритий у сусідній вкладці, ця вкладка заходить як гравець
+      var moia = !!staryi(r), L = navigator.locks; if (moia && L && L.query) L.query().then(function (x) { pered(r, !x.held.some(function (h) { return h.name === "mafia-" + r; })); }, function () { pered(r, true); }); else pered(r, moia);
+    }
   }
   function chyst(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12); }
 
@@ -91,7 +94,7 @@
   function stil(s) {
     if (G.kl) { G.kl.close(); G.kl = null; } var ya = G.s = s || HRA.nova(G.code), my = "h" + ZV.id(4);
     s = ya; s.host = { id: my, pid: G.pid, name: G.im, peer: G.peer.id, cam: G.md.cam, mic: G.micOn, on: true }; s.players.forEach(function (p) { p.on = false; }); G.myId = my; G.ist = [];
-    var H = { why: "", taken: function (ms) { if (ms > 25000) { chekaty(T.taken); G.hub.close(); return true; } return false; }, err: function () { if (!$(".kim")) chekaty(T.netErr); },
+    var H = { why: "", taken: function (ms) { if (ms > 25000) { chekaty(T.taken); G.hub.close(); return true; } return false; }, err: function () { if ($(".che")) chekaty(T.netErr); },
       open: function () { nechekaty(); zmina(); },
       hello: function (m, c) {
         if (typeof m.pid !== "string" || typeof m.peer !== "string" || !/^[\w-]{4,60}$/.test(m.peer)) return null;
@@ -111,7 +114,8 @@
       gone: function (id) { var p = HRA.g(s, id); if (p) { p.on = false; p.off = Date.now(); zmina(); setTimeout(function () { if (s.phase === "lobby" && !p.on && s.players.indexOf(p) >= 0 && G.s === s) { s.players.splice(s.players.indexOf(p), 1); zmina(); } }, 15000); } },
       change: function () { zmina(); }
     };
-    G.hub = new ZV.Hub(G.code, H); kimEkran();
+    if (navigator.locks && !G.zamok) navigator.locks.request("mafia-" + G.code, function () { return new Promise(function (r) { G.zamok = r; }); });
+    kimEkran(); chekaty(T.connecting); G.hub = new ZV.Hub(G.code, H);
   }
   var zt = 0;
   function zmina() {
@@ -125,7 +129,7 @@
   function nazad() { var x = G.ist.pop(); if (!x) return; var z = JSON.parse(x).s, s = G.s, on = {}; s.players.forEach(function (p) { on[p.id] = p; }); Object.keys(s).forEach(function (k) { if (k !== "players" && k !== "host" && k !== "step") s[k] = z[k]; }); s.step++; z.players.forEach(function (p) { var o = on[p.id]; if (o) ["alive", "role", "out", "seen", "n"].forEach(function (k) { o[k] = p[k]; }); }); if (s.timer) s.timer.end = Date.now() + s.timer.dur; zmina(); }
   function peredaty(id) { // інший гравець стає ведучим
     var s = G.s, p = HRA.g(s, id); if (!p || !p.on || s.phase !== "lobby") return; var z = JSON.parse(JSON.stringify(s)); z.players = z.players.filter(function (x) { return x.id !== id; }); z.players.push({ id: "p" + ZV.id(4), pid: G.pid, name: s.host.name, alive: true, peer: G.peer.id, on: false });
-    G.hub.send(id, { t: "become", s: z }); var h = G.hub; G.hub = G.s = null; ls("mafia-stil-" + G.code, null); chekaty(T.connecting); setTimeout(function () { h.close(); setTimeout(zaity, 2500); }, 700);
+    G.hub.send(id, { t: "become", s: z }); var h = G.hub; G.hub = G.s = null; if (G.zamok) { G.zamok(); G.zamok = null; } ls("mafia-stil-" + G.code, null); chekaty(T.connecting); setTimeout(function () { h.close(); setTimeout(zaity, 2500); }, 700);
   }
   // --- я гравець ---
   function zaity() {
@@ -143,6 +147,7 @@
     root.innerHTML = '<main class="kim"><header class="up"><a class="lg" href="https://molodprostir.com.ua/" target="_blank" rel="noopener" title="Повір у себе">' + LOGO + '</a><div class="ti"><h1></h1><span></span></div><span class="tm" hidden></span><button class="kn" type="button" data-inv>' + I.link + '<span class="kd">' + G.code + '</span></button><button class="kn" type="button" data-lang>' + (lang === "en" ? "УКР" : "EN") + '</button></header><section class="stil"><div class="sit"></div></section><nav class="dk"></nav></main>';
     G.tiles = {}; G.son = ""; $("[data-inv]").onclick = zaprosyty; $("[data-lang]").onclick = function () { mova(lang === "en" ? "uk" : "en"); };
     if (!G.ro) { G.ro = 1; window.addEventListener("resize", function () { rozklad(); }); setInterval(hodynnyk, 250); document.addEventListener("keydown", function (e) { if (e.code === "Space" && G.s && (document.activeElement === document.body || !document.activeElement) && !document.querySelector(".vk")) { e.preventDefault(); var b = $("[data-next]"); if (b && !b.disabled) b.click(); } }); }
+    if (window.ResizeObserver) { if (G.rob) G.rob.disconnect(); G.rob = new ResizeObserver(function () { requestAnimationFrame(rozklad); }); G.rob.observe($(".sit")); }
     dok(); if (G.v) onov(G.v, 1);
   }
   function mova(l) { lang = l; T = TXT[l]; document.documentElement.lang = l; var pp = location.pathname.replace(/en\/(index\.html)?$/, "").replace(/index\.html$/, "") + (l === "en" ? "en/" : ""); try { history.replaceState(null, "", pp + location.search); } catch (e) {} document.title = T.t; var v = G.v; kimEkran(); if (v) onov(v, 1); }
