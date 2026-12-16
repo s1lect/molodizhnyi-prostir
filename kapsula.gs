@@ -114,7 +114,8 @@ function json_(o) {
 // Безпечний текст для клітинки: не дає перетворити лист на формулу
 function klitynka_(s, max) {
   s = String(s || "").trim().slice(0, max);
-  return /^[=+\-@]/.test(s) ? "'" + s : s;
+  // номер телефону з нулем попереду теж лишаємо текстом, інакше таблиця відкине нуль
+  return /^([=+\-@]|0\d)/.test(s) ? "'" + s : s;
 }
 
 // Публічний стан: скільки листів і якого типу. Тексти видно тільки після відкриття.
@@ -122,6 +123,7 @@ function doGet(e) {
   ENV = e && e.parameter && e.parameter.env === "test" ? "test" : "live";
   var a = e && e.parameter && e.parameter.a;
   if (a === "foto") return json_(foto_(e.parameter.id));
+  if (a === "vidhuky") return json_(vidhuky_());
   if (a === "nalasht") return json_(nalasht_());
   if (a === "partnery") return json_(partnery_());
   if (a === "podii") return json_(podii_());
@@ -149,6 +151,8 @@ function doPost(e) {
   var d = {};
   try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false, message: "Неправильний запит" }); }
   ENV = d.env === "test" ? "test" : "live";
+  if (d.a === "vidhuk") return json_(novyiVidhuk_(d));
+  if (d.a === "anketa") return json_(novaAnketa_(d));
   if (d.a === "pryidu") return json_(pryidu_(d));
   if (d.a === "dopys") return json_(novyiDopys_(d));
   if (d.a === "serdechko") return json_(serdechko_(d.prystrii, d.id));
@@ -175,6 +179,11 @@ function doPost(e) {
   if (d.a === "status" && STATUSY.indexOf(d.status) >= 0) return json_(zminyty_(d.id, 8, d.status));
   if (d.a === "zbulosia" && ZBULOSIA.indexOf(d.zbulosia) >= 0) return json_(zminyty_(d.id, 9, d.zbulosia));
   if (d.a === "progres") return json_(progres_(d.id, d.znach, d.vidkryto, d.ruchne));
+  if (d.a === "zvernennia") return json_({ ok: true, vidhuky: vidhukyAll_(), propozytsii: anketyAll_() });
+  if (d.a === "vidhukStatus") return json_(zvStatus_(ARK_VIDHUKY, 3, VIDH_STATUSY, d.id, d.status));
+  if (d.a === "anketaStatus") return json_(zvStatus_(ARK_PROPOZYTSII, 3, ANK_STATUSY, d.id, d.status));
+  if (d.a === "vidhukVydalyty") { var vv = vydalytyRiadok_(ARK_VIDHUKY, d.id); C_().remove("vidhuky"); return json_(vv); }
+  if (d.a === "anketaVydalyty") return json_(vydalytyRiadok_(ARK_PROPOZYTSII, d.id));
   if (d.a === "foto") return json_(zberehtyFoto_(d.dani));
   if (d.a === "nalasht") return json_(zberehtyNalasht_(d.kliuch, d.znach));
   if (d.a === "partneryAdmin") return json_({ ok: true, partnery: partneryAll_() });
@@ -1101,4 +1110,89 @@ function zberehtyNalasht_(k, v) {
   sh.getRange(f ? f.getRow() : sh.getLastRow() + 1, 1, 1, 2).setValues([[k, v]]);
   C_().remove("nalasht");
   return { ok: true };
+}
+
+// ---------- ВІДГУКИ Й ПРОПОЗИЦІЇ АКТИВНОСТЕЙ ----------
+// Форма «Скажіть, що думаєте» на головній і анкета «Пропозиція активності» (anketa.html).
+var ARK_VIDHUKY = "Відгуки", ARK_PROPOZYTSII = "Пропозиції активностей";
+var VIDH_KOLONKY = ["id", "Коли", "Статус", "Тип", "Настрій", "Повідомлення", "Ім'я", "Контакт", "Можна показати", "Акаунт"];
+var VIDH_TYPY = ["Відгук", "Порада", "Побажання"];
+var VIDH_STATUSY = ["нове", "прочитано", "на сайті"], ANK_STATUSY = ["нове", "прочитано", "у роботі", "втілено"];
+function zabahato_(k, max) {
+  var c = C_(), n = +(c.get(k) || 0); if (n >= max) return true;
+  c.put(k, String(n + 1), 60); return false;
+}
+function zvIstLyst_(tema, riadky) {
+  try {
+    MailApp.sendEmail({ to: POSHTA || Session.getEffectiveUser().getEmail(), name: "Молодіжний простір", subject: (ENV === "test" ? "[ТЕСТ] " : "") + tema,
+      body: riadky.filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ": " + r[1]; }).join("\n") + "\n\nУсі відгуки й пропозиції: " + (ENV === "test" ? ADMIN_TEST : ADMIN) + "#vkladka=vidhuky" });
+  } catch (x) {}
+}
+function novyiVidhuk_(d) {
+  if (d._honey) return { ok: true };
+  var tekst = String(d.tekst || "").trim();
+  if (tekst.length < 5) return { ok: false, message: "Напишіть, будь ласка, хоча б кілька слів" };
+  if (zabahato_("vidh_h", 40)) return { ok: false, message: "Забагато повідомлень за хвилину, спробуйте трохи згодом" };
+  var ak = d.token ? poTokenu_(d.token) : null, typ = VIDH_TYPY.indexOf(d.typ) >= 0 ? d.typ : "Відгук", nastrii = Math.max(0, Math.min(5, Math.round(+d.nastrii || 0)));
+  var id = Utilities.getUuid().replace(/-/g, "").slice(0, 10);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    ark_(ARK_VIDHUKY, VIDH_KOLONKY).appendRow([id, new Date(), "нове", typ, nastrii || "", klitynka_(tekst, 3000), klitynka_(d.imia, 60), klitynka_(d.kontakt, 150), d.mozhna ? "так" : "ні", ak ? ak.id : ""]);
+  } finally { lock.releaseLock(); }
+  zvIstLyst_("Новий відгук із сайту: " + typ, [["Тип", typ], ["Настрій", nastrii ? nastrii + " з 5" : ""], ["Повідомлення", tekst], ["Ім'я", d.imia], ["Контакт", d.kontakt], ["Можна показати на сайті", d.mozhna ? "так" : "ні"]]);
+  return { ok: true, id: id };
+}
+function vidhukyAll_() {
+  var sh = ark_(ARK_VIDHUKY, VIDH_KOLONKY);
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, VIDH_KOLONKY.length).getValues().map(function (r) {
+    return { id: String(r[0]), koly: r[1] instanceof Date ? r[1].getTime() : 0, status: String(r[2] || "нове"), typ: String(r[3]), nastrii: +r[4] || 0, tekst: String(r[5]), imia: String(r[6]), kontakt: String(r[7]), mozhna: String(r[8]) === "так" };
+  }).filter(function (x) { return x.id; }).sort(function (a, b) { return b.koly - a.koly; });
+}
+// На сайті видно лише ті відгуки, які автор дозволив показати, а адмін схвалив. Контакт не віддаємо ніколи.
+function vidhuky_() {
+  var c = C_().get("vidhuky"); if (c) return JSON.parse(c);
+  var o = { ok: true, vidhuky: vidhukyAll_().filter(function (x) { return x.status === "на сайті" && x.mozhna; }).slice(0, 12).map(function (x) { return { id: x.id, koly: x.koly, typ: x.typ, nastrii: x.nastrii, tekst: x.tekst.slice(0, 600), imia: x.imia }; }) };
+  C_().put("vidhuky", JSON.stringify(o), 60);
+  return o;
+}
+function zvStatus_(arkush, kol, dozvoleni, id, status) {
+  if (dozvoleni.indexOf(status) < 0) return { ok: false, message: "Невідомий статус" };
+  var sh = tablytsia_().getSheetByName(arkush), f = sh && sh.getRange("A:A").createTextFinder(String(id || "-")).matchEntireCell(true).findNext();
+  if (!f || f.getRow() < 2) return { ok: false, message: "Не знайдено" };
+  if (status === "на сайті" && String(sh.getRange(f.getRow(), 9).getValue()) !== "так") return { ok: false, message: "Автор не дозволив показувати цей відгук" };
+  sh.getRange(f.getRow(), kol).setValue(status); C_().remove("vidhuky");
+  return { ok: true };
+}
+// Анкета: кожне запитання стає окремою колонкою. Нові запитання додаються в кінець таблиці.
+function novaAnketa_(d) {
+  if (d._honey) return { ok: true };
+  if (d.forma !== "propozytsiia") return { ok: false, message: "Невідома анкета" };
+  var polia = Array.isArray(d.polia) ? d.polia.slice(0, 40) : [];
+  if (polia.filter(function (p) { return p && String(p[1] || "").trim(); }).length < 3) return { ok: false, message: "Анкета порожня" };
+  if (zabahato_("ank_h", 30)) return { ok: false, message: "Забагато анкет за хвилину, спробуйте трохи згодом" };
+  var id = Utilities.getUuid().replace(/-/g, "").slice(0, 10), lock = LockService.getScriptLock(), riadky = [];
+  lock.waitLock(20000);
+  try {
+    var sh = ark_(ARK_PROPOZYTSII, ["id", "Коли", "Статус"]), sha = sh.getRange(1, 1, 1, Math.max(3, sh.getLastColumn())).getValues()[0].map(String), r = [id, new Date(), "нове"];
+    polia.forEach(function (p) {
+      var k = String((p && p[0]) || "").trim().slice(0, 150), i; if (!k || ["id", "Коли", "Статус"].indexOf(k) >= 0) return;
+      i = sha.indexOf(k);
+      if (i < 0) { if (sha.length >= 26) return; i = sha.length; sha.push(k); sh.getRange(1, i + 1).setValue(klitynka_(k, 150)).setFontWeight("bold"); }
+      r[i] = klitynka_(p[1], 3000); riadky.push([k, String(p[1] || "").slice(0, 3000)]);
+    });
+    for (var j = 0; j < r.length; j++) if (r[j] == null) r[j] = "";
+    sh.appendRow(r);
+  } finally { lock.releaseLock(); }
+  zvIstLyst_("Нова пропозиція активності із сайту", riadky);
+  return { ok: true, id: id };
+}
+function anketyAll_() {
+  var sh = ark_(ARK_PROPOZYTSII, ["id", "Коли", "Статус"]);
+  if (sh.getLastRow() < 2) return [];
+  var v = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues(), sha = v.shift().map(String);
+  return v.filter(function (r) { return r[0]; }).map(function (r) {
+    var p = []; for (var i = 3; i < sha.length; i++) if (String(r[i]).trim()) p.push([sha[i], String(r[i])]);
+    return { id: String(r[0]), koly: r[1] instanceof Date ? r[1].getTime() : 0, status: String(r[2] || "нове"), polia: p };
+  }).sort(function (a, b) { return b.koly - a.koly; });
 }
