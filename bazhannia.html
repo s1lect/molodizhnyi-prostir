@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261215t11">
+<link rel="stylesheet" href="storinka.css?v=20261216b">
 <style>
   body { --bg: #FFF8E8; }
 
@@ -57,6 +57,7 @@
   .gift:hover::before { transform: scale(1.6); }
   .gift .em { position: relative; z-index: 1; display: inline-block; font-size: 3rem; line-height: 1; transition: transform .5s cubic-bezier(.3, 1.8, .5, 1); }
   .gift:hover .em { transform: scale(1.2) rotate(-10deg); }
+  .gift-f { position: relative; z-index: 1; display: block; width: calc(100% + 2rem); max-width: none; margin: -1rem -1rem 0; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; }
   .gift h3 { position: relative; font-size: 1.18rem; margin-top: .4rem; }
   .gift p { position: relative; margin: 0; font-size: .95rem; opacity: .8; flex: 1; }
   .gift .bar { height: 12px; border-radius: 999px; background: rgba(27, 37, 89, .08); overflow: hidden; margin-top: .7rem; }
@@ -81,6 +82,7 @@
   @media (max-width: 560px) { .bz { grid-template-columns: 1fr; } }
 
 </style>
+<script src="nalashtuvannia.js?v=20261216b"></script>
 </head>
 <body>
 <div class="ruh-bg" aria-hidden="true"><i style="--c:#FFE27A;--t:22s"></i><i style="--c:#FFC6D6;--t:29s"></i><i style="--c:#DAF767;--t:36s"></i></div>
@@ -116,14 +118,15 @@
     <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
   </div>
 </footer>
-<script src="dani.js?v=20261215t11"></script>
-<script src="dosyagnennia.js?v=20261215t11"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t11"></script>
-<script src="pashalky.js?v=20261215t11"></script>
-<script src="akaunt.js?v=20261215t11"></script>
-<script src="menu.js?v=20261215t11"></script>
-<script src="ruh.js?v=20261215t11"></script>
-<script src="spilne.js?v=20261215t11"></script>
+<script src="dani.js?v=20261216b"></script>
+<script src="foto.js?v=20261216b"></script>
+<script src="dosyagnennia.js?v=20261216b"></script>
+<script src="dosyagnennia-znaky.js?v=20261216b"></script>
+<script src="pashalky.js?v=20261216b"></script>
+<script src="akaunt.js?v=20261216b"></script>
+<script src="menu.js?v=20261216b"></script>
+<script src="ruh.js?v=20261216b"></script>
+<script src="spilne.js?v=20261216b"></script>
 <script>
 (function () {
 
@@ -175,7 +178,8 @@
       c.style.setProperty("--c", COLS[i % COLS.length]);
       c.style.setProperty("--p", Math.min(1, x.ye / x.treba).toFixed(3));
       if (done) c.appendChild(el("span", "stamp", "Є! ✓"));
-      c.appendChild(el("span", "em", x.znak || "🎁"));
+      var fo = x.foto ? FOTO.img(x.foto, x.nazva) : null;
+      if (fo) { fo.className = "gift-f ft-zoom"; c.appendChild(fo); } else c.appendChild(el("span", "em", x.znak || "🎁"));
       c.appendChild(el("h3", "", x.nazva));
       c.appendChild(el("p", "", x.opys || ""));
       var bar = el("div", "bar"); bar.appendChild(el("i")); c.appendChild(bar);

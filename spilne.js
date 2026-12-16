@@ -10,7 +10,17 @@
     var tk = window.AKAUNT && window.AKAUNT.token ? window.AKAUNT.token() : "";
     if (tk && !body.token) body.token = tk;
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json(); }).catch(function () { return { ok: false, message: "Немає зв'язку. Перевірте інтернет" }; });
+      .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) zarahuvaty(body, j); return j; }).catch(function () { return { ok: false, message: "Немає зв'язку. Перевірте інтернет" }; });
+  }
+  // Завдання сайту, які виконуються, щойно сервер прийняв дію
+  function zarahuvaty(b, j) {
+    var P = window.PASHALKY; if (!P) return;
+    if (b.a === "dopys") P.znaishov(b.typ === "podyaka" ? "vdiachne-sertse" : "na-doshtsi");
+    if (b.a === "test") P.znaishov("khto-ia");
+    if (b.a === "serdechko" && j.je) {
+      var n = 1; try { n = (+localStorage.getItem("prostir-serdechka") || 0) + 1; localStorage.setItem("prostir-serdechka", n); } catch (e) {}
+      if (n >= 5) P.znaishov("shchedre-sertse");
+    }
   }
   function get(a, extra) {
     if (!apiOk) return Promise.resolve(null);
@@ -74,15 +84,17 @@
         var k = field(f, typ === "podyaka" ? "Кому" : "Категорія", "kat", "text", { max: 30 }); k.value = x.kat || "";
         var v = field(f, "Підпис", "vid", "text", { max: 60 }); v.value = x.vid || "";
         var ct = typ === "podyaka" ? null : field(f, "Контакт", "kontakt", "text", { max: 120 }); if (ct) ct.value = x.kontakt || "";
+        var ft = window.FOTO && typ !== "podyaka" ? window.FOTO.pole({ label: "Фото до оголошення", znach: x.foto, post: adminPost }) : null; if (ft) f.appendChild(ft);
         var sb = el("button", "btn", "Зберегти зміни"); sb.type = "submit"; f.appendChild(sb);
         var st = el("p", "status"); f.appendChild(st);
         f.addEventListener("submit", function (e) {
           e.preventDefault(); sb.disabled = true; st.textContent = "Зберігаю…";
-          var u = { a: "dopysRedahuvaty", id: x.id, tekst: t.value.trim(), kat: k.value.trim(), vid: v.value.trim(), kontakt: ct ? ct.value.trim() : (x.kontakt || "") };
+          if (ft && ft.hasAttribute("aria-busy")) { sb.disabled = false; st.textContent = "Зачекайте, фото ще зберігається"; return; }
+          var u = { a: "dopysRedahuvaty", foto: ft ? ft.znach() : undefined, id: x.id, tekst: t.value.trim(), kat: k.value.trim(), vid: v.value.trim(), kontakt: ct ? ct.value.trim() : (x.kontakt || "") };
           adminPost(u).then(function (j) {
             sb.disabled = false;
             if (!j || !j.ok) { st.textContent = (j && j.message) || "Не вдалося зберегти"; return; }
-            x.tekst = u.tekst; x.kat = u.kat; x.vid = u.vid; x.kontakt = u.kontakt; close(); onChange("edit");
+            x.tekst = u.tekst; x.kat = u.kat; x.vid = u.vid; x.kontakt = u.kontakt; if (ft) x.foto = u.foto; close(); onChange("edit");
           });
         });
         c.appendChild(f);

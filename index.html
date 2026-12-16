@@ -665,6 +665,7 @@
   .xmas-btn[aria-pressed="true"] i { background: #fff; color: var(--cobalt); }
   .xmas-btn[aria-pressed="true"] i svg { animation: spin 7s linear infinite; }
   html.calm .xmas-btn { display: none; }
+  .top .calm-btn, .top .xmas-btn { display: none; } /* тепер це в налаштуваннях */
   #snow { position: fixed; inset: 0; z-index: 45; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
   #snow.on { opacity: 1; }
   html.calm #snow { display: none; }
@@ -1055,6 +1056,7 @@
     .js .intro, #replay { display: none; }
   }
 </style>
+<script src="nalashtuvannia.js?v=20261216b"></script>
 </head>
 <body data-theme="cobalt">
 
@@ -1559,7 +1561,8 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261215t11"></script>
+<script src="dani.js?v=20261216b"></script>
+<script src="foto.js?v=20261216b"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -2362,14 +2365,9 @@
     xToast.classList.add("on");
     toastT = setTimeout(function () { xToast.classList.remove("on"); }, 3600);
   }
-  var SEASON = (function () { var d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 14); })();
-  function xPref() { try { return localStorage.getItem("xmas"); } catch (e) { return null; } }
   function wantXmas() {
     if (root.classList.contains("calm")) return false;
-    var p = xPref();
-    if (p === "1") return true;
-    if (p === "0") return false;
-    return SEASON && !rm.matches;
+    return window.TEMA.zaraz() === "rizdvo" && !rm.matches; // тему вибирають у налаштуваннях (nalashtuvannia.js)
   }
   function syncXmas() {
     var on = wantXmas();
@@ -2380,11 +2378,8 @@
   }
   [xBtn, calmBtn].forEach(function (b) { b.insertAdjacentHTML("beforeend", CAP); });
   document.querySelectorAll(".card-wrap").forEach(function (w) { w.insertAdjacentHTML("beforeend", CAP); });
-  xBtn.addEventListener("click", function () {
-    var on = !root.classList.contains("xmas");
-    try { localStorage.setItem("xmas", on ? "1" : "0"); } catch (e) {}
-    if (syncXmas()) xmasToast();
-  });
+  window.addEventListener("tema", syncXmas);
+  window.addEventListener("tema-vybir", function (e) { if (e.detail === "rizdvo" && !calm()) xmasToast(); });
   if (syncXmas()) {
     var greeted = false;
     try { greeted = sessionStorage.getItem("xmas-hi") === "1"; sessionStorage.setItem("xmas-hi", "1"); } catch (e) {}
@@ -2982,12 +2977,12 @@
   }
 })();
 </script>
-<script src="dosyagnennia.js?v=20261215t11"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t11"></script>
-<script src="pashalky.js?v=20261215t11"></script>
-<script src="akaunt.js?v=20261215t11"></script>
-<script src="menu.js?v=20261215t11"></script>
-<script src="lichylnyk.js?v=20261215t11"></script>
-<script src="afisha.js?v=20261215t11"></script>
+<script src="dosyagnennia.js?v=20261216b"></script>
+<script src="dosyagnennia-znaky.js?v=20261216b"></script>
+<script src="pashalky.js?v=20261216b"></script>
+<script src="akaunt.js?v=20261216b"></script>
+<script src="menu.js?v=20261216b"></script>
+<script src="lichylnyk.js?v=20261216b"></script>
+<script src="afisha.js?v=20261216b"></script>
 </body>
 </html>

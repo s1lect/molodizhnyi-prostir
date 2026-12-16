@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261215t11">
+<link rel="stylesheet" href="storinka.css?v=20261216b">
 <style>
   body { --bg: #F2F4FF; }
 
@@ -70,6 +70,10 @@
   .logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   .logo-c { display: grid; place-items: center; min-height: 8rem; padding: 1rem; border-radius: 22px; background: #fff; text-align: center; font-weight: 600; }
   .logo-c img { max-height: 4.5rem; object-fit: contain; }
+  .logo-c.pov { align-content: start; justify-items: start; gap: .35rem; text-align: left; text-decoration: none; color: inherit; }
+  .logo-c.pov img { width: 100%; height: 8rem; max-height: none; margin-bottom: .4rem; object-fit: contain; border-radius: 14px; background: #F4F6FF; }
+  .logo-c.pov b { font-family: var(--display); font-size: 1rem; line-height: 1.25; }
+  .logo-c.pov span { font-weight: 400; font-size: .92rem; opacity: .8; }
   .logo-c.ph { border: 3px dashed rgba(27, 37, 89, .2); background: transparent; color: rgba(27, 37, 89, .55); }
   .cta { margin-top: clamp(3rem, 7vw, 5rem); padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: 30px; background: var(--ink); color: #fff; display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
   .cta h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
@@ -78,6 +82,7 @@
   @media (max-width: 480px) { .stats { gap: .6rem; } .stat { padding: 1rem; } .ways, .logos { grid-template-columns: 1fr; } .pt-hero .corners { width: 9rem; height: 9rem; opacity: .35; } }
 
 </style>
+<script src="nalashtuvannia.js?v=20261216b"></script>
 </head>
 <body>
 <div class="ruh-bg" aria-hidden="true"><i style="--c:#C9D2FF;--t:22s"></i><i style="--c:#DAF767;--t:29s"></i><i style="--c:#FFE6A3;--t:36s"></i></div>
@@ -132,22 +137,36 @@
     <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
   </div>
 </footer>
-<script src="dani.js?v=20261215t11"></script>
-<script src="dosyagnennia.js?v=20261215t11"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t11"></script>
-<script src="pashalky.js?v=20261215t11"></script>
-<script src="akaunt.js?v=20261215t11"></script>
-<script src="menu.js?v=20261215t11"></script>
-<script src="ruh.js?v=20261215t11"></script>
-<script src="spilne.js?v=20261215t11"></script>
+<script src="dani.js?v=20261216b"></script>
+<script src="foto.js?v=20261216b"></script>
+<script src="dosyagnennia.js?v=20261216b"></script>
+<script src="dosyagnennia-znaky.js?v=20261216b"></script>
+<script src="pashalky.js?v=20261216b"></script>
+<script src="akaunt.js?v=20261216b"></script>
+<script src="menu.js?v=20261216b"></script>
+<script src="ruh.js?v=20261216b"></script>
+<script src="spilne.js?v=20261216b"></script>
 <script>
 (function () {
 
   var el = S.el, D = S.D;
   var logos = document.getElementById("logos");
-  var P = (D.partnery || []).filter(function (p) { return p && p.nazva; });
-  P.forEach(function (p) { var a = el(p.posylannia ? "a" : "div", "logo-c"); if (p.posylannia) { a.href = p.posylannia; a.target = "_blank"; a.rel = "noopener"; } if (p.logo) { var i = el("img"); i.src = p.logo; i.alt = p.nazva; a.appendChild(i); } else a.textContent = p.nazva; logos.appendChild(a); });
-  for (var k = P.length; k < 4; k++) { var ph = el("div", "logo-c ph", k === P.length ? "Тут може бути ваш логотип" : "Місце для партнера"); logos.appendChild(ph); }
+  var P0 = (D.partnery || []).filter(function (p) { return p && p.nazva; });
+  function partnery(P) {
+    logos.innerHTML = "";
+    P.forEach(function (p) {
+      var a = el(p.posylannia ? "a" : "div", "logo-c" + (p.opys || p.foto ? " pov" : ""));
+      if (p.posylannia) { a.href = p.posylannia; a.target = "_blank"; a.rel = "noopener"; }
+      var i = p.foto ? FOTO.img(p.foto, "") : null; if (!i && p.logo) { i = el("img"); i.src = p.logo; i.alt = ""; }
+      if (i) a.appendChild(i);
+      a.appendChild(el("b", "", p.nazva)); if (p.opys) a.appendChild(el("span", "", p.opys));
+      logos.appendChild(a);
+    });
+    for (var k = P.length; k < Math.max(4, Math.ceil(P.length / 4) * 4); k++) logos.appendChild(el("div", "logo-c ph", k === P.length ? "Тут може бути ваш логотип" : "Місце для партнера"));
+  }
+  partnery(P0);
+  // партнери, яких адмін додав в адмінці
+  S.get("partnery").then(function (j) { if (j && j.ok && j.partnery.length) partnery(j.partnery.concat(P0)); });
   var cb = document.getElementById("cbtns");
   if (D.email) { var m = el("a", "btn lime", "Написати листа"); m.href = "mailto:" + D.email + "?subject=" + encodeURIComponent("Партнерство з молодіжним простором"); cb.appendChild(m); document.getElementById("mail").href = m.href; }
   if (D.facebook) { var fb = el("a", "btn ghost", "Facebook"); fb.href = D.facebook; fb.target = "_blank"; fb.rel = "noopener"; cb.appendChild(fb); }

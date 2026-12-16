@@ -55,18 +55,22 @@ window.DOSYAGNENNIA = {
   //     "lyst"           лист людини пройшов перевірку й лежить у капсулі
   //     "dni-akaunta"    скільки днів людина з нами (від реєстрації)
   //     "moi-pashalky"   скільки пасхалок людина знайшла сама
+  //     "riven"          рівень людини на сайті (tsil: який саме)
   //     "admin"          (типово) адмін відмічає в адмінці → «Учасники»
+  // de: сторінка, де це можна зробити (показується в «Що зробити далі» у профілі)
+  // Нагорода за рівень: стільки балів адмін додає людині в рейтинг учасників простору
+  nahoroda: { riven: 10, baly: 2 },
   osobysti: [
     { id: "novachok", nazva: "Новачок", opys: "Створити акаунт на сайті простору.", ryven: "bronza", dzherelo: "reiestratsiia", znak: "user-plus" },
     { id: "u-komandi", nazva: "Свій у команді", opys: "Стати частиною команди простору.", ryven: "zoloto", dzherelo: "komanda", znak: "shield-check" },
-    { id: "miy-lyst", nazva: "Мій лист у капсулі", opys: "Написати лист у капсулу часу, увійшовши в акаунт, і пройти перевірку.", ryven: "sriblo", dzherelo: "lyst", znak: "mail" },
+    { id: "miy-lyst", nazva: "Мій лист у капсулі", opys: "Написати лист у капсулу часу, увійшовши в акаунт, і пройти перевірку.", ryven: "sriblo", dzherelo: "lyst", de: "index.html#kapsula", znak: "mail" },
     { id: "tyzhden-z-namy", nazva: "Тиждень з нами", opys: "7 днів з акаунтом на сайті.", ryven: "bronza", dzherelo: "dni-akaunta", tsil: 7, odynytsi: ["день", "дні", "днів"], znak: "calendar-heart" },
     { id: "starozhyl", nazva: "Старожил", opys: "100 днів з акаунтом на сайті.", ryven: "zoloto", dzherelo: "dni-akaunta", tsil: 100, odynytsi: ["день", "дні", "днів"], znak: "hourglass" },
-    { id: "shukach", nazva: "Шукач", opys: "Самому знайти 5 пасхалок сайту.", ryven: "sriblo", dzherelo: "moi-pashalky", tsil: 5, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "search" },
-    { id: "slidopyt", nazva: "Слідопит", opys: "Самому знайти 11 пасхалок сайту.", ryven: "zoloto", dzherelo: "moi-pashalky", tsil: 11, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "scan-search" },
-    { id: "absolut", nazva: "Абсолют", opys: "Самому знайти всі 22 пасхалки сайту.", ryven: "legenda", dzherelo: "moi-pashalky", tsil: 22, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "crown" },
-    { id: "persha-podiia", nazva: "Перша подія", opys: "Прийти на першу подію простору.", ryven: "bronza", znak: "footprints" },
-    { id: "chastyi-hist", nazva: "Частий гість", opys: "Відвідати 5 подій простору.", ryven: "sriblo", tsil: 5, odynytsi: ["подія", "події", "подій"], znak: "calendar-days" },
+    { id: "shukach", nazva: "Шукач", opys: "Самому знайти 5 пасхалок сайту.", ryven: "sriblo", dzherelo: "moi-pashalky", tsil: 5, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], de: "index.html", znak: "search" },
+    { id: "slidopyt", nazva: "Слідопит", opys: "Самому знайти 11 пасхалок сайту.", ryven: "zoloto", dzherelo: "moi-pashalky", tsil: 11, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], de: "index.html", znak: "scan-search" },
+    { id: "absolut", nazva: "Абсолют", opys: "Самому знайти 22 пасхалки сайту.", ryven: "legenda", dzherelo: "moi-pashalky", tsil: 22, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "crown" },
+    { id: "persha-podiia", nazva: "Перша подія", opys: "Прийти на першу подію простору.", ryven: "bronza", de: "afisha.html", znak: "footprints" },
+    { id: "chastyi-hist", nazva: "Частий гість", opys: "Відвідати 5 подій простору.", ryven: "sriblo", tsil: 5, odynytsi: ["подія", "події", "подій"], de: "afisha.html", znak: "calendar-days" },
     { id: "zavsidnyk", nazva: "Завсідник", opys: "Відвідати 20 подій простору.", ryven: "zoloto", tsil: 20, odynytsi: ["подія", "події", "подій"], znak: "flame" },
     { id: "lehenda-prostoru", nazva: "Легенда простору", opys: "Відвідати 50 подій простору.", ryven: "legenda", tsil: 50, odynytsi: ["подія", "події", "подій"], znak: "trophy" },
     { id: "volonter", nazva: "Волонтер", opys: "Взяти участь у волонтерській акції простору.", ryven: "sriblo", znak: "hand-helping" },
@@ -76,6 +80,11 @@ window.DOSYAGNENNIA = {
     { id: "nastavnyk", nazva: "Наставник", opys: "Привести в простір 3 друзів.", ryven: "sriblo", tsil: 3, odynytsi: ["друг", "друзі", "друзів"], znak: "users" },
     { id: "mediazirka", nazva: "Медіазірка", opys: "Ваше фото, відео чи допис з'явилися в соцмережах простору.", ryven: "bronza", znak: "camera" },
     { id: "pomichnyk", nazva: "Права рука", opys: "Допомогти команді підготувати 3 події.", ryven: "sriblo", tsil: 3, odynytsi: ["подія", "події", "подій"], znak: "hand-heart" },
+    { id: "misiats-z-namy", nazva: "Місяць разом", opys: "30 днів з акаунтом на сайті.", ryven: "sriblo", dzherelo: "dni-akaunta", tsil: 30, odynytsi: ["день", "дні", "днів"], znak: "calendar-heart" },
+    { id: "rik-z-namy", nazva: "Рік у просторі", opys: "365 днів з акаунтом на сайті.", ryven: "legenda", dzherelo: "dni-akaunta", tsil: 365, odynytsi: ["день", "дні", "днів"], sekret: true, znak: "cake" },
+    { id: "piatyi-riven", nazva: "Пів шляху", opys: "Досягти 5 рівня.", ryven: "sriblo", dzherelo: "riven", tsil: 5, odynytsi: ["рівень", "рівні", "рівнів"], znak: "flame" },
+    { id: "desiatyi-riven", nazva: "Десятка!", opys: "Досягти 10 рівня. За нього +2 бали в рейтингу учасників простору.", ryven: "platyna", dzherelo: "riven", tsil: 10, odynytsi: ["рівень", "рівні", "рівнів"], znak: "trophy" },
+    { id: "usi-skarby", nazva: "Хранитель таємниць", opys: "Самому знайти всі 41 пасхалку сайту.", ryven: "legenda", dzherelo: "moi-pashalky", tsil: 41, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], sekret: true, znak: "crown" },
     { id: "heroi-roku", nazva: "Герой року", opys: "Найактивніша людина року за рішенням команди простору.", ryven: "legenda", sekret: true, znak: "award" }
   ],
 
@@ -155,21 +164,21 @@ window.DOSYAGNENNIA = {
     { id: "tysiacha-hostei", nazva: "Тисяча гостей", opys: "Сайт відвідали з 1000 різних пристроїв.", ryven: "zoloto", kat: "sait", dzherelo: "vidviduvachi", tsil: 1000, odynytsi: ["пристрій", "пристрої", "пристроїв"], znak: "globe-2" },
     { id: "nashestia", nazva: "Нашестя", opys: "Сайт відвідали з 5000 різних пристроїв.", ryven: "legenda", kat: "sait", dzherelo: "vidviduvachi", tsil: 5000, odynytsi: ["пристрій", "пристрої", "пристроїв"], znak: "rocket" },
     { id: "pivdorohy", nazva: "Слідопити", opys: "Відвідувачі знайшли половину пасхалок сайту.", ryven: "zoloto", kat: "sait", dzherelo: "pashalky", tsil: 11, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "search" },
-    { id: "vse-znaideno", nazva: "Нічого не сховається", opys: "Відвідувачі знайшли всі пасхалки сайту.", ryven: "legenda", kat: "sait", dzherelo: "pashalky", tsil: 22, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "crown" },
+    { id: "vse-znaideno", nazva: "Нічого не сховається", opys: "Відвідувачі знайшли 22 різні пасхалки сайту.", ryven: "legenda", kat: "sait", dzherelo: "pashalky", tsil: 22, odynytsi: ["пасхалка", "пасхалки", "пасхалок"], znak: "crown" },
 
     // ---------- ПАСХАЛКИ (шукайте на сайті) ----------
-    { id: "dzen", nazva: "Дзен", opys: "Увімкнути спокійний режим.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Іноді хочеться тиші.", znak: "leaf" },
-    { id: "snizhnyi-vykhor", nazva: "Сніговий вихор", opys: "Увімкнути Різдво і 30 разів розкидати сніг клацаннями.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Зима любить, коли з нею граються.", znak: "snowflake" },
+    { id: "dzen", nazva: "Дзен", opys: "Увімкнути спокійний режим.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Іноді хочеться тиші.", de: "index.html", znak: "leaf" },
+    { id: "snizhnyi-vykhor", nazva: "Сніговий вихор", opys: "Увімкнути Різдво і 30 разів розкидати сніг клацаннями.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Зима любить, коли з нею граються.", de: "index.html", znak: "snowflake" },
     { id: "do-dna", nazva: "До самого дна", opys: "Догортати сайт до самого низу.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Що там, у самому низу?", znak: "arrow-down-to-line" },
     { id: "myslyvets", nazva: "Мисливець за досягненнями", opys: "Відкрити сторінку досягнень.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Ви вже майже тут.", znak: "medal" },
     { id: "soniachnyi-udar", nazva: "Сонячний удар", opys: "Клацнути по великому сонцю на головній 7 разів поспіль.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Сонце любить увагу.", znak: "sun" },
     { id: "zlovy-zirku", nazva: "Злови зірку", opys: "Клацнути по рожевій зірці на головній.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Загадай бажання.", znak: "star" },
-    { id: "kinoman", nazva: "Кіноман", opys: "Подивитися трейлер на початку сайту до кінця, не пропускаючи.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Кнопка «Пропустити» не для всіх.", znak: "film" },
-    { id: "znaiu-vsikh", nazva: "Знаю всіх в обличчя", opys: "Відкрити профіль кожного в команді.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Познайомтеся з кожним.", znak: "contact" },
+    { id: "kinoman", nazva: "Кіноман", opys: "Подивитися трейлер на початку сайту до кінця, не пропускаючи.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Кнопка «Пропустити» не для всіх.", de: "index.html", znak: "film" },
+    { id: "znaiu-vsikh", nazva: "Знаю всіх в обличчя", opys: "Відкрити профіль кожного в команді.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Познайомтеся з кожним.", de: "index.html#komanda", znak: "contact" },
     { id: "povir-u-sebe", nazva: "Повір у себе!", opys: "Тричі клацнути по великому написі «повір у себе» внизу сайту.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Внизу є гасло, яке хочеться торкнутися.", znak: "zap" },
     { id: "ne-terpytsia", nazva: "Не терпиться", opys: "Спробувати відкрити капсулу часу раніше: 5 разів клацнути по ній.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Капсула відкривається через рік. Але раптом?", znak: "lock-keyhole" },
-    { id: "lyst-sobi", nazva: "Лист собі", opys: "Надіслати лист у капсулу часу.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Майбутнє чекає на ваш лист.", znak: "send" },
-    { id: "holos-molodi", nazva: "Голос молоді", opys: "Надіслати відгук через форму на сайті.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Скажіть, що думаєте.", znak: "message-square-heart" },
+    { id: "lyst-sobi", nazva: "Лист собі", opys: "Надіслати лист у капсулу часу.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Майбутнє чекає на ваш лист.", de: "index.html#kapsula", znak: "send" },
+    { id: "holos-molodi", nazva: "Голос молоді", opys: "Надіслати відгук через форму на сайті.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Скажіть, що думаєте.", de: "index.html#vidhuky", znak: "message-square-heart" },
     { id: "konspekt", nazva: "Конспект", opys: "Скопіювати текст із сайту.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Щось варто записати.", znak: "clipboard-copy" },
     { id: "taiemne-slovo", nazva: "Таємне слово", opys: "Набрати на клавіатурі слово «повір».", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Головне слово простору можна просто набрати.", znak: "key-round" },
     { id: "konami", nazva: "Старий геймер", opys: "Ввести код Konami: ↑ ↑ ↓ ↓ ← → ← → B A.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Класика відеоігор.", znak: "gamepad-2" },
@@ -179,7 +188,28 @@ window.DOSYAGNENNIA = {
     { id: "rannia-ptashka", nazva: "Рання пташка", opys: "Зайти на сайт між п'ятою і сьомою ранку.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Хто рано встає…", znak: "sunrise" },
     { id: "svii-u-doshku", nazva: "Свій у дошку", opys: "Заходити на сайт у 3 різні дні.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Повертайтеся до нас.", znak: "calendar-heart" },
     { id: "sviatkovyi-hist", nazva: "Святковий гість", opys: "Зайти на сайт на Різдво, Новий рік або День Незалежності.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Особливі дні — особливі гості.", znak: "gift" },
-    { id: "vsevydiuche-oko", nazva: "Всевидюче око", opys: "Самому знайти 10 пасхалок сайту.", ryven: "legenda", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Шукайте все.", znak: "eye" }
+    { id: "vsevydiuche-oko", nazva: "Всевидюче око", opys: "Самому знайти 10 пасхалок сайту.", ryven: "legenda", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Шукайте все.", znak: "eye" },
+
+    // ---------- ЗАВДАННЯ Й НОВІ ПАСХАЛКИ (грудень 2026) ----------
+    { id: "vdiachne-sertse", nazva: "Вдячне серце", opys: "Написати подяку на стіну подяк.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Комусь точно варто сказати «дякую».", de: "stina.html", znak: "heart" },
+    { id: "shchedre-sertse", nazva: "Щедре серце", opys: "Поставити 5 сердечок чужим подякам.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Підтримайте добрі слова інших.", de: "stina.html", znak: "heart" },
+    { id: "idu-na-podiiu", nazva: "Я прийду!", opys: "Відірвати квиток на подію в афіші.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Квиток сам себе не відірве.", de: "afisha.html", znak: "calendar-check" },
+    { id: "na-doshtsi", nazva: "Голос громади", opys: "Повісити оголошення на дошку.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", pidkazka: "На дошці завжди є вільна кнопка.", de: "doshka.html", znak: "megaphone" },
+    { id: "khto-ia", nazva: "Хто я?", opys: "Пройти тест «Хто ти в просторі?» до кінця.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "10 питань про вас.", de: "khto-ty.html", znak: "sparkles" },
+    { id: "knyholiub", nazva: "Книголюб", opys: "Дочитати статтю в Медіакутку до останнього рядка.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Найцікавіше часто в кінці.", de: "media.html", znak: "book-open" },
+    { id: "novyi-obraz", nazva: "Новий образ", opys: "Змінити свою аватарку.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Час оновити стиль.", de: "pasport.html", znak: "palette" },
+    { id: "tyzhden-pospil", nazva: "Сім днів поспіль", opys: "Заходити на сайт 7 днів поспіль.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Не пропустіть жодного дня.", znak: "flame" },
+    { id: "desiat-dniv", nazva: "Постійний гість", opys: "Заходити на сайт у 10 різних днів.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", pidkazka: "Заходьте частіше.", znak: "calendar-days" },
+    { id: "meloman", nazva: "Меломан", opys: "Слухати музику сайту 3 хвилини.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "У цього сайту є голос.", znak: "music" },
+    { id: "khameleon", nazva: "Хамелеон", opys: "Приміряти 5 різних оформлень сайту.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Сайт уміє переодягатися.", znak: "palette" },
+    { id: "mandrivnyk", nazva: "Мандрівник", opys: "Побувати на 10 різних сторінках сайту.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Меню довше, ніж здається.", znak: "globe" },
+    { id: "hortach", nazva: "До останньої сторінки", opys: "Догортати паспорт до кінця.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "У паспорта є остання сторінка.", znak: "book-open" },
+    { id: "foto-pasport", nazva: "Фото на пам'ять", opys: "Зберегти свій паспорт як фото.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Паспорт теж любить камеру.", znak: "camera" },
+    { id: "viialo", nazva: "Повне віяло", opys: "Торкнутися всіх чотирьох квитків у віялі афіші.", ryven: "bronza", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Чотири квитки чекають на дотик.", znak: "calendar-check" },
+    { id: "u-maibutnie", nazva: "Мандрівник у часі", opys: "Перегорнути календар подій на рік уперед.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "А що буде за рік?", znak: "hourglass" },
+    { id: "dvanadtsiat", nazva: "12:12", opys: "Бути на сайті рівно о 12:12.", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Загадайте бажання, коли цифри збіжаться.", znak: "timer" },
+    { id: "kamiana-vytrymka", nazva: "Кам'яна витримка", opys: "Цілу хвилину нічого не чіпати.", ryven: "sriblo", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Іноді найкраща дія — нічого не робити.", znak: "hourglass" },
+    { id: "shchedryk", nazva: "Щедрик, щедрик", opys: "Набрати на клавіатурі слово «щедрик».", ryven: "zoloto", kat: "pashalky", dzherelo: "pashalka", sekret: true, pidkazka: "Леонтович знає це слово.", znak: "music" }
   ]
 };
 

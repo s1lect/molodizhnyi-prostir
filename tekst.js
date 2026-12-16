@@ -1,12 +1,13 @@
 /* Простий безпечний формат статей для Медіакутка:
    ## Підзаголовок   **жирний**   *курсив*   - пункт списку   > цитата
-   [текст](https://посилання)   ![підпис](https://картинка)   порожній рядок = новий абзац */
+   [текст](https://посилання)   ![підпис](https://картинка або foto:ID)   порожній рядок = новий абзац */
 (function () {
   "use strict";
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function safeUrl(u) { u = String(u || "").trim(); return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : ""; }
   function inline(s) {
     s = esc(s);
+    s = s.replace(/!\[([^\]]*)\]\(foto:([a-f0-9]{12})\)/g, function (m, alt, id) { return '<figure><img class="ft-zoom" data-foto="' + id + '" alt="' + alt + '">' + (alt ? "<figcaption>" + alt + "</figcaption>" : "") + "</figure>"; });
     s = s.replace(/!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)/g, function (m, alt, u) { u = safeUrl(u.replace(/&amp;/g, "&")); return u ? '<figure><img src="' + esc(u) + '" alt="' + alt + '" loading="lazy">' + (alt ? "<figcaption>" + alt + "</figcaption>" : "") + "</figure>" : ""; });
     s = s.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, function (m, t, u) { u = safeUrl(u.replace(/&amp;/g, "&")); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + "</a>" : t; });
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
