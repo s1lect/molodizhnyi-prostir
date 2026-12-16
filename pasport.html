@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261216e">
+<link rel="stylesheet" href="storinka.css?v=20261216f">
 <style>
   body { --bg: #0D1446; }
 
@@ -156,7 +156,7 @@
     .nav span { min-width: 8.5rem; }
   }
 </style>
-<script src="nalashtuvannia.js?v=20261216e"></script>
+<script src="nalashtuvannia.js?v=20261216f"></script>
 </head>
 <body>
 <div class="ruh-bg" aria-hidden="true"><i style="--c:#2B3FD6;--t:22s"></i><i style="--c:#7A4BD6;--t:29s"></i><i style="--c:#FF5C8A;--t:36s"></i></div>
@@ -175,17 +175,17 @@
     <span style="display:flex;gap:1.4rem;flex-wrap:wrap"><a href="privatnist.html">Конфіденційність</a><a href="index.html">← На головну</a></span>
   </div>
 </footer>
-<script src="dani.js?v=20261216e"></script>
-<script src="foto.js?v=20261216e"></script>
-<script src="dosyagnennia.js?v=20261216e"></script>
-<script src="dosyagnennia-znaky.js?v=20261216e"></script>
-<script src="pashalky.js?v=20261216e"></script>
-<script src="akaunt.js?v=20261216e"></script>
-<script src="menu.js?v=20261216e"></script>
-<script src="nahaduvannia.js?v=20261216e"></script>
-<script src="ruh.js?v=20261216e"></script>
-<script src="qrcode.js?v=20261216e"></script>
-<script src="spilne.js?v=20261216e"></script>
+<script src="dani.js?v=20261216f"></script>
+<script src="foto.js?v=20261216f"></script>
+<script src="dosyagnennia.js?v=20261216f"></script>
+<script src="dosyagnennia-znaky.js?v=20261216f"></script>
+<script src="pashalky.js?v=20261216f"></script>
+<script src="akaunt.js?v=20261216f"></script>
+<script src="menu.js?v=20261216f"></script>
+<script src="nahaduvannia.js?v=20261216f"></script>
+<script src="ruh.js?v=20261216f"></script>
+<script src="qrcode.js?v=20261216f"></script>
+<script src="spilne.js?v=20261216f"></script>
 <script>
 (function () {
 
@@ -239,11 +239,11 @@
     if (o) f(o.rol ? "Команда простору" : "Роль", o.rol || "Команда простору", "rol");
     f("Номер паспорта", nomer(u));
     f("Учасник з", dt(u.stvoreno));
-    var rk = el("div", "f"); rk.appendChild(el("small", "", "Звання")); rk.appendChild(el("span", "ps-rank", "★ " + AK.zvannia(st.riven))); fs.appendChild(rk);
+    var rk = el("div", "f"); rk.appendChild(el("small", "", "Звання")); rk.appendChild(el("span", "ps-rank", "★ " + st.zvannia)); fs.appendChild(rk);
     id.appendChild(fs); p.appendChild(id);
     var lv = el("div", "ps-lv");
     lv.innerHTML = '<div class="row"><span>Рівень ' + st.riven + "</span><span>" + st.baly + " " + S.pl(st.baly, "бал", "бали", "балів") + '</span></div><div class="ps-bar"><i style="width:' + Math.round(st.p * 100) + '%"></i></div>';
-    lv.appendChild(el("small", "", st.do ? "До звання «" + AK.zvannia(st.riven + 1) + "» ще " + (st.do - st.baly) + " " + S.pl(st.do - st.baly, "бал", "бали", "балів") : "Найвище звання простору!"));
+    lv.appendChild(el("small", "", st.do ? "До звання «" + AK.zvannia(st.riven + 1) + "» ще " + (st.do - st.baly) + " " + S.pl(st.do - st.baly, "бал", "бали", "балів") : st.pochesnyi ? "Почесний рівень простору" : "Найвище звання простору!"));
     p.appendChild(lv);
     var typ = typOf(own);
     if (own) {
@@ -409,7 +409,7 @@
       t("Учасник з", x, y, "500 25" + GT, gray); t(dt(u.stvoreno), x, y + 38, D7 + 28 + UB, INK, 480);
       // рівень
       g.fillStyle = "#E7EAFA"; rr(110, 782, 860, 136, 26); g.fill();
-      t("★ " + AK.zvannia(st.riven) + ", рівень " + st.riven, 142, 834, D7 + 30 + UB, INK, 560);
+      t("★ " + st.zvannia + ", рівень " + st.riven, 142, 834, D7 + 30 + UB, INK, 560);
       g.textAlign = "right"; t(st.baly + " " + S.pl(st.baly, "бал", "бали", "балів"), 938, 834, "700 30" + GT, INK); g.textAlign = "left";
       g.fillStyle = "rgba(27,37,89,.14)"; rr(142, 862, 796, 22, 11); g.fill();
       var bg = g.createLinearGradient(142, 0, 938, 0); bg.addColorStop(0, "#FFC93C"); bg.addColorStop(1, "#FF5C8A"); g.fillStyle = bg; rr(142, 862, Math.max(22, 796 * st.p), 22, 11); g.fill();

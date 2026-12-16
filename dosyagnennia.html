@@ -181,6 +181,7 @@
   .lad li i { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; margin: 0 auto; border-radius: 50%; background: rgba(255, 255, 255, .1); font-style: normal; font-weight: 800; font-size: .75rem; }
   .lad li.done i { background: var(--lime); color: var(--ink); }
   .lad li.cur { background: rgba(218, 247, 103, .14); border-color: var(--lime); box-shadow: 0 0 24px -8px rgba(218, 247, 103, .7); }
+  .lad li.po { min-width: 8.2rem; } .lad li.po i { width: auto; min-width: 1.7rem; max-width: 3.4rem; border-radius: 99px; }
   .lad li.cur::after { content: "Ви тут"; position: absolute; top: -.6rem; left: 50%; transform: translateX(-50%); padding: .05rem .5rem; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: .62rem; font-weight: 800; white-space: nowrap; }
   .prof .ch-av { display: inline-flex; align-items: center; gap: .4rem; margin-top: .7rem; margin-left: .5rem; border: 0; border-radius: 999px; padding: .35rem .85rem; background: rgba(255, 255, 255, .12); color: #fff; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
   .views { display: flex; gap: .4rem; padding: .35rem; margin: 0 0 2.2rem; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); width: max-content; max-width: 100%; overflow-x: auto; }
@@ -307,7 +308,7 @@
   @keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
   @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 </style>
-<script src="nalashtuvannia.js?v=20261216e"></script>
+<script src="nalashtuvannia.js?v=20261216f"></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -395,15 +396,15 @@
   </footer>
 </div>
 
-<script src="dani.js?v=20261216e"></script>
-<script src="foto.js?v=20261216e"></script>
-<script src="dosyagnennia.js?v=20261216e"></script>
-<script src="dosyagnennia-znaky.js?v=20261216e"></script>
-<script src="pashalky.js?v=20261216e"></script>
-<script src="akaunt.js?v=20261216e"></script>
-<script src="menu.js?v=20261216e"></script>
-<script src="nahaduvannia.js?v=20261216e"></script>
-<script src="lichylnyk.js?v=20261216e"></script>
+<script src="dani.js?v=20261216f"></script>
+<script src="foto.js?v=20261216f"></script>
+<script src="dosyagnennia.js?v=20261216f"></script>
+<script src="dosyagnennia-znaky.js?v=20261216f"></script>
+<script src="pashalky.js?v=20261216f"></script>
+<script src="akaunt.js?v=20261216f"></script>
+<script src="menu.js?v=20261216f"></script>
+<script src="nahaduvannia.js?v=20261216f"></script>
+<script src="lichylnyk.js?v=20261216f"></script>
 <script>
 (function () {
   var D = window.DANI || {}, A = window.DOSYAGNENNIA, Z = window.ZNAKY || {};
@@ -654,7 +655,7 @@
     var st = AK.stanOsoby(u);
     var pr = el("div", "prof");
     var ring = el("div", "ring"); ring.style.setProperty("--p", st.p.toFixed(3));
-    ring.appendChild(AK.avatar(u)); ring.appendChild(el("span", "lvl", "Рівень " + st.riven + " · " + AK.zvannia(st.riven)));
+    ring.appendChild(AK.avatar(u)); ring.appendChild(el("span", "lvl", "Рівень " + st.riven + (st.pochesnyi ? "" : " · " + st.zvannia)));
     pr.appendChild(ring);
     var t = el("div"); t.appendChild(el("h2", "", u.imia)); t.appendChild(el("p", "lg-n", "@" + u.login + (u.stvoreno ? " · з нами з " + day(u.stvoreno) : "")));
     if (u.komanda) t.appendChild(el("span", "tm", "✓ " + AK.posada(u)));
@@ -667,17 +668,18 @@
     });
     pr.appendChild(ps);
     var nx = el("div", "nxt"), bar = el("div", "bar"), bi = el("i"); bi.style.setProperty("--p", st.p.toFixed(3)); bar.appendChild(bi); nx.appendChild(bar);
-    var bt = el("div", "bar-t"); bt.appendChild(el("span", "", "Рівень " + st.riven + " · " + AK.zvannia(st.riven))); bt.appendChild(el("span", "", st.do ? "до звання «" + AK.zvannia(st.riven + 1) + "»: ще " + (st.do - st.baly) + " " + pl(st.do - st.baly, "бал", "бали", "балів") : "Найвище звання!"));
+    var bt = el("div", "bar-t"); bt.appendChild(el("span", "", "Рівень " + st.riven + " · " + st.zvannia)); bt.appendChild(el("span", "", st.do ? "до звання «" + AK.zvannia(st.riven + 1) + "»: ще " + (st.do - st.baly) + " " + pl(st.do - st.baly, "бал", "бали", "балів") : st.pochesnyi ? "Почесний рівень" : "Найвище звання!"));
     nx.appendChild(bt); pr.appendChild(nx);
     box.appendChild(pr);
     box.appendChild(zavdannia(st));
     var lad = el("section", "ladder"); lad.appendChild(el("h3", "", "Шкала звань"));
     var lu = el("ol", "lad");
     (A.rivni || []).forEach(function (thr, i) {
-      var li = el("li", (i + 1 < st.riven ? "done" : "") + (i + 1 === st.riven ? " cur done" : ""));
+      var li = el("li", (i + 1 < st.rivenBaly || (st.pochesnyi && i + 1 === st.rivenBaly) ? "done" : "") + (!st.pochesnyi && i + 1 === st.riven ? " cur done" : ""));
       li.appendChild(el("i", "", String(i + 1))); li.appendChild(el("b", "", AK.ZVANNIA[i] || "")); li.appendChild(el("span", "", num(thr) + " " + pl(thr, "бал", "бали", "балів")));
       lu.appendChild(li);
     });
+    if (st.pochesnyi) { var lp = el("li", "cur done po"); lp.appendChild(el("i", "", String(st.riven))); lp.appendChild(el("b", "", st.zvannia)); lp.appendChild(el("span", "", "почесний")); lu.appendChild(lp); }
     lad.appendChild(lu); box.appendChild(lad);
     setTimeout(function () { var c = lu.querySelector(".cur"); if (c) lu.scrollLeft = c.offsetLeft - lu.clientWidth / 2 + c.clientWidth / 2; }, 50);
     [["Особисті досягнення", st.spysok.filter(function (x) { return x.a.dzherelo !== "pashalka"; })], ["Пасхалки, знайдені вами", st.spysok.filter(function (x) { return x.a.dzherelo === "pashalka"; })]].forEach(function (g) {
@@ -689,7 +691,7 @@
   }
   // Нагорода за 10 рівень і найближчі завдання
   function zavdannia(st) {
-    var N = A.nahoroda || { riven: 10, baly: 2 }, w = el("section", "zv"), je = st.riven >= N.riven;
+    var N = A.nahoroda || { riven: 10, baly: 2 }, w = el("section", "zv"), je = st.rivenBaly >= N.riven;
     var r = el("div", "zv-r" + (je ? " je" : "")); r.appendChild(el("b", "zv-n", "+" + N.baly));
     var t = el("div"); t.appendChild(el("h3", "", je ? "Нагорода ваша!" : N.riven + " рівень = +" + N.baly + " бали в рейтингу"));
     var zal = Math.max(0, (A.rivni[N.riven - 1] || 0) - st.baly);
@@ -741,7 +743,7 @@
       var p = el("div", "pod p" + (k + 1)); var c = MED[k + 1];
       var plc = el("span", "pl", String(k + 1)); plc.style.background = "linear-gradient(150deg," + c[0] + "," + c[1] + ")"; p.appendChild(plc);
       p.appendChild(av(r.u)); p.appendChild(el("b", "", r.u.imia));
-      p.appendChild(el("span", "sub2", AK.zvannia(r.st.riven) + " · рівень " + r.st.riven));
+      p.appendChild(el("span", "sub2", r.st.zvannia + " · рівень " + r.st.riven));
       p.appendChild(el("strong", "", num(r.st.baly)));
       pod.appendChild(p);
     });
@@ -752,7 +754,7 @@
       li.appendChild(el("span", "n", String(i + 1)));
       li.appendChild(av(r.u));
       var t = el("div"); t.appendChild(el("b", "", r.u.imia + (me && me.id === r.u.id ? " (ви)" : "")));
-      var sm = el("small", "", AK.zvannia(r.st.riven) + " · рівень " + r.st.riven + " · " + r.st.got + " з " + r.st.vsogo + " досягнень");
+      var sm = el("small", "", r.st.zvannia + " · рівень " + r.st.riven + " · " + r.st.got + " з " + r.st.vsogo + " досягнень");
       if (r.u.komanda) { sm.appendChild(document.createTextNode(" · ")); sm.appendChild(el("span", "t", AK.posada(r.u))); }
       t.appendChild(sm); li.appendChild(t);
       var pt = el("div", "pt", num(r.st.baly)); pt.appendChild(el("span", "", pl(r.st.baly, "бал", "бали", "балів"))); li.appendChild(pt);

@@ -502,12 +502,12 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="undo">Скасувати</button></div>
 
-<script src="tekst.js?v=20261216e"></script>
-<script src="dani.js?v=20261216e"></script>
-<script src="foto.js?v=20261216e"></script>
-<script src="dosyagnennia.js?v=20261216e"></script>
-<script src="dosyagnennia-znaky.js?v=20261216e"></script>
-<script src="akaunt.js?v=20261216e"></script>
+<script src="tekst.js?v=20261216f"></script>
+<script src="dani.js?v=20261216f"></script>
+<script src="foto.js?v=20261216f"></script>
+<script src="dosyagnennia.js?v=20261216f"></script>
+<script src="dosyagnennia-znaky.js?v=20261216f"></script>
+<script src="akaunt.js?v=20261216f"></script>
 <script>
 (function () {
   var K = (window.DANI || {}).kapsula || {};
@@ -1339,7 +1339,7 @@ $("login").hidden = false; $("adm").classList.add("bez"); $("side").hidden = tru
       q.appendChild(g); box.appendChild(q);
       // хто досяг 10 рівня: +2 бали в рейтинг учасників
       var rw = el("div", "oh-c vs"); rw.appendChild(el("h2", "", RN.riven + " рівень: +" + RN.baly + " бали в рейтинг"));
-      var hto = (D.rei || []).filter(function (u) { return window.AKAUNT && AKAUNT.stanOsoby(u).riven >= RN.riven; });
+      var hto = (D.rei || []).filter(function (u) { return window.AKAUNT && AKAUNT.stanOsoby(u).rivenBaly >= RN.riven; });
       if (!hto.length) rw.appendChild(el("span", "", D.rei ? "Поки ніхто не досяг " + RN.riven + " рівня. Щойно хтось дійде, ви побачите його тут." : "Завантажую…"));
       else {
         rw.appendChild(el("span", "", "Додайте їм " + RN.baly + " бали в таблиці рейтингу і натисніть «Нараховано», щоб не додати двічі."));
