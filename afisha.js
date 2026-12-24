@@ -169,7 +169,7 @@
       cal.addEventListener("click", function () { ics(p); }); body.appendChild(cal);
     }
     if (!past && mine[p.id] && data && data.nahaduiemo && p.pochatok - Date.now() > 3 * 36e5) body.appendChild(nahadaty(p));
-    if (past && (p.halereia || []).length) { var ga = el("a", "tk-btn tk-ga", "Дивитися фото (" + p.halereia.length + ")"); ga.href = "halereia.html#podiia-" + p.id; body.appendChild(ga); t.classList.add("z-hal"); }
+    if (past && (p.halereia || []).length) { var ga = el("a", "tk-btn tk-ga", "Дивитися, як це було"); ga.href = "halereia.html#podiia-" + p.id; body.appendChild(ga); t.classList.add("z-hal"); }
     m.appendChild(body);
     t.appendChild(m);
     var stub = el("div", "tk-stub");
