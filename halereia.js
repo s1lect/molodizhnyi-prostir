@@ -1,6 +1,6 @@
 /*
-  ФОТО З ПОДІЙ («Як це було»). Фото додає адмін: kapsula-admin.html → «Афіша» → минула подія → «Фото з події».
-    <div data-halereia-vsi></div>       усі альбоми (halereia.html)
+  ПОДІЇ, що вже відбулися. Фото додає адмін: kapsula-admin.html → «Афіша» → минула подія → «Фото з події».
+    <div data-halereia-vsi></div>       рубрика «Події» (halereia.html)
     <section data-halereia-ostannia>    останній альбом на головній; поки фото немає, блок прихований
 */
 (function () {
@@ -24,6 +24,7 @@
     "@media (max-width:520px){.al-f,.al-f.n3{grid-template-columns:1fr 1fr}.al-f.n1{grid-template-columns:1fr}.al-f.n4 .al-k:last-child{grid-column:span 2;}.al-e{grid-template-columns:1fr}}",
     "@media (prefers-reduced-motion:reduce){.al-k{transition:none}}html.calm .al-k{transition:none}"
   ].join("\n");
+  css.textContent += "\n.al-k[hidden]{display:none}";
   document.head.appendChild(css);
   function album(p, max, tag) {
     var s = el("article", "al"), t = el("div", "al-t"), L = p.halereia, n = max ? Math.min(max, L.length) : L.length, g = el("div", "al-f" + (n < 5 ? " n" + n : "")); s.id = (max ? "ost-" : "podiia-") + p.id;
@@ -39,17 +40,33 @@
     });
     s.appendChild(t); s.appendChild(g); return s;
   }
+  // Альбом усередині історії: спершу 9 фото, решта за кнопкою
+  function istoriia(x, p) {
+    var m = x.querySelector("[data-istoriia-foto]"); if (!m || !(p.halereia || []).length) return;
+    var g = album(p).querySelector(".al-f"), K = [].slice.call(g.children); m.innerHTML = ""; m.appendChild(g); m.closest("section").hidden = false;
+    if (K.length > 12) {
+      K.slice(9).forEach(function (k) { k.hidden = true; });
+      var b = el("button", "btn", "Показати всі " + K.length + " фото"); b.type = "button"; m.appendChild(b);
+      b.addEventListener("click", function () { K.forEach(function (k) { k.hidden = false; }); b.remove(); K[9].focus({ preventScroll: true }); });
+    }
+  }
   var bulo = "", skrol = false;
   function draw() {
-    var D = AFISHA.data(); if (!D) { if (vsi) vsi.innerHTML = "<p>Не вдалося завантажити альбоми. Перевірте інтернет і оновіть сторінку.</p>"; return; }
+    var D = AFISHA.data(); if (!D) { if (vsi && !vsi.querySelector("[data-istoriia]")) vsi.innerHTML = "<p>Не вдалося завантажити альбоми. Перевірте інтернет і оновіть сторінку.</p>"; return; }
     var L = D.podii.filter(function (p) { return (p.halereia || []).length && p.pochatok < Date.now(); }).sort(function (a, b) { return b.pochatok - a.pochatok; }), z = JSON.stringify(L); if (z === bulo) return; bulo = z;
     if (ost) { var kr = ost.getAttribute("data-krim"), h = ost.querySelector("[data-album]"); if (kr && L.length && L[0].id === kr) { ost.hidden = true; h.innerHTML = ""; return; } ost.hidden = !L.length; h.innerHTML = ""; if (L.length) h.appendChild(album(L[0], 5, "h3")); }
-    if (!vsi) return; vsi.innerHTML = "";
+    if (!vsi) return;
+    // події з власною історією вже є на сторінці: лишаємо їх і додаємо їм альбом
+    var I = {}; vsi.querySelectorAll("[data-istoriia]").forEach(function (x) { I[x.getAttribute("data-istoriia")] = x; }); vsi.innerHTML = "";
+    Object.keys(I).forEach(function (id) { if (!L.some(function (p) { return p.id === id; })) L.push({ id: id, pochatok: +I[id].getAttribute("data-pochatok") || 0 }); });
+    L.sort(function (a, b) { return b.pochatok - a.pochatok; });
     if (!L.length) {
       var e = el("div", "al-e"), i = el("i", "", "📷"), d = el("div"), a = el("a", "btn", "Подивитися афішу"); i.setAttribute("aria-hidden", "true"); a.href = "afisha.html";
       d.appendChild(el("h2", "", "Перша сторінка альбому чекає на вас")); d.appendChild(el("p", "", "Після найближчої події тут з'являться фото. Приходьте, щоб бути на них!")); d.appendChild(a); e.appendChild(i); e.appendChild(d); vsi.appendChild(e); return;
     }
-    L.forEach(function (p) { vsi.appendChild(album(p)); });
+    L.forEach(function (p) { var x = I[p.id]; if (x) { istoriia(x, p); vsi.appendChild(x); } else { x = album(p); x.classList.add("wrap"); vsi.appendChild(x); } });
+    var sp = document.querySelector("[data-podii-spysok]");
+    if (sp) { sp.innerHTML = ""; if (L.length > 1) L.forEach(function (p) { var x = I[p.id], a = el("a", "", x ? x.querySelector("h2").textContent : (p.znak ? p.znak + " " : "") + p.nazva); a.href = "#podiia-" + p.id; sp.appendChild(a); }); }
     if (!skrol && location.hash.indexOf("#podiia-") === 0) { skrol = true; var g = document.getElementById(location.hash.slice(1)); if (g) setTimeout(function () { g.scrollIntoView({ block: "start" }); }, 250); }
   }
   window.addEventListener("afisha", draw);

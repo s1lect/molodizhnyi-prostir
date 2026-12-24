@@ -1060,11 +1060,13 @@
   .lch-box { margin-top: clamp(2.5rem, 6vw, 4rem); padding: clamp(1.2rem, 3vw, 2rem); border-radius: 30px; background: #fff; box-shadow: 0 30px 60px -40px rgba(27, 37, 89, .55); }
   /* ---------- Різдвяний вертеп ---------- */
   .ver .ver-top { display: grid; grid-template-columns: minmax(0, 1fr) clamp(9rem, 27vw, 21rem); gap: 1.5rem clamp(1.5rem, 5vw, 4rem); align-items: center; }
-  .ver h2 { font-size: clamp(2.1rem, 5.8vw, 4.6rem); font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+  .ver-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.8rem, 4vw, 3rem); }
+  .ver-h .btn { background: #fff; color: var(--ink); }
+  .ver-t p.ver-d { display: inline-block; margin: 0 0 1.1rem; padding: .4rem 1.05rem; border-radius: 99px; background: var(--sun); color: var(--ink); font-weight: 700; }
+  .ver .ver-n { font-size: clamp(2.1rem, 5.8vw, 4.6rem); font-weight: 900; letter-spacing: -.03em; line-height: 1; }
   .ver-t p { max-width: 50ch; margin: 1.4rem 0 0; }
   .ver-a { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 2rem; }
   .ver-a .btn { background: var(--sun); color: var(--ink); }
-  .ver-l { font-weight: 600; text-underline-offset: .25em; }
   .ver-z { display: block; width: 100%; height: auto; animation: ver-h 7s ease-in-out infinite alternate; filter: drop-shadow(0 24px 30px rgba(4, 8, 40, .55)); }
   @keyframes ver-h { from { rotate: -9deg; } to { rotate: 9deg; } }
   .ver-ph { position: relative; display: block; margin-top: clamp(2rem, 4vw, 3rem); padding-right: clamp(0rem, 9vw, 7rem); }
@@ -1080,7 +1082,7 @@
   @media (prefers-reduced-motion: reduce) { .ver-z { animation: none; } }
   @media (max-width: 900px) { .ver-qs { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) {
-    .ver .ver-top { grid-template-columns: 1fr; } .ver-z { order: -1; width: 11rem; }
+    .ver { padding-top: 8rem; } .ver .ver-top { grid-template-columns: 1fr; } .ver-z { order: -1; width: 11rem; }
     .ver-ph { padding: 0 0 10rem; margin-left: -1.5rem; margin-right: -1.5rem; } .ver-ph > img { border-radius: 0; } .ver-ph video { right: 1.5rem; bottom: 0; width: 8rem; }
     .ver-q { margin-top: 3rem; } .ver-qs { grid-template-columns: 1fr; }
   }
@@ -1142,6 +1144,7 @@
 <div class="top">
   <nav class="nav" aria-label="Розділи сайту">
     <a href="#pro">Про нас</a>
+    <a href="#podii">Події</a>
     <a href="#afisha">Афіша</a>
     <a href="#komanda">Команда</a>
     <a href="#kapsula">Капсула</a>
@@ -1187,7 +1190,7 @@
         <button class="link-btn" id="replay" type="button">Показати трейлер ще раз</button>
       </div>
     </div>
-    <a class="hero-kaps hero-ver" href="vertep.html"><i aria-hidden="true"></i><span>Вертеп уже пройшов Степанівкою. Фото й відео</span><b aria-hidden="true">→</b></a>
+    <a class="hero-kaps hero-ver" href="halereia.html#podiia-690d276a"><i aria-hidden="true"></i><span>Різдвяний вертеп: дивіться фото й відео</span><b aria-hidden="true">→</b></a>
     <a class="hero-kaps" id="hero-kaps" href="#kapsula"><i aria-hidden="true"></i><span id="hero-kaps-t">Нове: капсула часу. Напишіть лист у майбутнє</span><b aria-hidden="true">→</b></a>
   </div>
 </header>
@@ -1200,20 +1203,22 @@
 </div>
 
 <main>
-  <!-- Різдвяний вертеп 24.12.2026. Коли новина застаріє, приберіть цю секцію (і клас ver в стилях) -->
-  <section class="block ver" id="vertep" data-theme="night">
+  <!-- Рубрика «Події»: остання велика подія. Усі події на halereia.html -->
+  <section class="block ver" id="podii" data-theme="night">
     <div class="wrap">
+      <div class="ver-h"><h2>Події</h2><a class="btn" href="halereia.html">Усі події</a></div>
       <div class="ver-top">
         <div class="ver-t">
-          <h2>Коляда пройшла Степанівкою</h2>
-          <p>24 грудня ми вийшли з вертепом: у школу, селищну раду, управління, на підприємство, у кафе й крамниці. Співали, вітали людей і повернулися з відчуттям великої родини.</p>
-          <div class="ver-a"><a class="btn" href="vertep.html">Дивитися, як це було</a><a class="ver-l" href="halereia.html#podiia-690d276a">Усі фото</a></div>
+          <p class="ver-d">24 грудня</p>
+          <h3 class="ver-n">Різдвяний вертеп</h3>
+          <p>Ми пройшли Степанівкою з колядою: школа, селищна рада, управління, підприємство, кафе й крамниці. Співали, вітали людей і повернулися з відчуттям великої родини.</p>
+          <div class="ver-a"><a class="btn" href="halereia.html#podiia-690d276a">Дивитися, як це було</a></div>
         </div>
         <img class="ver-z" src="img/vertep/zirka.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
       </div>
-      <a class="ver-ph" href="vertep.html" aria-label="Відкрити історію вертепу з фото й відео">
+      <a class="ver-ph" href="halereia.html#podiia-690d276a" aria-label="Відкрити подію «Різдвяний вертеп» з фото й відео">
         <img src="img/vertep/hurt.webp" srcset="img/vertep/hurt-m.webp 900w, img/vertep/hurt.webp 1800w" sizes="(max-width: 1240px) 100vw, 74rem" width="1800" height="952" alt="Увесь гурт вертепу біля ялинок перед виходом" loading="lazy" decoding="async">
-        <video muted loop playsinline preload="none" poster="img/vertep/film.webp" data-src="img/vertep/tyzer.mp4" aria-hidden="true" tabindex="-1"></video>
+        <video muted loop playsinline preload="none" poster="img/vertep/vertep.webp" data-src="img/vertep/rolyk.mp4" aria-hidden="true" tabindex="-1"></video>
       </a>
       <h3 class="ver-q">Що про нас написали</h3>
       <ul class="ver-qs"><li><blockquote><p>«Дякуємо вам, наші незламні й світлі, за цей візит»</p><p class="ver-src"><a href="https://www.facebook.com/share/p/1Co2D6nUqC/" target="_blank" rel="noopener">Управління освіти, культури, молоді та спорту</a></p></blockquote></li><li><blockquote><p>«Дзвінкі голоси, українські традиції та гарний настрій наповнили нашу школу»</p><p class="ver-src"><a href="https://www.facebook.com/share/p/1Mombg8663/" target="_blank" rel="noopener">Степанівська філія Степанівського ліцею</a></p></blockquote></li><li><blockquote><p>«Щиро дякуємо нашій активній і талановитій молоді за подарований святковий настрій»</p><p class="ver-src"><a href="https://www.facebook.com/share/p/1FtPpGenz5/" target="_blank" rel="noopener">Володимир Лукаш</a></p></blockquote></li><li><blockquote><p>«Щиро дякуємо молодіжному простору «Повір у себе» за чудову коляду»</p><p class="ver-src"><a href="https://www.facebook.com/share/p/1Dr9YpP7NB/" target="_blank" rel="noopener">ТОВ «Хлібодар»</a></p></blockquote></li></ul>
@@ -1265,7 +1270,7 @@
 
   <section class="block" id="foto" data-theme="sun" data-halereia-ostannia data-krim="690d276a" hidden>
     <div class="wrap">
-      <div class="afisha-head"><h2>Як це було</h2><a class="btn foto-all" href="halereia.html">Усі фото</a></div>
+      <div class="afisha-head"><h2>Остання подія</h2><a class="btn foto-all" href="halereia.html">Усі події</a></div>
       <div data-album></div>
     </div>
   </section>
@@ -3080,11 +3085,11 @@
 <script src="dosyagnennia-znaky.js?v=20261216k"></script>
 <script src="pashalky.js?v=20261216k"></script>
 <script src="akaunt.js?v=20261216k"></script>
-<script src="menu.js?v=20261224a"></script>
+<script src="menu.js?v=2026122402"></script>
 <script src="nahaduvannia.js?v=20261216k"></script>
 <script src="lichylnyk.js?v=20261216k"></script>
-<script src="afisha.js?v=20261216k"></script>
-<script src="halereia.js?v=20261224a"></script>
+<script src="afisha.js?v=2026122402"></script>
+<script src="halereia.js?v=2026122402"></script>
 <script>
   // Німий ролик вертепу: вантажиться й грає, лише коли його видно
   (function () {
