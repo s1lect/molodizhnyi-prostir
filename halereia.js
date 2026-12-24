@@ -43,7 +43,7 @@
   function draw() {
     var D = AFISHA.data(); if (!D) { if (vsi) vsi.innerHTML = "<p>Не вдалося завантажити альбоми. Перевірте інтернет і оновіть сторінку.</p>"; return; }
     var L = D.podii.filter(function (p) { return (p.halereia || []).length && p.pochatok < Date.now(); }).sort(function (a, b) { return b.pochatok - a.pochatok; }), z = JSON.stringify(L); if (z === bulo) return; bulo = z;
-    if (ost) { var h = ost.querySelector("[data-album]"); ost.hidden = !L.length; h.innerHTML = ""; if (L.length) h.appendChild(album(L[0], 5, "h3")); }
+    if (ost) { var kr = ost.getAttribute("data-krim"), h = ost.querySelector("[data-album]"); if (kr && L.length && L[0].id === kr) { ost.hidden = true; h.innerHTML = ""; return; } ost.hidden = !L.length; h.innerHTML = ""; if (L.length) h.appendChild(album(L[0], 5, "h3")); }
     if (!vsi) return; vsi.innerHTML = "";
     if (!L.length) {
       var e = el("div", "al-e"), i = el("i", "", "📷"), d = el("div"), a = el("a", "btn", "Подивитися афішу"); i.setAttribute("aria-hidden", "true"); a.href = "afisha.html";
