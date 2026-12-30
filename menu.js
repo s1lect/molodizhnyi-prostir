@@ -21,7 +21,7 @@
       ["Список бажань простору", "bazhannia.html", "gift"], ["Партнерам", "partnery.html", "handshake"]] },
     { t: "Відкривай", c: "#DAF767", items: [
       ["Медіакуток", "media.html", "newspaper"],
-      ["Віртуальна екскурсія", "ekskursiia.html", "rotate-3d", 1]] }
+      ["Віртуальна екскурсія", "ekskursiia.html", "rotate-3d"]] }
   ];
   var css = document.createElement("style");
   css.textContent = [
