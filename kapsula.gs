@@ -4,7 +4,10 @@
   Як підключити (один раз, близько 5 хвилин):
   1. Створіть нову Google Таблицю (на пошті простору) і назвіть її «Капсула часу».
   2. Розширення → Apps Script. Видаліть усе з файлу Code.gs і вставте цей код.
-  3. Нижче впишіть свій пароль адміна в PAROL (його ніде на сайті не видно).
+  3. Пароль адміна НЕ пишіть у код. Ліворуч шестірня «Налаштування проєкту» → «Властивості скрипта» → додайте рядки:
+       PAROL          пароль адміна, від 12 символів
+       ADMIN_POSHTY   пошти, яким можна заходити в адмінку через Google, через кому
+       TABLYTSIA      id таблиці, лише якщо скрипт створено окремо від неї
   4. Натисніть «Розгорнути» → «Нове розгортання» → тип «Вебзастосунок».
      Виконувати як: «Я». Хто має доступ: «Усі». Натисніть «Розгорнути» і дозвольте доступ.
   5. Скопіюйте адресу вебзастосунку (закінчується на /exec) і вставте її в dani.js → kapsula → adresa.
@@ -13,7 +16,7 @@
   Після будь-якої зміни коду: «Розгорнути» → «Керувати розгортаннями» → олівець → Версія: «Нова версія» → «Розгорнути».
 */
 
-var PAROL = "";                                   // пароль адміна, наприклад "zirka-2027-kapsula"
+var PAROL = "";                                   // лишайте порожнім: пароль живе у «Властивостях скрипта» (рядок PAROL)
 var TABLYTSIA = "";
 var TABLYTSIA_TEST = "1JGdLBIYN18TkJHpH6J2XvkF0yrlkCVfOWVS4SzXsoaU";                          // таблиця для тестової копії сайту (запити з env: "test")
 var ADMIN_TEST = "https://s1lect.github.io/molodprostir-test/kapsula-admin.html";
@@ -44,7 +47,8 @@ var AK_KOLONKY = ["id", "Логін", "Ім'я", "Сіль", "Хеш", "Ство
 // Вхід через Google: Client ID з Google Cloud (він публічний, не секрет). Пошту не зберігаємо, лише хеш внутрішнього номера Google.
 var GOOGLE_CLIENT_ID = "1005480101298-kle5qqq9j5ptoh6lu6aa0blcnckmhdf9.apps.googleusercontent.com";
 // Адміни, які можуть входити в адмінку через Google (пошта лише порівнюється, ніде не зберігається)
-var ADMIN_POSHTY = ["povirusebe.space@gmail.com", "vladhov2003@gmail.com"];
+// Список береться з властивості ADMIN_POSHTY; цей запасний діє, поки її не задано
+var ADMIN_POSHTY = ["povirusebe.space@gmail.com"];
 var ARK_PODII = "Події";
 var ARK_ZAPYSY = "Записи на події";
 var ARK_DOPYSY = "Дописи";
@@ -55,8 +59,58 @@ var ARK_TEST = "Тест «Хто ти»";
 var ARK_ZAPROSHENNIA = "Запрошення";
 var TEST_TYPY = ["iskra", "dusha", "tvorets", "mozok", "opora", "doslidnyk", "kapitan", "holos", "myrotvorets", "tekhnomah", "enerhiia", "mriinyk"];
 
+// ---------- ЗАХИСТ ----------
+var SESIIA_DNIV = 7;        // скільки днів діє вхід в адмінку
+var TOKEN_DNIV = 90;        // скільки днів без відвідин діє вхід учасника
+var SPROB_ADMINA = 10;      // неправильних паролів адміна за 15 хвилин на всіх
+var RAUNDIV = 500;          // кроків хешування пароля учасника
+var ARK_ZHURNAL = "Журнал адміна";
+function vlast_(k) { return PropertiesService.getScriptProperties().getProperty(k) || ""; }
+function parolAdmina_() { return vlast_("PAROL") || PAROL; }
+function adminPoshty_() {
+  var v = vlast_("ADMIN_POSHTY");
+  return (v ? v.split(/[\s,;]+/) : ADMIN_POSHTY).map(function (x) { return String(x).trim().toLowerCase(); }).filter(String);
+}
+function vypadkovo_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ""); }
+// Секретні ключі створюються самі під час першого запуску й живуть лише у властивостях скрипта.
+// SEKRET підписує входи адмінів. PEREC домішується до паролів: без нього хеші з таблиці нічого не дають.
+// PEREC не видаляйте: паролі учасників перестануть підходити.
+function kliuch_(nazva) {
+  var v = vlast_(nazva);
+  if (v) return v;
+  var lock = LockService.getUserLock();
+  lock.waitLock(10000);
+  try {
+    v = vlast_(nazva);
+    if (!v) { v = vypadkovo_(); PropertiesService.getScriptProperties().setProperty(nazva, v); }
+    return v;
+  } finally { lock.releaseLock(); }
+}
+// Запустіть у редакторі, якщо хтось чужий міг потрапити в адмінку: усі входи адмінів одразу перестануть діяти
+function vykynutyVsikhAdminiv() { PropertiesService.getScriptProperties().setProperty("SEKRET", vypadkovo_()); }
+// Порівняння за сталий час
+function rivni_(a, b) {
+  a = sha_(String(a)); b = sha_(String(b));
+  var x = 0; for (var i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return x === 0;
+}
+function maie_(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+// Сповіщення на пошту: не більше 30 за годину, і завжди лишаємо запас листів для нагадувань про події
+function mozhnaLyst_() {
+  try { return MailApp.getRemainingDailyQuota() > 25 && !zabahato_("lysty_h", 30, 3600); } catch (x) { return false; }
+}
+// Хто, коли й що змінив в адмінці
+var DII_BEZ_ZHURNALU = ["admin", "zvernennia", "partneryAdmin", "dopysyAdmin", "podiiAdmin", "stattiAdmin", "bazhanniaAdmin", "akaunty"];
+function zhurnal_(hto, dia, shcho) {
+  try {
+    var sh = ark_(ARK_ZHURNAL, ["Коли", "Хто", "Дія", "Що"]);
+    sh.appendRow([new Date(), klitynka_(hto, 120), klitynka_(dia, 40), klitynka_(shcho, 120)]);
+    if (sh.getLastRow() > 3000) sh.deleteRows(2, 1000);
+  } catch (x) {}
+}
+
 function tablytsia_() {
-  var id = ENV === "test" ? TABLYTSIA_TEST : TABLYTSIA;
+  var id = ENV === "test" ? TABLYTSIA_TEST : (TABLYTSIA || vlast_("TABLYTSIA"));
   return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
 }
 // Кеш з окремим простором імен для живого сайту й тестової копії
@@ -120,9 +174,13 @@ function klitynka_(s, max) {
 
 // Публічний стан: скільки листів і якого типу. Тексти видно тільки після відкриття.
 function doGet(e) {
+  try { return chytaty_(e); } catch (x) { console.error(x); return json_({ ok: false, message: "Сервер зайнятий, спробуйте ще раз" }); }
+}
+function chytaty_(e) {
   ENV = e && e.parameter && e.parameter.env === "test" ? "test" : "live";
   var a = e && e.parameter && e.parameter.a;
   if (a === "foto") return json_(foto_(e.parameter.id));
+  if (a === "pasport") return json_(pasport_(e.parameter.u));
   if (a === "vidhuky") return json_(vidhuky_());
   if (a === "nalasht") return json_(nalasht_());
   if (a === "partnery") return json_(partnery_());
@@ -148,8 +206,13 @@ function doGet(e) {
 }
 
 function doPost(e) {
-  var d = {};
-  try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false, message: "Неправильний запит" }); }
+  try { return pysaty_(e); } catch (x) { console.error(x); return json_({ ok: false, message: "Сервер зайнятий, спробуйте ще раз" }); }
+}
+function pysaty_(e) {
+  var d = null, tilo = String((e && e.postData && e.postData.contents) || "");
+  if (tilo.length > 500000) return json_({ ok: false, message: "Запит завеликий" });
+  try { d = JSON.parse(tilo); } catch (x) {}
+  if (!d || typeof d !== "object" || Array.isArray(d)) return json_({ ok: false, message: "Неправильний запит" });
   ENV = d.env === "test" ? "test" : "live";
   if (d.a === "vidhuk") return json_(novyiVidhuk_(d));
   if (d.a === "anketa") return json_(novaAnketa_(d));
@@ -160,6 +223,7 @@ function doPost(e) {
   if (d.a === "avatar") return json_(avatar_(d.token, d.avatar));
   if (d.a === "google") return json_(google_(d));
   if (d.a === "adminGoogle") return json_(adminGoogle_(d.idToken));
+  if (d.a === "adminVhid") return json_(adminVhid_(d.parol));
   if (d.a === "imia") return json_(zminytyImia_(d.token, d.imia));
   if (d.a === "test") return json_(testRezultat_(d));
   if (d.a === "zaproshennia") return json_(zaproshennia_(d));
@@ -172,7 +236,10 @@ function doPost(e) {
   if (d.a === "vyhid") return json_(vyhid_(d.token));
   if (d.a === "puls") return json_(puls_(d.token));
   if (d.a === "syncznahidky") { var us = poTokenu_(d.token); if (!us) return json_({ ok: false, message: "Увійдіть ще раз" }); osZnahidky_(us.id, d.ids || []); return json_(ya_(d.token)); }
-  if (!adminOk_(d.parol)) { Utilities.sleep(1000); return json_({ ok: false, message: PAROL ? "Неправильний пароль або вхід застарів" : "Пароль адміна ще не задано в Apps Script" }); }
+  // Далі лише для адмінів. Приймаємо тільки підписаний вхід; сам пароль підходить лише до дії adminVhid.
+  var hto = adminOk_(d.parol);
+  if (!hto) return json_({ ok: false, message: "Вхід застарів, увійдіть ще раз" });
+  if (DII_BEZ_ZHURNALU.indexOf(d.a) < 0) zhurnal_(hto, d.a, [d.id, d.acc, d.status, d.kliuch, d.znach].filter(function (x) { return x != null && x !== ""; }).join(" "));
   if (d.a === "admin") {
     return json_({ ok: true, zakryttia: ZAKRYTTIA, vidkryttia: VIDKRYTTIA, lysty: riadky_().map(function (l) { delete l.row; return l; }) });
   }
@@ -246,7 +313,7 @@ function novyi_(d) {
     if (ksh.getRange(1, 11).getValue() !== "Акаунт") ksh.getRange(1, 11).setValue("Акаунт").setFontWeight("bold");
     ksh.appendRow([id, new Date(), typ, klitynka_(tekst, 1500), klitynka_(d.imia, 80), klitynka_(d.kontakt, 150), d.publichno === false ? "ні" : "так", "очікує", "", "", avtor ? avtor.id : ""]);
   } finally { lock.releaseLock(); }
-  try { lystNaPoshtu_(id, typ, tekst, d.imia, d.kontakt, d.publichno !== false); } catch (x) {}
+  if (mozhnaLyst_()) try { lystNaPoshtu_(id, typ, tekst, d.imia, d.kontakt, d.publichno !== false); } catch (x) {}
   return { ok: true, id: id };
 }
 
@@ -260,6 +327,7 @@ function ie_(sh, tekst) {
 
 function vizyt_(p) {
   if (!prystriiOk_(p)) return { ok: false, message: "Неправильна мітка" };
+  if (zabahato_("viz_h", 60)) return { ok: true };
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -273,7 +341,7 @@ function znahidka_(p, id) {
   if (!prystriiOk_(p) || PASHALKY.indexOf(id) < 0) return { ok: false, message: "Невідома пасхалка" };
   var cache = C_();
   var k = "z_" + p, n = +(cache.get(k) || 0);
-  if (n > 40) return { ok: false, message: "Забагато за годину" };
+  if (n > 40 || zabahato_("znah_h", 120)) return { ok: false, message: "Забагато знахідок одразу, спробуйте за хвилину" };
   cache.put(k, String(n + 1), 3600);
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -344,6 +412,13 @@ function dos_() {
 function hex_(bytes) { return bytes.map(function (b) { return ("0" + (b & 255).toString(16)).slice(-2); }).join(""); }
 function sha_(s) { return hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
 function hashParol_(sil, parol) { var h = sil + "|" + parol; for (var i = 0; i < 40; i++) h = sha_(h + sil); return h; }
+// Новий хеш: HMAC-SHA256 із секретним ключем, якого немає в таблиці, багато кроків
+function hashParol2_(sil, parol) {
+  var U = Utilities, k = kliuch_("PEREC") + "|" + sil, h = k + "|" + parol;
+  for (var i = 0; i < RAUNDIV; i++) h = hex_(U.computeHmacSha256Signature(h + "|" + parol, k, U.Charset.UTF_8));
+  return "v2:" + h;
+}
+function parolOk_(a, parol) { return rivni_(a.hesh, a.hesh.indexOf("v2:") === 0 ? hashParol2_(a.sil, parol) : hashParol_(a.sil, parol)); }
 function akRow_(r, i) {
   var progres = {}; try { progres = JSON.parse(r[7] || "{}"); } catch (x) {}
   var tokeny = []; try { tokeny = JSON.parse(r[9] || "[]"); } catch (x) {}
@@ -366,11 +441,24 @@ function poTokenu_(token) {
   if (!f) return null;
   var r0 = sh.getRange(f.getRow(), 1, 1, Math.min(AK_KOLONKY.length, Math.max(sh.getLastColumn(), 11))).getValues()[0]; while (r0.length < AK_KOLONKY.length) r0.push("");
   var a = akRow_(r0, f.getRow() - 2);
+  if (a.ostannii && Date.now() - a.ostannii > TOKEN_DNIV * 864e5) return null;
   return a.blok || a.tokeny.indexOf(h) < 0 ? null : a;
 }
 function avatarParse_(v) { try { var o = JSON.parse(v || "null"); return o && typeof o === "object" ? o : null; } catch (x) { return null; } }
-function publichnyi_(a) {
-  return { id: a.id, login: a.login, imia: a.imia, komanda: a.komanda, stvoreno: a.stvoreno, progres: a.progres, avatar: a.avatar, google: !!a.google };
+// Логін бачать лише сам учасник і адмін: у рейтингу й паспорті його немає, щоб ніхто не підбирав паролі
+function publichnyi_(a, svii) {
+  var o = { id: a.id, imia: a.imia, komanda: a.komanda, stvoreno: a.stvoreno, progres: a.progres, avatar: a.avatar };
+  if (svii) { o.login = a.login; o.google = !!a.google; }
+  return o;
+}
+// Паспорт за посиланням: id учасника або логін зі старих QR-кодів
+function pasport_(u) {
+  u = String(u || "").trim().toLowerCase();
+  if (!/^[a-z0-9_.]{3,20}$/.test(u) || zabahato_("pasp_h", 60)) return { ok: false };
+  var a = akaunty_().filter(function (x) { return !x.blok && (x.id === u || x.login === u); })[0];
+  if (!a) return { ok: false };
+  var o = yaDani_(a); delete o.login; delete o.google;
+  return { ok: true, uchasnyk: o };
 }
 function avatar_(token, av) {
   var a = poTokenu_(token);
@@ -394,7 +482,8 @@ function reiestratsiia_(d) {
   var parol = String(d.parol2 || "");
   if (!/^[a-z0-9_.]{3,20}$/.test(login)) return { ok: false, message: "Логін: 3–20 латинських літер, цифр, крапок чи «_»" };
   if (imia.length < 2 || imia.length > 30) return { ok: false, message: "Ім'я на сайті: від 2 до 30 символів" };
-  if (parol.length < 6) return { ok: false, message: "Пароль має бути не коротшим за 6 символів" };
+  if (parol.length < 8 || parol.length > 200) return { ok: false, message: "Пароль: щонайменше 8 символів" };
+  if (parol.toLowerCase().indexOf(login) >= 0 || /^(.)\1+$/.test(parol) || /^(12345678|123456789|1234567890|qwertyui|qwerty123|password|password1|11223344)$/i.test(parol)) return { ok: false, message: "Такий пароль легко вгадати, придумайте інший" };
   var cache = C_(), n = +(cache.get("reg") || 0);
   if (n > 30) return { ok: false, message: "Забагато реєстрацій, спробуйте за кілька хвилин" };
   cache.put("reg", String(n + 1), 600);
@@ -406,7 +495,7 @@ function reiestratsiia_(d) {
     var id = Utilities.getUuid().replace(/-/g, "").slice(0, 10), sil = Utilities.getUuid().replace(/-/g, "");
     var av = d.avatar ? JSON.stringify({ z: String(d.avatar.z || "").slice(0, 24), t: +d.avatar.t || 0, f: +d.avatar.f || 0, e: String(d.avatar.e || "").slice(0, 8) }) : "";
     if (sh.getRange(1, 12).getValue() !== "Аватар") sh.getRange(1, 12).setValue("Аватар").setFontWeight("bold");
-    sh.appendRow([id, login, klitynka_(imia, 30), sil, hashParol_(sil, parol), new Date(), "", "{}", "", "[]", "", av]);
+    sh.appendRow([id, login, klitynka_(imia, 30), sil, hashParol2_(sil, parol), new Date(), "", "{}", "", "[]", "", av]);
     var rr = sh.getRange(sh.getLastRow(), 1, 1, AK_KOLONKY.length).getValues()[0];
     var a = akRow_(rr, sh.getLastRow() - 2);
     var t = novyiToken_(a);
@@ -415,20 +504,36 @@ function reiestratsiia_(d) {
     return { ok: true, token: t, ya: yaDani_(a) };
   } finally { lock.releaseLock(); }
 }
+// Лічильник спроб під замком: true, якщо ліміт вичерпано
+function sprobaZaihva_(k, max, sek) {
+  var c = CacheService.getScriptCache(), lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try { var n = +(c.get("sp:" + ENV + k) || 0); if (n >= max) return true; c.put("sp:" + ENV + k, String(n + 1), sek); return false; }
+  finally { lock.releaseLock(); }
+}
 function vhid_(login, parol) {
   login = String(login || "").trim().toLowerCase();
-  var cache = C_(), k = "l_" + login, n = +(cache.get(k) || 0);
-  if (n >= 8) return { ok: false, message: "Забагато спроб. Зачекайте 10 хвилин" };
+  parol = String(parol || "").slice(0, 200);
+  if (!/^[a-z0-9_.]{3,20}$/.test(login)) return { ok: false, message: "Неправильний логін або пароль" };
+  // спробу рахуємо до перевірки, щоб паралельні запити не обходили ліміт
+  var k = "l_" + login;
+  if (sprobaZaihva_(k, 8, 600) || zabahato_("vhid_h", 60)) return { ok: false, message: "Забагато спроб. Зачекайте 10 хвилин" };
   var a = akaunty_().filter(function (x) { return x.login === login; })[0];
-  if (!a || a.hesh !== hashParol_(a.sil, String(parol || ""))) { cache.put(k, String(n + 1), 600); Utilities.sleep(700); return { ok: false, message: "Неправильний логін або пароль" }; }
+  // для неіснуючого логіна рахуємо хеш так само довго, щоб за часом відповіді не вгадали логіни
+  if (!a) hashParol2_("nemaie", parol);
+  if (!a || !parolOk_(a, parol)) { Utilities.sleep(700); return { ok: false, message: "Неправильний логін або пароль" }; }
   if (a.blok) return { ok: false, message: "Акаунт заблоковано. Зверніться до команди простору" };
-  cache.remove(k);
+  CacheService.getScriptCache().remove("sp:" + ENV + k);
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
-  try { return { ok: true, token: novyiToken_(a), ya: yaDani_(a) }; } finally { lock.releaseLock(); }
+  try {
+    // старий хеш після вдалого входу замінюємо на новий
+    if (a.hesh.indexOf("v2:") !== 0) { var sil = vypadkovo_().slice(0, 32); ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 4, 1, 2).setValues([[sil, hashParol2_(sil, parol)]]); }
+    return { ok: true, token: novyiToken_(a), ya: yaDani_(a) };
+  } finally { lock.releaseLock(); }
 }
 function yaDani_(a) {
-  var o = publichnyi_(a);
+  var o = publichnyi_(a, true);
   o.znahidky = osZnahidkyAk_(a.id);
   o.lyst = arkush_().getRange("K:K").createTextFinder(a.id).matchEntireCell(true).findAll().some(function (c) { return arkush_().getRange(c.getRow(), 8).getValue() === "схвалено"; });
   return o;
@@ -508,7 +613,7 @@ function akauntyAdmin_() {
   var list = akaunty_();
   var on = onlainIds_(list);
   return { ok: true, spysok: list.map(function (a) {
-    var o = publichnyi_(a); o.ostannii = a.ostannii; o.blok = a.blok; o.onlain = on.indexOf(a.id) >= 0; return o;
+    var o = publichnyi_(a, true); o.ostannii = a.ostannii; o.blok = a.blok; o.onlain = on.indexOf(a.id) >= 0; return o;
   }) };
 }
 function znaitAk_(acc) { return akaunty_().filter(function (a) { return a.id === String(acc); })[0]; }
@@ -543,11 +648,11 @@ function osobyste_(acc, id, znach) {
 }
 function novyiParol_(acc, novyi) {
   novyi = String(novyi || "");
-  if (novyi.length < 6) return { ok: false, message: "Пароль має бути не коротшим за 6 символів" };
+  if (novyi.length < 8 || novyi.length > 200) return { ok: false, message: "Пароль: щонайменше 8 символів" };
   var a = znaitAk_(acc);
   if (!a) return { ok: false, message: "Акаунт не знайдено" };
   var sil = Utilities.getUuid().replace(/-/g, "");
-  ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 4, 1, 2).setValues([[sil, hashParol_(sil, novyi)]]);
+  ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 4, 1, 2).setValues([[sil, hashParol2_(sil, novyi)]]);
   ark_(ARK_AKAUNTY, AK_KOLONKY).getRange(a.row, 10).setValue("[]");
   return { ok: true };
 }
@@ -626,12 +731,13 @@ function podii_() {
 }
 function pryidu_(d) {
   if (!prystriiOk_(d.prystrii)) return { ok: false, message: "Неправильна мітка" };
+  if (zabahato_("pryidu_h", 60)) return { ok: false, message: "Забагато запитів, спробуйте за хвилину" };
   var p = podiiAll_().filter(function (x) { return x.id === String(d.id) && x.publ; })[0];
   if (!p) return { ok: false, message: "Подію не знайдено" };
   // пошта необов'язкова: лише щоб нагадати про цю подію; після події її стирає nahaduvannia()
   var zPosht = d.poshta != null && !d.ni, poshta = String(d.poshta || "").trim().toLowerCase();
   if (zPosht && poshta && !/^[a-z0-9._%+\-]{1,64}@[a-z0-9.\-]{1,120}\.[a-z]{2,15}$/.test(poshta)) return { ok: false, message: "Перевірте адресу пошти" };
-  if (zPosht && poshta && zabahato_("nahad_h", 40)) return { ok: false, message: "Забагато запитів, спробуйте за хвилину" };
+  if (zPosht && poshta && (zabahato_("nahad_h", 15) || zabahato_("nahad_d", 150, 21600))) return { ok: false, message: "Забагато запитів, спробуйте за хвилину" };
   var ak = d.token ? poTokenu_(d.token) : null;
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -764,7 +870,7 @@ function serdechka_() {
   return o;
 }
 function dopysy_(typ) {
-  typ = DOP_TYPY[typ] ? typ : "podyaka";
+  typ = maie_(DOP_TYPY, typ) ? typ : "podyaka";
   var c = C_().get("dop_" + typ);
   if (c) return JSON.parse(c);
   var sv = serdechka_(), now = Date.now();
@@ -775,7 +881,7 @@ function dopysy_(typ) {
   return o;
 }
 function novyiDopys_(d) {
-  var typ = DOP_TYPY[d.typ] ? d.typ : "";
+  var typ = typeof d.typ === "string" && maie_(DOP_TYPY, d.typ) ? d.typ : "";
   if (!typ) return { ok: false, message: "Невідомий тип" };
   if (d._honey) return { ok: true, id: "x" };
   var tekst = String(d.tekst || "").trim();
@@ -788,8 +894,8 @@ function novyiDopys_(d) {
   var dni = Math.max(1, Math.min(60, +d.dni || 30));
   ark_(ARK_DOPYSY, DOP_KOLONKY).appendRow([id, typ, klitynka_(tekst, typ === "podyaka" ? 600 : 1000), klitynka_(d.imia || (ak && ak.imia) || "", 60), ak ? ak.id : "",
     klitynka_(d.kontakt, 120), klitynka_(d.kat, 30), "очікує", new Date(), typ === "ogoloshennia" ? new Date(Date.now() + dni * 864e5) : ""]);
-  try {
-    var vhid = (ENV === "test" ? ADMIN_TEST : ADMIN) + "#parol=" + encodeURIComponent(PAROL) + "&vkladka=dopysy";
+  if (mozhnaLyst_()) try {
+    var vhid = (ENV === "test" ? ADMIN_TEST : ADMIN) + "#vkladka=dopysy";
     MailApp.sendEmail({ to: POSHTA || Session.getEffectiveUser().getEmail(), name: "Молодіжний простір",
       subject: (ENV === "test" ? "[ТЕСТ] " : "") + (typ === "podyaka" ? "Нова подяка" : "Нове оголошення") + " чекає перевірки",
       body: tekst + "\n\nПідпис: " + (d.imia || "без підпису") + "\n\nПереглянути й схвалити: " + vhid });
@@ -797,13 +903,14 @@ function novyiDopys_(d) {
   return { ok: true, id: id };
 }
 function serdechko_(p, id) {
-  if (!prystriiOk_(p)) return { ok: false };
+  if (!prystriiOk_(p) || !/^[a-z0-9-]{1,24}$/i.test(String(id || ""))) return { ok: false };
+  if (zabahato_("serd_h", 120)) return { ok: false, message: "Забагато сердечок за хвилину" };
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     var sh = ark_(ARK_SERDECHKA, ["Ключ", "Допис", "Пристрій"]), k = id + "|" + p;
     var f = sh.getRange("A:A").createTextFinder(k).matchEntireCell(true).findNext();
-    if (f) sh.deleteRow(f.getRow()); else sh.appendRow([k, String(id).slice(0, 12), p]);
+    if (f) sh.deleteRow(f.getRow()); else sh.appendRow([klitynka_(k, 80), klitynka_(id, 24), p]);
     C_().remove("dop_podyaka"); C_().remove("dop_ogoloshennia");
     return { ok: true, je: !f, n: serdechka_()[id] || 0 };
   } finally { lock.releaseLock(); }
@@ -857,18 +964,18 @@ function dopomoha_(d) {
   cache.put("dopom", String(n + 1), 60);
   var b = bazhanniaAll_().filter(function (x) { return x.id === String(d.id); })[0];
   ark_(ARK_DOPOMOHA, ["Коли", "Бажання", "Ім'я", "Контакт", "Повідомлення"]).appendRow([new Date(), b ? b.nazva : "Загальна допомога", klitynka_(imia, 80), klitynka_(kontakt, 120), klitynka_(d.povidomlennia, 1000)]);
-  try {
+  if (mozhnaLyst_()) try {
     MailApp.sendEmail({ to: POSHTA || Session.getEffectiveUser().getEmail(), name: "Молодіжний простір",
       subject: (ENV === "test" ? "[ТЕСТ] " : "") + "Хтось хоче допомогти простору: " + (b ? b.nazva : "загальна допомога"),
-      body: "Що: " + (b ? b.nazva : "загальна допомога") + "\nХто: " + imia + "\nЯк зв'язатися: " + kontakt + "\n\n" + String(d.povidomlennia || "") });
+      body: "Що: " + (b ? b.nazva : "загальна допомога") + "\nХто: " + imia.slice(0, 80) + "\nЯк зв'язатися: " + kontakt.slice(0, 120) + "\n\n" + String(d.povidomlennia || "").slice(0, 1000) });
   } catch (x) {}
   return { ok: true };
 }
 
-// Лист-сповіщення адміну: текст листа, кнопки «Додати» і «Відхилити», посилання на адмінку й пароль
+// Лист-сповіщення адміну: текст листа, кнопки «Додати» і «Відхилити» (рішення підтверджується в адмінці), посилання на адмінку. Пароля в листі немає
 function lystNaPoshtu_(id, typ, tekst, imia, kontakt, publichno) {
-  var vhid = (ENV === "test" ? ADMIN_TEST : ADMIN) + "#parol=" + encodeURIComponent(PAROL);
-  var dia = function (d) { return vhid + "&lyst=" + encodeURIComponent(id) + "&dia=" + d; };
+  var vhid = (ENV === "test" ? ADMIN_TEST : ADMIN);
+  var dia = function (d) { return vhid + "#lyst=" + encodeURIComponent(id) + "&dia=" + d; };
   var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var kolir = { "Мрія": "#FFC93C", "План": "#8FE0C6", "Лист собі": "#FFB3C8", "Для простору": "#DAF767" }[typ] || "#FFC93C";
   var knopka = function (href, text, bg, fg) {
@@ -885,12 +992,12 @@ function lystNaPoshtu_(id, typ, tekst, imia, kontakt, publichno) {
     '<p style="margin:0;color:#5A6290;font-size:13px">Підпис: <b style="color:#1B2559">' + esc(imia || "без підпису") + '</b>' +
     (kontakt ? ' · ' + esc(kontakt) : '') + (publichno ? '' : ' · <b>лише для автора</b>') + '</p></div>' +
     '<div style="margin-top:18px">' + knopka(dia("ok"), "✓ Додати в капсулу", "#DAF767", "#1B2559") + knopka(dia("no"), "✕ Відхилити", "#FF8870", "#1B2559") + '</div>' +
-    '<p style="margin:22px 0 4px;font-size:13px;color:#C9CEF0">Усі листи: <a href="' + vhid + '" style="color:#DAF767">відкрити адмінку</a> (вхід без пароля)</p>' +
-    '<p style="margin:0;font-size:13px;color:#C9CEF0">Пароль адміна: <b style="color:#ffffff">' + esc(PAROL) + '</b></p>' +
+    '<p style="margin:22px 0 4px;font-size:13px;color:#C9CEF0">Усі листи: <a href="' + vhid + '" style="color:#DAF767">відкрити адмінку</a></p>' +
+    '<p style="margin:0;font-size:13px;color:#C9CEF0">Якщо вхід застарів, адмінка попросить увійти ще раз. Пароль ми ніколи не надсилаємо листом.</p>' +
     '</div></div>';
   var tekstLysta = typ + ":\n\n" + tekst + "\n\nПідпис: " + (imia || "без підпису") +
     "\n\nДодати в капсулу: " + dia("ok") + "\nВідхилити: " + dia("no") +
-    "\n\nАдмінка: " + vhid + "\nПароль адміна: " + PAROL;
+    "\n\nАдмінка: " + vhid;
   MailApp.sendEmail({ to: POSHTA || Session.getEffectiveUser().getEmail(), subject: (ENV === "test" ? "[ТЕСТ] " : "") + "Капсула часу: новий лист чекає перевірки", body: tekstLysta, htmlBody: html, name: "Капсула часу" });
 }
 
@@ -923,6 +1030,7 @@ var TESTOVI = [
 // Результати тесту рахуються по пристрою (без імен), запрошення: хто чиїм посиланням прийшов на сайт.
 function testRezultat_(d) {
   if (!prystriiOk_(d.prystrii) || TEST_TYPY.indexOf(d.typ) < 0) return { ok: false };
+  if (zabahato_("test_h", 60)) return testStat_(d.prystrii);
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -936,7 +1044,7 @@ function testRezultat_(d) {
 }
 function zaproshennia_(d) {
   var r = String(d.r || ""), p = String(d.prystrii || "");
-  if (!prystriiOk_(r) || !prystriiOk_(p) || r === p) return { ok: false };
+  if (!prystriiOk_(r) || !prystriiOk_(p) || r === p || zabahato_("zapr_h", 40)) return { ok: false };
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -1004,7 +1112,7 @@ function google_(d) {
     var id = Utilities.getUuid().replace(/-/g, "").slice(0, 10), sil = Utilities.getUuid().replace(/-/g, "");
     var login = "g" + gh.slice(0, 7);
     var imia = String(p.given_name || p.name || "Учасник").trim().slice(0, 30) || "Учасник";
-    sh.appendRow([id, login, klitynka_(imia, 30), sil, hashParol_(sil, Utilities.getUuid()), new Date(), "", "{}", "", "[]", "", "", gh]);
+    sh.appendRow([id, login, klitynka_(imia, 30), sil, hashParol2_(sil, vypadkovo_()), new Date(), "", "{}", "", "[]", "", "", gh]);
     var a2 = akRow_(sh.getRange(sh.getLastRow(), 1, 1, AK_KOLONKY.length).getValues()[0], sh.getLastRow() - 2);
     var t = novyiToken_(a2);
     if (d.ids) osZnahidky_(id, d.ids);
@@ -1072,28 +1180,41 @@ function googleToken_(tok) {
   if (p.aud !== GOOGLE_CLIENT_ID || ["accounts.google.com", "https://accounts.google.com"].indexOf(p.iss) < 0 || +p.exp * 1000 < Date.now()) return null;
   return p;
 }
-// Сесія адміна після входу через Google: «g1.пошта.термін.підпис», підпис — HMAC з паролем адміна
-function pidpys_(s) { return hex_(Utilities.computeHmacSha256Signature(s, PAROL || "x")).slice(0, 32); }
+// Вхід адміна: «g2.хто.термін.підпис». Підпис робиться випадковим ключем SEKRET, а не паролем.
+function pidpys_(t) { return hex_(Utilities.computeHmacSha256Signature(t, kliuch_("SEKRET"))); }
+function sesiia_(hto) {
+  var body = Utilities.base64EncodeWebSafe(hto, Utilities.Charset.UTF_8) + "." + (Date.now() + SESIIA_DNIV * 864e5);
+  return "g2." + body + "." + pidpys_(body);
+}
+function adminVhid_(parol) {
+  var P = parolAdmina_(), k = "adm_sproby";
+  if (!P) return { ok: false, message: "Пароль адміна ще не задано: Apps Script → Налаштування проєкту → Властивості скрипта → PAROL" };
+  // ліміт спільний для живого сайту й тестової копії
+  var env = ENV; ENV = "live";
+  try {
+    if (sprobaZaihva_(k, SPROB_ADMINA, 900)) return { ok: false, message: "Забагато спроб. Зачекайте 15 хвилин або увійдіть через Google" };
+    if (!rivni_(parol, P)) { Utilities.sleep(1000); zhurnal_("невідомо", "неправильний пароль", ""); return { ok: false, message: "Неправильний пароль" }; }
+    CacheService.getScriptCache().remove("sp:" + ENV + k);
+  } finally { ENV = env; }
+  zhurnal_("пароль", "вхід", "");
+  return { ok: true, sesiia: sesiia_("parol") };
+}
 function adminGoogle_(tok) {
-  if (!PAROL) return { ok: false, message: "Пароль адміна ще не задано в Apps Script" };
+  if (zabahato_("admg_h", 30)) return { ok: false, message: "Забагато спроб, зачекайте хвилину" };
   var p = googleToken_(tok);
   if (!p) return { ok: false, message: "Google не підтвердив вхід" };
   var email = String(p.email || "").toLowerCase();
-  if (String(p.email_verified) !== "true" || ADMIN_POSHTY.indexOf(email) < 0) return { ok: false, message: "Ця пошта не має доступу до адмінки" };
-  var termin = Date.now() + 30 * 864e5;
-  var body = Utilities.base64EncodeWebSafe(email) + "." + termin;
-  return { ok: true, sesiia: "g1." + body + "." + pidpys_(body), email: email };
+  if (String(p.email_verified) !== "true" || adminPoshty_().indexOf(email) < 0) return { ok: false, message: "Ця пошта не має доступу до адмінки" };
+  zhurnal_(email, "вхід", "Google");
+  return { ok: true, sesiia: sesiia_(email), email: email };
 }
-function adminOk_(parol) {
-  parol = String(parol || "");
-  if (!PAROL) return false;
-  if (parol === PAROL) return true;
-  var m = parol.match(/^g1\.([A-Za-z0-9_=-]+)\.(\d+)\.([0-9a-f]{32})$/);
-  if (!m) return false;
-  var body = m[1] + "." + m[2];
-  if (+m[2] < Date.now() || pidpys_(body) !== m[3]) return false;
-  var email = Utilities.newBlob(Utilities.base64DecodeWebSafe(m[1])).getDataAsString().toLowerCase();
-  return ADMIN_POSHTY.indexOf(email) >= 0;
+// Повертає, хто це, або "" якщо вхід недійсний
+function adminOk_(s) {
+  var m = String(s || "").match(/^g2\.([A-Za-z0-9_=-]{2,400})\.(\d{13})\.([0-9a-f]{64})$/);
+  if (!m || +m[2] < Date.now() || !rivni_(pidpys_(m[1] + "." + m[2]), m[3])) return "";
+  var hto = Utilities.newBlob(Utilities.base64DecodeWebSafe(m[1])).getDataAsString().toLowerCase();
+  if (hto === "parol") return parolAdmina_() ? hto : "";
+  return adminPoshty_().indexOf(hto) >= 0 ? hto : "";
 }
 function dopysRedahuvaty_(d) {
   var x = dopysyAll_().filter(function (q) { return q.id === String(d.id); })[0];
@@ -1217,12 +1338,12 @@ var ARK_VIDHUKY = "Відгуки", ARK_PROPOZYTSII = "Пропозиції ак
 var VIDH_KOLONKY = ["id", "Коли", "Статус", "Тип", "Настрій", "Повідомлення", "Ім'я", "Контакт", "Можна показати", "Акаунт"];
 var VIDH_TYPY = ["Відгук", "Порада", "Побажання"];
 var VIDH_STATUSY = ["нове", "прочитано", "на сайті"], ANK_STATUSY = ["нове", "прочитано", "у роботі", "втілено"];
-function zabahato_(k, max) {
+function zabahato_(k, max, sek) {
   var c = C_(), n = +(c.get(k) || 0); if (n >= max) return true;
-  c.put(k, String(n + 1), 60); return false;
+  c.put(k, String(n + 1), sek || 60); return false;
 }
 function zvIstLyst_(tema, riadky) {
-  try {
+  if (mozhnaLyst_()) try {
     MailApp.sendEmail({ to: POSHTA || Session.getEffectiveUser().getEmail(), name: "Молодіжний простір", subject: (ENV === "test" ? "[ТЕСТ] " : "") + tema,
       body: riadky.filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ": " + r[1]; }).join("\n") + "\n\nУсі відгуки й пропозиції: " + (ENV === "test" ? ADMIN_TEST : ADMIN) + "#vkladka=vidhuky" });
   } catch (x) {}
@@ -1264,6 +1385,8 @@ function zvStatus_(arkush, kol, dozvoleni, id, status) {
   return { ok: true };
 }
 // Анкета: кожне запитання стає окремою колонкою. Нові запитання додаються в кінець таблиці.
+// Якщо змінюєте запитання в kod/anketa.js, допишіть їх і сюди: відповіді на незнайомі запитання не записуються
+var ANK_PYTANNIA = ["Ім'я та прізвище", "Хто ви для громади?", "Номер телефону", "Електронна адреса", "Назва активності", "До якого напряму вона належить?", "Що саме ви пропонуєте?", "Для кого ця активність?", "Що вона дасть молоді або громаді?", "Коли це варто провести?", "У якому форматі?", "Що для цього потрібно?", "Чи готові ви долучитися до організації?", "Згода на обробку персональних даних"];
 function novaAnketa_(d) {
   if (d._honey) return { ok: true };
   if (d.forma !== "propozytsiia") return { ok: false, message: "Невідома анкета" };
@@ -1275,7 +1398,7 @@ function novaAnketa_(d) {
   try {
     var sh = ark_(ARK_PROPOZYTSII, ["id", "Коли", "Статус"]), sha = sh.getRange(1, 1, 1, Math.max(3, sh.getLastColumn())).getValues()[0].map(String), r = [id, new Date(), "нове"];
     polia.forEach(function (p) {
-      var k = String((p && p[0]) || "").trim().slice(0, 150), i; if (!k || ["id", "Коли", "Статус"].indexOf(k) >= 0) return;
+      var k = String((p && p[0]) || "").trim().slice(0, 150), i; if (!k || ANK_PYTANNIA.indexOf(k) < 0) return;
       i = sha.indexOf(k);
       if (i < 0) { if (sha.length >= 26) return; i = sha.length; sha.push(k); sh.getRange(1, i + 1).setValue(klitynka_(k, 150)).setFontWeight("bold"); }
       r[i] = klitynka_(p[1], 3000); riadky.push([k, String(p[1] || "").slice(0, 3000)]);
