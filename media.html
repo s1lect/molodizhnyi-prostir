@@ -2,6 +2,9 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/ https://cloudflareinsights.com; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kod/zakhyst.js?v=20270101a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Медіакуток · Молодіжний простір «Повір у себе»</title>
 <meta name="description" content="Статті, інтерв'ю й репортажі молоді Степанівки про життя простору «Повір у себе».">
@@ -42,14 +45,18 @@
   .cov img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .cov i { font-style: normal; font-size: clamp(3rem, 9vw, 6rem); filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .25)); }
   .cov::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(26rem 14rem at 85% 10%, rgba(255, 255, 255, .28), transparent 60%); }
-  .top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0; border-radius: 30px; overflow: hidden; background: var(--ink); color: #fff; text-decoration: none; margin-bottom: 1.4rem; transition: transform .35s var(--ease); }
-  .top:hover { transform: translateY(-4px); }
-  .top .cov { min-height: 22rem; }
-  .top .tx { padding: clamp(1.4rem, 4vw, 2.6rem); display: flex; flex-direction: column; justify-content: center; gap: .8rem; }
-  .top h2 { font-size: clamp(1.5rem, 3.6vw, 2.4rem); }
+  /* головна історія: афіша на всю ширину, текстова картка заходить на неї знизу */
+  .top { display: block; position: relative; margin-bottom: 2.4rem; color: #fff; text-decoration: none; }
+  .top .cov { aspect-ratio: 9 / 5; border-radius: 34px; }
+  .top .cov img { transition: transform .9s var(--ease); } .top:hover .cov img { transform: scale(1.03); }
+  .top .tx { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr 1fr; gap: .7rem 2.4rem; align-items: start; width: calc(100% - 4rem); margin: -4.5rem auto 0; padding: clamp(1.3rem, 3vw, 2.2rem); border-radius: 28px; background: var(--ink); box-shadow: 0 34px 60px -34px rgba(13, 20, 70, .75); }
+  .top .tag { grid-column: 1 / -1; justify-self: start; } .top h2 { grid-row: 2 / 4; font-size: clamp(1.45rem, 3.1vw, 2.3rem); font-weight: 900; } .top p { margin: 0; line-height: 1.5; }
+  .top:focus-visible, .card-a:focus-visible { outline: 4px solid var(--pink); outline-offset: 5px; border-radius: 30px; }
   .meta { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .85rem; opacity: .75; font-weight: 600; }
   .tag { display: inline-block; align-self: flex-start; padding: .25rem .7rem; border-radius: 999px; background: var(--sun); color: var(--ink); font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.2rem; } .grid > * { grid-column: span 2; }
+  /* у стрічці перші дві історії більші за решту */
+  .stri > :nth-child(1) { grid-column: span 4; } .stri > :nth-child(1) .cov { aspect-ratio: auto; flex: 1; min-height: 17rem; } .stri > :nth-child(1) .tx { flex: none; } .stri > :nth-child(1) h3 { font-size: 1.5rem; }
   .card-a { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 24px 50px -36px rgba(27, 37, 89, .55); transition: transform .3s var(--ease), box-shadow .3s; }
   .card-a:hover { transform: translateY(-4px) rotate(-.3deg); box-shadow: 0 30px 60px -30px rgba(27, 37, 89, .6); }
   .card-a .cov { aspect-ratio: 16 / 10; }
@@ -69,6 +76,7 @@
   .prog { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 60; background: linear-gradient(90deg, var(--lime), var(--sun), var(--pink)); }
   .art { max-width: 46rem; margin: 0 auto; padding: 1.5rem 0 4rem; }
   .back { display: inline-flex; gap: .4rem; margin: .5rem 0 1.4rem; font-weight: 700; text-decoration: none; }
+  .art > .tag { margin-left: 1rem; }
   .art h1 { font-size: clamp(1.9rem, 5.4vw, 3.4rem); font-weight: 900; letter-spacing: -.015em; margin: .7rem 0 .9rem; }
   .art .lead { font-size: 1.2rem; opacity: .8; margin: 0 0 1.4rem; }
   .art .cov { aspect-ratio: 16 / 9; border-radius: 26px; margin: 1.4rem 0 2rem; }
@@ -86,8 +94,8 @@
   .body figcaption { margin-top: .5rem; font-size: .9rem; opacity: .65; text-align: center; }
   .end { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.4rem; border-top: 2px dashed rgba(27, 37, 89, .2); }
   .more-h { margin: 3rem 0 1rem; font-size: 1.3rem; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .top { grid-template-columns: 1fr; } .top .cov { min-height: 14rem; } }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .grid > *, .stri > :nth-child(1) { grid-column: span 3; } .top .tx { grid-template-columns: 1fr; } .top h2 { grid-row: auto; } }
+  @media (max-width: 560px) { .grid > *, .stri > :nth-child(1) { grid-column: 1 / -1; } .stri > :nth-child(1) .cov { min-height: 12rem; } .top .cov { aspect-ratio: 8 / 5; border-radius: 26px; } .top .tx { width: calc(100% - 1.4rem); margin-top: -2.4rem; border-radius: 22px; } }
 
 </style>
 <script src="nalashtuvannia.js?v=20261216m"></script>
@@ -114,113 +122,13 @@
 <script src="dosyagnennia.js?v=20261216k"></script>
 <script src="dosyagnennia-znaky.js?v=20261216k"></script>
 <script src="pashalky.js?v=20261216k"></script>
-<script src="akaunt.js?v=20261216k"></script>
+<script src="akaunt.js?v=20270101a"></script>
 <script src="menu.js?v=2026122402"></script>
 <script src="nahaduvannia.js?v=20261216k"></script>
 <script src="ruh.js?v=20261216k"></script>
-<script src="spilne.js?v=20261216k"></script>
+<script src="spilne.js?v=20270101a"></script>
 <script src="tekst.js?v=20261216k"></script>
-<script src="novyny.js?v=20261230a"></script>
-<script>
-(function () {
-
-  var el = S.el, T = window.TEKST, box = document.getElementById("m");
-  var KOL = { sun: "#FFC93C", mint: "#8FE0C6", pink: "#FF5C8A", lime: "#DAF767", coral: "#FF8870", cobalt: "#2B3FD6" };
-  var all = [], rub = "", podii = [];
-  function dt(t) { return new Date(t).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }); }
-  function cover(a) {
-    var c = el("div", "cov"); c.style.setProperty("--c", KOL[a.kolir] || a.kolir || "#2B3FD6");
-    c.appendChild(el("i", "", a.znak || "📰"));
-    var im = a.obkl ? FOTO.img(a.obkl, "") : null; if (im) c.appendChild(im);
-    return c;
-  }
-  function meta(a) { var m = el("div", "meta"); m.appendChild(el("span", "", dt(a.data))); m.appendChild(el("span", "", T.chas(a.tekst) + " хв читання")); if (a.avtor) m.appendChild(el("span", "", "✍ " + a.avtor)); return m; }
-  function list() {
-    document.title = "Медіакуток · Молодіжний простір «Повір у себе»";
-    box.innerHTML = "";
-    var h = el("div", "m-hero rv"); h.innerHTML = '<div><span class="kicker"><i style="--k:var(--pink)"></i>Медіакуток</span><h1 data-split>Історії <em>простору</em></h1></div>';
-    h.appendChild(el("p", "", "Новини, репортажі й статті молоді Степанівки: що відбувається у просторі, хто це робить і що буде далі."));
-    box.appendChild(h);
-    var nb = el("section", "nb"); nb.id = "nb"; nb.hidden = true; box.appendChild(nb); blyzhchi();
-    if (!all.length) { var e = el("div", "m-empty"); e.appendChild(el("b", "", "Перші статті вже пишуться ✍️")); e.appendChild(document.createTextNode("Скоро тут з'являться історії простору. Хочете писати для Медіакутка? Напишіть команді!")); box.appendChild(e); return; }
-    var rs = all.map(function (a) { return a.rubryka; }).filter(function (x, i, z) { return x && z.indexOf(x) === i; });
-    if (rs.length > 1) {
-      var r = el("div", "rub");
-      [""].concat(rs).forEach(function (x) { var b = el("button", "", x || "Усі"); b.type = "button"; b.setAttribute("aria-pressed", String(x === rub)); b.addEventListener("click", function () { rub = x; list(); }); r.appendChild(b); });
-      box.appendChild(r);
-    }
-    var L = all.filter(function (a) { return !rub || a.rubryka === rub; });
-    var f = L[0];
-    var top = el("a", "top"); top.setAttribute("data-ruh", "zoom"); top.setAttribute("data-tilt", ""); top.href = "?s=" + f.id; top.appendChild(cover(f));
-    var tx = el("div", "tx"); if (f.rubryka) tx.appendChild(el("span", "tag", f.rubryka)); tx.appendChild(el("h2", "", f.nazva)); if (f.anons) tx.appendChild(el("p", "", f.anons)); tx.appendChild(meta(f));
-    top.appendChild(tx); box.appendChild(top);
-    var g = el("div", "grid");
-    L.slice(1).forEach(function (a) { g.appendChild(card(a)); });
-    box.appendChild(g);
-  }
-  // Найближчі події беруться з афіші самі; коли їх немає, блок ховається
-  function blyzhchi() {
-    var nb = document.getElementById("nb"); if (!nb) return;
-    var L = podii.filter(function (p) { return (p.kinets || p.pochatok + 3 * 36e5) > Date.now(); }).sort(function (a, b) { return a.pochatok - b.pochatok; }).slice(0, 3);
-    nb.hidden = !L.length; nb.innerHTML = ""; if (!L.length) return;
-    var K = { sun: "#FFC93C", mint: "#8FE0C6", pink: "#FF9DBB", lime: "#DAF767", coral: "#FF9C88", cobalt: "#C9D2FF" }, z = { timeZone: "Europe/Kyiv" };
-    function f(t, o) { o.timeZone = z.timeZone; return new Date(t).toLocaleDateString("uk-UA", o); }
-    var h = el("div", "nb-h"), a = el("a", "", "Уся афіша →"); a.href = "afisha.html"; h.appendChild(el("h2", "", "Найближчі події")); h.appendChild(a); nb.appendChild(h);
-    var g = el("div", "nb-l");
-    L.forEach(function (p) {
-      var c = el("a"), t = el("time"), d = el("span"); c.href = "afisha.html#podiia-" + p.id; c.style.setProperty("--c", K[p.kolir] || K.sun); t.dateTime = new Date(p.pochatok).toISOString();
-      t.appendChild(el("b", "", f(p.pochatok, { day: "numeric" }))); t.appendChild(document.createTextNode(f(p.pochatok, { day: "numeric", month: "long" }).replace(/^\d+\s*/, "")));
-      d.appendChild(el("strong", "", p.nazva)); d.appendChild(el("small", "", new Date(p.pochatok).toLocaleTimeString("uk-UA", { timeZone: z.timeZone, hour: "2-digit", minute: "2-digit" }) + (p.mistse ? ", " + p.mistse : "")));
-      c.appendChild(t); c.appendChild(d); g.appendChild(c);
-    });
-    nb.appendChild(g);
-  }
-  function card(a) {
-    var c = el("a", "card-a"); c.setAttribute("data-ruh", "tilt"); c.setAttribute("data-tilt", ""); c.href = "?s=" + a.id; c.appendChild(cover(a));
-    var tx = el("div", "tx"); if (a.rubryka) tx.appendChild(el("span", "tag", a.rubryka)); tx.appendChild(el("h3", "", a.nazva)); if (a.anons) tx.appendChild(el("p", "", a.anons)); tx.appendChild(meta(a));
-    c.appendChild(tx); return c;
-  }
-  function show(id) {
-    var a = all.filter(function (x) { return x.id === id; })[0];
-    if (!a) return list();
-    document.title = a.nazva + " · Медіакуток";
-    (function () {
-      var u = "https://molodprostir.com.ua/media.html?s=" + a.id, q = function (x) { return document.querySelector(x); }, o = a.anons || T.plain(a.tekst).slice(0, 160);
-      q('link[rel="canonical"]').href = u; q('meta[property="og:url"]').content = u; q('meta[name="description"]').content = o;
-      var j = el("script"); j.type = "application/ld+json";
-      j.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: a.nazva.slice(0, 110), description: o, datePublished: new Date(a.data).toISOString(), inLanguage: "uk", mainEntityOfPage: u, image: ["https://molodprostir.com.ua/img/og-logo.jpg"],
-        author: { "@type": a.avtor ? "Person" : "Organization", name: a.avtor || "Молодіжний простір «Повір у себе»" }, publisher: { "@type": "Organization", name: "Молодіжний простір «Повір у себе»", logo: { "@type": "ImageObject", url: "https://molodprostir.com.ua/img/logo-512.png" } } });
-      document.head.appendChild(j);
-    })();
-    box.innerHTML = "";
-    var ar = el("article", "art");
-    var bk = el("a", "back", "← Усі статті"); bk.href = location.pathname; ar.appendChild(bk);
-    if (a.rubryka) ar.appendChild(el("span", "tag", a.rubryka));
-    var h1 = el("h1", "", a.nazva); h1.setAttribute("data-split", ""); ar.appendChild(h1);
-    if (a.anons) ar.appendChild(el("p", "lead", a.anons));
-    ar.appendChild(meta(a));
-    ar.appendChild(cover(a));
-    var b = el("div", "body"); b.innerHTML = T.render(a.tekst); ar.appendChild(b);
-    var end = el("div", "end"); end.appendChild(el("span", "", "Дякуємо, що дочитали 💛"));
-    var sh = el("button", "btn sun", "Поділитися"); sh.type = "button";
-    sh.addEventListener("click", function () { var u = location.origin + location.pathname + "?s=" + a.id; if (navigator.share) navigator.share({ title: a.nazva, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { sh.textContent = "Посилання скопійовано ✓"; }); });
-    end.appendChild(sh); ar.appendChild(end);
-    var other = all.filter(function (x) { return x.id !== a.id; }).slice(0, 3);
-    if (other.length) { ar.appendChild(el("h2", "more-h", "Читайте також")); var g = el("div", "grid"); other.forEach(function (o) { g.appendChild(card(o)); }); ar.appendChild(g); }
-    box.appendChild(ar);
-    window.scrollTo(0, 0);
-    if ("IntersectionObserver" in window) setTimeout(function () { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); if (window.PASHALKY) PASHALKY.znaishov("knyholiub"); } }, { threshold: .6 }); io.observe(end); }, 6000);
-  }
-  var prog = document.getElementById("prog");
-  window.addEventListener("scroll", function () { var h = document.documentElement; prog.style.width = (/\?s=/.test(location.search) ? Math.min(100, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) : 0) + "%"; }, { passive: true });
-  function route() { var id = new URLSearchParams(location.search).get("s"); if (id) show(id); else list(); }
-  box.innerHTML = '<p class="loading">Завантажую статті…</p>';
-  var nov = (window.NOVYNY || []).map(function (n) { var x = {}; for (var k in n) x[k] = n[k]; x.data = Date.parse(n.data); return x; });
-  function zibraty(j) { all = ((j && j.ok && j.statti) || []).concat(nov).filter(function (x) { return x.data <= Date.now(); }).sort(function (a, b) { return b.data - a.data; }); route(); }
-  S.get("statti").then(zibraty, function () { zibraty(null); });
-  S.get("podii").then(function (j) { podii = (j && j.ok && j.podii) || []; blyzhchi(); }, function () {});
-
-})();
-</script>
+<script src="novyny.js?v=20270101a"></script>
+<script src="kod/media.js?v=20270101a"></script>
 </body>
 </html>
