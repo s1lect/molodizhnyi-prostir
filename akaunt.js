@@ -361,7 +361,7 @@
     }
     var login = field("login", "Логін", mode === "reiestratsiia" ? "Латинські літери, цифри, «.» або «_», від 3 до 20 символів" : "", "text", "username");
     var imia = mode === "reiestratsiia" ? field("imia", "Ім'я на сайті", "Так вас бачитимуть у рейтингу. Можна нікнейм", "text", "nickname") : null;
-    var parol = field("parol", "Пароль", mode === "reiestratsiia" ? "Щонайменше 6 символів" : "", "password", mode === "vhid" ? "current-password" : "new-password");
+    var parol = field("parol", "Пароль", mode === "reiestratsiia" ? "Щонайменше 8 символів" : "", "password", mode === "vhid" ? "current-password" : "new-password");
     var go = el("button", "acc-go", mode === "vhid" ? "Увійти" : "Створити акаунт"); go.type = "submit";
     f.appendChild(go);
     var err = el("p", "acc-err"); err.setAttribute("role", "alert"); f.appendChild(err);
@@ -371,7 +371,7 @@
       var lg = login.value.trim().toLowerCase();
       if (mode === "reiestratsiia" && !/^[a-z0-9_.]{3,20}$/.test(lg)) { err.textContent = "Логін: 3–20 латинських літер, цифр, «.» або «_»"; login.focus(); return; }
       if (imia && imia.value.trim().length < 2) { err.textContent = "Напишіть ім'я або нікнейм"; imia.focus(); return; }
-      if (parol.value.length < (mode === "reiestratsiia" ? 6 : 1)) { err.textContent = mode === "reiestratsiia" ? "Пароль має бути не коротшим за 6 символів" : "Введіть пароль"; parol.focus(); return; }
+      if (parol.value.length < (mode === "reiestratsiia" ? 8 : 1)) { err.textContent = mode === "reiestratsiia" ? "Пароль має бути не коротшим за 8 символів" : "Введіть пароль"; parol.focus(); return; }
       go.disabled = true; go.textContent = mode === "vhid" ? "Входимо…" : "Створюємо…";
       var body = mode === "vhid" ? { a: "vhid", login: lg, parol2: parol.value } : { a: "reiestratsiia", login: lg, imia: imia.value.trim(), parol2: parol.value, ids: localFinds() };
       post(body).then(function (j) {
